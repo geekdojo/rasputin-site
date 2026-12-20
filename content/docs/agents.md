@@ -52,7 +52,7 @@ an agent can drive it deterministically:
 | Variable | Meaning |
 | --- | --- |
 | `RASPUTIN_ARCH` | Target hardware: `arm64` (a Raspberry Pi) or `amd64` (any UEFI amd64 box). See [supported hardware](../hardware/). |
-| `RASPUTIN_CLUSTER_ID` | Cluster name (default `rasputin`). Becomes `https://<name>.local`, the WebAuthn RP ID, and the `<name>.internal` DNS zone — **fixed for the life of the installation**, so set it deliberately. Short lowercase name: letters, digits, hyphens. Two clusters that both take the default collide on `rasputin.local`. |
+| `RASPUTIN_CLUSTER_ID` | Cluster name (default `rasputin`). Becomes `https://<name>.local`, the sign-in page's name (`sso-<name>.local`) your passkeys are bound to, and the `<name>.internal` DNS zone — **fixed for the life of the installation**, so set it deliberately. Short lowercase name: letters, digits, hyphens. Two clusters that both take the default collide on `rasputin.local`. |
 | `RASPUTIN_NODE_ID` | Control-plane node id (default `cp-1`). Short lowercase name: letters, digits, hyphens. |
 | `RASPUTIN_SSH_AUTHORIZED_KEY` | Your SSH **public** key line. Or set `RASPUTIN_SSH_KEY_FILE` to a `.pub` path instead. |
 | `RASPUTIN_RELEASE` | Pin a release tag. Default: latest stable. A release with no `manifest.json.sig` (anything before 2026-09) is refused. |
@@ -182,9 +182,9 @@ What's signed, precisely:
 
 Two steps are deliberately human-only:
 
-- **Passkey registration.** Sign-in is passkey-only — Touch ID, Windows Hello, or a
-  security key at `https://rasputin.local/setup`. No passwords exist, so there is nothing
-  for an agent to type. Walk the human to the browser and wait.
+- **Creating the first account.** The human creates it in the browser, starting at
+  `http://rasputin.local`: they choose the password and save the recovery codes. An agent
+  never types or holds those. Walk the human to the browser and wait.
 - **Adding more nodes.** The dashboard's Add-node wizard mints each new node's one-liner
   with an id-bound join token baked in. Don't hand-construct compute seeds
   (`RASPUTIN_NATS_URL`, `RASPUTIN_CP_JOIN_TOKEN`) — run the wizard's one-liner as given.

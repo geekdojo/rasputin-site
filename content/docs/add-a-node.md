@@ -93,13 +93,13 @@ hardware back means a new enrollment and a reflash.
 
 **Supply your SSH public key here, on every node, every time.** A node can only be given a key
 as it is enrolled, and a node enrolled without one has **no network shell for the rest of its
-service** — the only way into it is the local console, protected by a default password shared
-by every Rasputin OS node. This one line is the cheapest thing you can do now to avoid a node
+service** — the only way into it is the local console, which stays locked until you set a
+console root password. This one line is the cheapest thing you can do now to avoid a node
 you can only fix by carrying a keyboard to it.
 
 Paste one SSH **public** key, one line — the contents of something like
 `~/.ssh/id_ed25519.pub`. If a key is saved under
-[Settings → Operator SSH key](/docs/settings/#operator-ssh-key), the field arrives prefilled
+[Settings → NODE ACCESS → `SSH KEY FOR NEW NODES`](/docs/settings/#ssh-key-for-new-nodes), the field arrives prefilled
 with it and a note saying so; editing the field changes the key for this node only. If no key
 is saved yet, the key you enroll this node with is saved there for the nodes you add next.
 

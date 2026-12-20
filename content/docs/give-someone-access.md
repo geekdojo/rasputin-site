@@ -1,0 +1,120 @@
+---
+title: "Give someone access"
+description: "Let another person in: they create an account on your home network, you choose their Rasputin role, and they make their own recovery codes. What each role can do, and what the person drawer changes."
+weight: 13
+applies-to: "2026.12.0"
+---
+
+Use this page to let someone else use your cluster. They create their own account, and an
+administrator decides what it can do.
+
+Before you start: **anyone on your home network can create an account**, and a new account
+can't use anything until an administrator gives it access. Creating an account works only on
+your home network.
+
+## Do this
+
+1. **The person opens `<cluster-id>.local` on your home network and presses `CREATE ACCOUNT`**,
+   then chooses a sign-in name and password on the sign-in page. `<cluster-id>` is your
+   cluster's own identifier.
+2. **You open Settings → `ACCOUNTS`.** Their account appears under `WAITING FOR ACCESS`.
+3. **Press `GIVE ACCESS` on their row.**
+4. **Choose their `RASPUTIN ROLE`** (see [What each role can do](#what-each-role-can-do)) and
+   their `APPS & DEVICES` level.
+5. **Tick `This email address is theirs.` only if you know it is.**
+6. **Press `GIVE ACCESS`.** If Rasputin asks you to sign in again, do; the change goes
+   through once you have.
+7. **The person makes recovery codes** with `MAKE NEW CODES` in their Profile, and keeps them
+   in a password manager or on paper.
+
+## Details
+
+### What each role can do
+
+`RASPUTIN ROLE` decides what the person can do in Rasputin's own web interface. The dialog
+shows each choice with its note:
+
+| Role | The dialog's note |
+| --- | --- |
+| None | `No access to Rasputin itself` |
+| Viewer | `Sees the cluster, changes nothing` |
+| Operator | `Deploys and updates catalog apps, sets their secrets and runs system updates; sees the rest.` |
+| Admin | `Changes anything, including accounts.` |
+
+**Only the Admin role can open a root console on nodes a BMC backend covers.** With a BMC
+backend set up (Settings → NODE ACCESS → BMC), the serial console reaches root on every node
+it covers, so giving someone Admin gives them root on those nodes. See
+[Open a serial console](/docs/open-a-serial-console/).
+
+A person with no role signs in and sees "Your account is ready, but an administrator hasn't
+given you access yet…" on their Profile, where they can still set up how they sign in.
+
+**`ROLE STARTS AT NEXT SIGN-IN`.** If the person still has a step of their own to finish at
+their next sign-in, such as choosing a new password, an Operator or Admin role (or app
+Administrator) waits until they finish it. Their row shows `ROLE STARTS AT NEXT SIGN-IN` until
+then.
+
+**`APPS & DEVICES`** has three choices: None, User (the default) and Administrator. No app or
+device uses it in this release.
+
+**Email.** `This email address is theirs.` appears only for an account that gave an email
+address you haven't confirmed. Apps receive the address only once it is ticked, and it isn't
+needed to give access. Rasputin itself sends no email.
+
+### Changing someone's access later
+
+Press a person's name under `PEOPLE` to open their drawer. Each change below is its own
+action, and the destructive ones ask you to confirm first:
+
+- `SAVE ACCESS` saves a changed role or apps level.
+- `RESET PASSWORD` sets a temporary password you type. Tell it to them in person. See
+  [Forgot your password](/docs/forgot-your-password/).
+- `REMOVE SECOND STEPS` removes their second steps, for someone who has lost the device
+  that held one. Their password keeps working.
+- `UNLOCK` appears on an account locked after too many failed sign-ins.
+- `SIGN OUT EVERYWHERE` ends every sign-in they have.
+- `DISABLE` turns the account off without deleting it; `ENABLE` turns it back on.
+- `DELETE` removes the account.
+
+On a sign-up you don't want, press `DECLINE…` under `WAITING FOR ACCESS` instead.
+
+**Your own account.** Some changes can't be made to your own account, so an administrator
+can't lock themselves out by accident: `You can't change your own role.`, and the same for
+disabling or deleting your own account, changing your own app access, and removing your own
+second steps here. Another administrator can make those changes.
+
+### The sign-in rules
+
+The `SIGN-IN POLICY` tab lists the rules Rasputin enforces: the second step, the password
+rule, how failed sign-ins are handled, new accounts and sessions. It is read-only:
+`For information only. Rasputin sets these rules, and they can't be changed.` The one rule a
+person sets is their own: `REQUIRE A SECOND STEP` in their Profile.
+
+### Claims
+
+The `CLAIMS` tab holds details you can attach to people for apps to read. In this release it
+says `No app can receive claims yet.`
+
+### Groups
+
+The `GROUPS` tab makes groups: type a name and press `ADD GROUP`. The tab says:
+`No app receives groups in this release. They give no Rasputin role and no access to catalog apps.`
+
+Once a group exists, `GIVE ACCESS` also shows a `GROUPS` checklist. Ticking a group adds the
+person to it. In this release that gives them nothing.
+
+## Troubleshooting
+
+**The person can't find `CREATE ACCOUNT`.**
+Creating an account works only on your home network. Have them open `<cluster-id>.local` from
+a device on it.
+
+**The person signed in but sees only their Profile.**
+They have no Rasputin role yet. Give them one in their drawer and press `SAVE ACCESS`; they
+see it at their next sign-in.
+
+**`You can't change your own role.`**
+The drawer is your own. Ask another administrator.
+
+**`This role starts after` … `finishes setting up their account at the next sign-in.`**
+The person has a step to finish first. The role starts once they sign in and finish it.

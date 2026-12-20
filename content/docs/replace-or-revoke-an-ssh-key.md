@@ -5,7 +5,7 @@ weight: 33
 applies-to: "2026.08.5"
 ---
 
-The key under **Settings → Operator SSH key** is written into the enrollment file of each node you
+The key under Settings → NODE ACCESS → `SSH KEY FOR NEW NODES` is written into the enrollment file of each node you
 add after you save it. A node that is already enrolled keeps the key it was enrolled with, and
 nothing you change in Settings reaches it. To replace or remove that key you edit a file on the
 node itself, over SSH. This page is that edit. Do it on each node, one node at a time.
@@ -154,8 +154,8 @@ with no restart. The file is on the node's persistent storage, so the change sur
 - **A session that is already open stays open** after you remove its key. Removing the line
   refuses new logins; it ends nothing. Close your own sessions; any session you cannot close ends
   when the node reboots.
-- **Settings does not reach this file.** Replacing or clearing the key under **Settings →
-  Operator SSH key** changes what future enrollment files carry. It adds no key to, and removes no
+- **Settings does not reach this file.** Replacing or clearing the key under Settings →
+  NODE ACCESS → `SSH KEY FOR NEW NODES` changes what future enrollment files carry. It adds no key to, and removes no
   key from, a node that is already enrolled.
 - **A firewall re-adds the key from its seed.** A firewall keeps its enrollment settings in
   `/etc/rasputin/seed.env`, and its seed step, `/usr/lib/rasputin/apply-seed`, adds the key

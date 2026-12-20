@@ -71,10 +71,10 @@ name today you reach by name tomorrow.
   working remote access from outside your home network, and parts of it are known not to
   work yet. Treat the mesh as what makes your cluster reachable by name **across your own
   networks** today.
-- **You cannot sign in to the Rasputin UI from off your LAN.** Passkey sign-in is bound to a
-  fixed `.local` origin on your LAN, and a mesh address cannot satisfy that binding — a
-  passkey registered against a LAN origin will not be offered on any other one. Reaching the
-  UI needs LAN presence, or a session you already established. This is a known limitation
+- **You cannot sign in to the Rasputin UI from off your LAN.** Sign-in answers only at the
+  cluster's `.local` names, `<cluster-id>.local` and `sso-<cluster-id>.local`, which resolve
+  on your LAN, and a mesh address cannot stand in for them. Reaching the UI needs LAN
+  presence, or a session you already established. This is a known limitation
   with an open design question behind it, and nothing on the Mesh tabs changes it.
 - **The tailnet is open internally.** This release ships no access-control policy, so a
   device you add can reach every node on the mesh, every advertised subnet, and every other
@@ -175,5 +175,5 @@ Apps are tailnet-only by default. A LAN name is something you opt an app in to, 
 enforced by what the app listens on.
 
 **You are away from home and cannot sign in to the UI.**
-That does not work in this release. Passkey sign-in is bound to a `.local` origin on your LAN,
-and a mesh address cannot satisfy it.
+That does not work in this release. Sign-in answers only at the cluster's `.local` names on
+your LAN, and a mesh address cannot stand in for them.

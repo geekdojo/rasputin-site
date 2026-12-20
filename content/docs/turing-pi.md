@@ -376,7 +376,7 @@ deliberately not offered on this board — use the Turing Pi's own `tpi uart` or
 instead, and see [whether your hardware has a console at
 all](/docs/open-a-serial-console/#whether-your-hardware-has-a-console-at-all) for why.
 
-Go to **Settings → BMC** and choose **Turing Pi 2 / 2.5**, then pick the node that will talk to
+Go to **Settings → NODE ACCESS → BMC** and choose **Turing Pi 2 / 2.5**, then pick the node that will talk to
 the board — the control plane is the usual choice, and it has to be on the board's network.
 
 1. **Enter the BMC username and password.** Defaults are `root` / `turing`. If yours are still

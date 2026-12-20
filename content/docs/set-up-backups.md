@@ -201,9 +201,8 @@ identity.
 
 **What it does not protect.** In each of these cases, someone can read your apps' secrets:
 
-- **A stolen control-plane disk.** On every board Rasputin supports today, the key that unlocks
-  the store is kept on the same disk as the store's data. Whoever has the disk can read every
-  stored secret. Treat that disk the way you would treat the secrets themselves.
+- **A stolen control-plane disk.** See
+  [What if my control-plane disk is stolen?](/docs/what-if-my-control-plane-disk-is-stolen/)
 - **A compromised control plane.** The control plane is allowed to read and write every app
   secret. Whoever takes over its software can read them all.
 - **A compute node that ran the app.** To run an app, the control plane hands the app's secrets
