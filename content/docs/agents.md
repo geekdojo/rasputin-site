@@ -52,7 +52,7 @@ an agent can drive it deterministically:
 | Variable | Meaning |
 | --- | --- |
 | `RASPUTIN_ARCH` | Target hardware: `arm64` (a Raspberry Pi) or `amd64` (any UEFI amd64 box). See [supported hardware](../hardware/). |
-| `RASPUTIN_CLUSTER_ID` | Cluster name (default `rasputin`). Becomes `https://<name>.local`, the WebAuthn RP ID, and the `<name>.internal` DNS zone — **fixed for the life of the installation**, so set it deliberately. Short lowercase name: letters, digits, hyphens. Two clusters that both take the default collide on `rasputin.local`. |
+| `RASPUTIN_CLUSTER_ID` | Cluster name (default `rasputin`). Becomes `https://<name>.local`, the sign-in page's name (`sso-<name>.local`) your passkeys are bound to, and the `<name>.internal` DNS zone — **fixed for the life of the installation**, so set it deliberately. Short lowercase name: letters, digits, hyphens. Two clusters that both take the default collide on `rasputin.local`. |
 | `RASPUTIN_NODE_ID` | Control-plane node id (default `cp-1`). Short lowercase name: letters, digits, hyphens. |
 | `RASPUTIN_SSH_AUTHORIZED_KEY` | Your SSH **public** key line. Or set `RASPUTIN_SSH_KEY_FILE` to a `.pub` path instead. |
 | `RASPUTIN_RELEASE` | Pin a release tag. Default: latest stable. A release with no `manifest.json.sig` (anything before 2026-09) is refused. |

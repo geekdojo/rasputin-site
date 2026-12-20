@@ -80,9 +80,9 @@ old cluster's certificate on still trusts it, and the person with the disk has t
 it. The new cluster's certificate has the same name as the old one, so remove every copy now,
 before any new one is installed, and you won't have to tell them apart.
 
-In a trust store the certificate shows as `Rasputin Mesh CA (…)`, with your cluster's name in
-the brackets. On an iPhone or iPad it is the profile `Rasputin Mesh TLS CA`. Use the removal
-for each way you installed it.
+In a trust store the certificate shows as *Rasputin Mesh CA (rasputin)*, whatever your
+cluster is called. On an iPhone or iPad it is the profile `Rasputin Mesh TLS CA`. Use the
+removal for each way you installed it.
 
 **macOS.** The trust page's command added the certificate to the System keychain and marked
 it as trusted for every account on the Mac. Remove both, for every copy. In Terminal, in a new
@@ -149,7 +149,7 @@ sudo rm -f /etc/chromium/policies/managed/rasputin-mesh-ca.json /etc/opt/chrome/
 3. Firefox copied the certificate into each profile's own store when it read the policy, and
    removing the policy leaves that copy in place. In each Firefox profile, open
    *Settings → Privacy & Security → View Certificates… → Authorities*, select every
-   `Rasputin Mesh CA (…)`, press *Delete or Distrust…* and confirm.
+   *Rasputin Mesh CA (rasputin)*, press *Delete or Distrust…* and confirm.
 
 **iPhone and iPad.** *Settings → General → VPN & Device Management* → the profile
 `Rasputin Mesh TLS CA` → *Remove Profile*.
@@ -158,8 +158,8 @@ sudo rm -f /etc/chromium/policies/managed/rasputin-mesh-ca.json /etc/opt/chrome/
 default is *Current User*, so check both stores:
 
 1. Run `certlm.msc` (the computer's store; it asks for an administrator). Open *Trusted Root
-   Certification Authorities → Certificates*, right-click each `Rasputin Mesh CA (…)` and
-   choose *Delete*.
+   Certification Authorities → Certificates*, right-click each
+   *Rasputin Mesh CA (rasputin)* and choose *Delete*.
 2. Run `certmgr.msc` (your account's store) and do the same there.
 
 Then quit each browser on the device completely and reopen it.
