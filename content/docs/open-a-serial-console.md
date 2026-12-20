@@ -77,7 +77,7 @@ Rasputin models BMC ability **per node, not per cluster**: each management host 
 control plane which nodes it reaches *and what it can do for each one*. Power, restart and
 console are advertised separately, and a console additionally declares its fidelity, so a
 line-oriented or lossy console can be labeled instead of quietly disappointing you. Choosing
-a backend and naming the host node is done in **Settings → BMC** — see
+a backend and naming the host node is done in **Settings → NODE ACCESS → BMC** — see
 [Settings](/docs/settings/).
 
 ## Whether your hardware has a console at all
@@ -102,7 +102,7 @@ appliance.
 **No BMC section at all?** If you select a node and its controls panel has no BMC section — no
 power, no restart, no console, and no explanation anywhere — the cause is almost always that
 no management hardware has been selected for the cluster. BMC is off until you choose a
-backend in **Settings → BMC**, and while it is off the whole section is simply absent. Nothing
+backend in **Settings → NODE ACCESS → BMC**, and while it is off the whole section is simply absent. Nothing
 on the Nodes page says so. The other cause is that your BMC host does not list that particular
 node: each node gets only the controls its own management hardware can honor, so one unmapped
 slot shows a node with no BMC section beside its neighbours that have one. See
@@ -152,13 +152,13 @@ being up, which is exactly why it exists.
 Reaching a node's serial line puts you where someone standing in front of that machine with a
 keyboard would be — see *Signing in protects the web interface, not the box* in
 [Get in the first time](/docs/get-in-the-first-time/) for what a local console grants on a
-Rasputin OS node. What stands in front of it is the web interface's passkey gate and nothing
-narrower: anyone who can sign in to your cluster and open a node's controls can open a console
-on any node the management hardware advertises. The console screen itself asks you for
-nothing. Stated plainly: a signed-in operator with a BMC backend configured can reach a root
-console on any node it covers, so operator access is effectively root access on those nodes.
-The action that follows is to be deliberate about who you register a passkey for on this
-cluster.
+Rasputin OS node. What stands in front of it is the web interface's sign-in and the Admin
+role, and nothing narrower: only an account with the Admin role can open a console here, and it
+can open one on any node the management hardware advertises. The console screen itself asks
+you for nothing. Stated plainly: with a BMC backend configured, the Admin role reaches a root
+console on any node it covers, so giving someone Admin gives them root on those nodes. The
+action that follows is to be deliberate about who you give the Admin role to; see
+[Give someone access](/docs/give-someone-access/).
 
 **The consequence of each available choice.** On a BitScope rack the surprising part is that
 concurrency is **bus-wide, not per-node** — a rack's manager reaches all its blades over one
@@ -239,7 +239,7 @@ nothing until something happens. Restart the node from its controls and watch th
 which is the case this console is best at.
 
 **There is no `CONSOLE` button on any node.**
-No BMC backend is selected for the cluster. Choose one in **Settings → BMC** — see
+No BMC backend is selected for the cluster. Choose one in **Settings → NODE ACCESS → BMC** — see
 [Settings](/docs/settings/).
 
 **There is no `CONSOLE` button on a Turing Pi node.**
@@ -248,7 +248,7 @@ today. Use the board's own BMC console.
 
 **One node has no BMC section while its neighbours do.**
 That node is not among the targets the BMC host is configured with — both shipped hardware
-backends work from an operator-declared address map. Add it to the map in **Settings → BMC**.
+backends work from an operator-declared address map. Add it to the map in **Settings → NODE ACCESS → BMC**.
 
 **A gap in the scrollback.**
 A power command interrupted the bridge, or output was dropped under flood. Expected; nothing

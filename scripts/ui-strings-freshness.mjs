@@ -32,6 +32,13 @@
 //     `the archive did not pass verification`, …). agent/ is NOT read:
 //     calibration needed nothing from it, and every extra tree read makes a
 //     vanished label likelier to survive as an unrelated literal somewhere.
+//   * ui/identity-theme/src/login/messages/messages_en.properties: every value
+//     of the sign-in page's own message bundle. The cluster's sign-in page
+//     (`Create an account`, `Forgot your password?`, `Wrong sign-in name or
+//     password.`) renders these, not ui/ or api/ strings. Each value is decoded
+//     as java.text.MessageFormat writes it ('' is ', \uXXXX is its character)
+//     and split at its {n} arguments into literal fragments. A missing file is
+//     `broken`, never a pass: the sign-in page's labels would all go unchecked.
 // Comments are dropped on purpose: the UI source mentions labels in comments
 // ("The header's NODES ON LAN count"), and a renamed label surviving in a stale
 // comment must not count as present.
@@ -390,6 +397,29 @@ function lexGo(src, pairs) {
   return out;
 }
 
+const THEME_MESSAGES = 'ui/identity-theme/src/login/messages/messages_en.properties';
+
+// The sign-in theme's values: `key=value` lines, '' decoded to ' and \uXXXX to
+// its character, split at each {n} argument. A line with no `=` is skipped.
+function readTheme(cpDir) {
+  const p = join(cpDir, THEME_MESSAGES);
+  if (!existsSync(p)) {
+    throw new Broken(`the control-plane tree has no sign-in theme messages at ${THEME_MESSAGES} — the layout moved`);
+  }
+  const theme = new Set();
+  for (const line of readFileSync(p, 'utf8').split('\n')) {
+    if (/^\s*(?:#|!|$)/.test(line)) continue;
+    const eq = line.indexOf('=');
+    if (eq < 0) continue;
+    const value = line
+      .slice(eq + 1)
+      .replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
+      .replace(/''/g, "'");
+    for (const part of value.split(/\{\d+\}/)) { const v = fold(part); if (v) theme.add(v); }
+  }
+  return theme;
+}
+
 function buildCorpus(cpDir) {
   if (!existsSync(join(cpDir, 'ui')) || !existsSync(join(cpDir, 'api'))) {
     throw new Broken(`the control-plane tree has no \`ui/\` and \`api/\` — the layout moved or the download is empty`);
@@ -416,7 +446,8 @@ function buildCorpus(cpDir) {
   if (ui.size < MIN_CORPUS) {
     throw new Broken(`the UI corpus has ${ui.size} distinct string(s) from ${uiFiles.length} ui/ file(s), below the floor of ${MIN_CORPUS} — the extractor or the tree is broken, not the UI`);
   }
-  return { ui, api, splices: [...splices.values()], uiFiles: uiFiles.length, goFiles: goFiles.length, text: [...ui, ...api].join('\n') };
+  const theme = readTheme(cpDir);
+  return { ui, api, theme, splices: [...splices.values()], uiFiles: uiFiles.length, goFiles: goFiles.length, text: [...ui, ...api, ...theme].join('\n') };
 }
 
 // --- 3. the quoted labels, from the manual's prose ------------------------------
@@ -557,21 +588,27 @@ function evaluate() {
   } finally {
     if (cp.temp) rmSync(cp.dir, { recursive: true, force: true });
   }
-  corpus.exact = new Set([...corpus.ui, ...corpus.api]);
+  corpus.exact = new Set([...corpus.ui, ...corpus.api, ...corpus.theme]);
   const uiText = [...corpus.ui].join('\n');
+  const codeText = [...corpus.ui, ...corpus.api].join('\n');
   const missing = [];
-  const counts = { plain: 0, apiOnly: 0, splice: 0, common: 0, singleWord: 0 };
+  const counts = { plain: 0, apiOnly: 0, themeOnly: 0, splice: 0, common: 0, singleWord: 0 };
   for (const l of manual.labels) {
     const lost = [];
     let spliced = false;
     let apiOnly = false;
+    let themeOnly = false;
     for (const f of l.frags) {
-      if (corpus.text.includes(f)) { if (!uiText.includes(f)) apiOnly = true; continue; }
+      if (corpus.text.includes(f)) {
+        if (!codeText.includes(f)) themeOnly = true;
+        else if (!uiText.includes(f)) apiOnly = true;
+        continue;
+      }
       if (spliceMatch(f, corpus)) { spliced = true; continue; }
       lost.push(f);
     }
     if (lost.length) missing.push({ ...l, lost });
-    else counts[spliced ? 'splice' : apiOnly ? 'apiOnly' : 'plain']++;
+    else counts[spliced ? 'splice' : themeOnly ? 'themeOnly' : apiOnly ? 'apiOnly' : 'plain']++;
     // Weak protection, measured: every fragment is a single word, or every
     // fragment turns up in 2+ distinct extracted strings, so removing any one
     // control would not make the label disappear.
@@ -593,7 +630,7 @@ function renderFindings(r) {
   const n = manual.labels.length;
   const L = [MARKER, ''];
   L.push(
-    `Checked **${n}** UI label(s) that ${manual.pages} page(s) of \`${DOCS}/\` quote in inline code against the code of \`${CP_REPO}\` at its latest stable release **[\`${cp.tag}\`](${CP_URL}/tree/${cp.tag})**: ${corpus.ui.size} distinct strings from ${corpus.uiFiles} \`ui/\` files and ${corpus.api.size} from ${corpus.goFiles} \`api/\` Go files. Matching is case-insensitive, because the UI upper-cases much of its text at render time.`,
+    `Checked **${n}** UI label(s) that ${manual.pages} page(s) of \`${DOCS}/\` quote in inline code against the code of \`${CP_REPO}\` at its latest stable release **[\`${cp.tag}\`](${CP_URL}/tree/${cp.tag})**: ${corpus.ui.size} distinct strings from ${corpus.uiFiles} \`ui/\` files and ${corpus.api.size} from ${corpus.goFiles} \`api/\` Go files, and ${corpus.theme.size} from the sign-in theme's messages. Matching is case-insensitive, because the UI upper-cases much of its text at render time.`,
     '',
     '> **What this can and cannot tell you.** A label listed below is quoted by the manual but appears nowhere in the UI or api strings at that tag, in any case — so the control was almost certainly renamed or removed. A clean run proves much less: it cannot notice a label that is still there but whose behaviour changed; a short or common word (`STOP`, `SAVE`) is found somewhere almost always; and prose that describes a control without quoting it is invisible.',
     '',
@@ -627,7 +664,7 @@ function renderFindings(r) {
   L.push(
     '<details><summary>How much this run protects</summary>',
     '',
-    `- ${counts.plain + counts.apiOnly + counts.splice} of ${n} found: ${counts.plain} in \`ui/\` text, ${counts.apiOnly} only in \`api/\` strings, ${counts.splice} only as a runtime splice (literal text around one enum value).`,
+    `- ${counts.plain + counts.apiOnly + counts.themeOnly + counts.splice} of ${n} found: ${counts.plain} in \`ui/\` text, ${counts.apiOnly} only in \`api/\` strings, ${counts.themeOnly} only in the sign-in theme, ${counts.splice} only as a runtime splice (literal text around one enum value).`,
     `- **${counts.common} of ${n} (${pct(counts.common, n)}) are weakly protected**: every part of the label also appears in at least one other string, so removing one control would not make it disappear. ${counts.singleWord} (${pct(counts.singleWord, n)}) are single words.`,
     `- ${manual.candidates} distinct code spans in the manual; ${manual.candidates - n - manual.elsewhere.length} were filtered out as not UI text (${Object.entries(manual.skipped).sort().map(([k, v]) => `${k} ${v.length}`).join(', ')}).`,
     '',
@@ -668,8 +705,8 @@ try {
   body = renderFindings(r);
   const c = r.counts;
   console.log(`${status}: ${r.missing.length} missing of ${r.manual.labels.length} checked, from ${r.manual.candidates} distinct code spans, against ${CP_REPO}@${r.cp.tag}`);
-  console.log(`  corpus: ui=${r.corpus.ui.size} strings (${r.corpus.uiFiles} files), api=${r.corpus.api.size} strings (${r.corpus.goFiles} files), ${r.corpus.splices.length} splice pairs`);
-  console.log(`  found: plain=${c.plain} api-only=${c.apiOnly} splice=${c.splice}; weak (every part in 2+ strings)=${c.common}; single-word=${c.singleWord}`);
+  console.log(`  corpus: ui=${r.corpus.ui.size} strings (${r.corpus.uiFiles} files), api=${r.corpus.api.size} strings (${r.corpus.goFiles} files), theme=${r.corpus.theme.size} strings, ${r.corpus.splices.length} splice pairs`);
+  console.log(`  found: plain=${c.plain} api-only=${c.apiOnly}, ${c.themeOnly} only in the sign-in theme, splice=${c.splice}; weak (every part in 2+ strings)=${c.common}; single-word=${c.singleWord}`);
   for (const [why, list] of Object.entries(r.manual.skipped).sort()) console.log(`  filtered ${why}: ${list.length}`);
   for (const e of r.manual.elsewhere) console.log(`  NOT CHECKABLE ${JSON.stringify(e.label)}: ${e.why}`);
   for (const m of r.missing) console.log(`  MISSING ${JSON.stringify(m.label)} [${m.lost.join(' | ')}] on ${m.pages.join(', ')}`);

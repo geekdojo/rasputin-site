@@ -1,47 +1,44 @@
 ---
 title: "Settings"
-description: "Two settings you can change on a whim, and four that change how your cluster is reached, defended, and accessed — with the consequence of each choice spelled out."
+description: "The three Settings tabs: who has access, how your cluster sits on your network, and how you reach its nodes, with the consequence of each choice spelled out."
 weight: 100
-applies-to: "2026.09.4"
+applies-to: "2026.12.0"
 ---
 
-**Settings** is the last icon on the nav rail. Two of its sections are preferences you can
-flip freely. The other four decide how your cluster sits on your network and who can get
-into it, and each one gets its own section below.
+**Settings** is the last icon on the nav rail. It has three tabs, `ACCOUNTS`, `CLUSTER` and
+`NODE ACCESS`, and opens on `CLUSTER`. This page has one section per tab, in that order. Read
+a section before you touch its control.
+
+The theme picker, `APPEARANCE / THEME`, is no longer here: it is on your Profile, which your
+name in the top bar opens.
 
 `<cluster-id>` throughout is your cluster's own identifier, fixed when you provisioned it.
 
-## The two you can change freely
+## ACCOUNTS
 
-1. **Pick a theme.** Under **APPEARANCE / THEME**, click either card — **MISSION CONTROL**
-   (the default) or **CYBERDECK**. It applies instantly; there is no save button and no
-   reload. The choice is stored in *that browser on that device*, so it does not follow your
-   account, does not affect other operators, and does not carry to your phone.
-2. **Turn on recording, if you want history.** **METRICS & LOGS** is the switch for the
-   observability stack. Without it you still get node status, tasks and basic alerts; with it
-   you also get each node's CPU, memory and disk over time, container activity, searchable
-   logs, and threshold alerts. Switching it on confirms first, then downloads roughly 500 MB
-   the first time — expect a few minutes before charts fill in, and use the
-   **Follow it in Tasks →** link rather than watching the page. Recorded data keeps growing
-   and is not size-capped yet, so this is happiest on a control plane with an SSD or NVMe
-   drive rather than a memory card. Turning it off stops recording but **keeps everything
-   already recorded**, and turning it back on later picks up where it left off.
+Who can sign in, and what each person can do. See
+[Give someone access](/docs/give-someone-access/).
 
-Everything else on the page is in one of the four sections that follow. Read the section
-before you touch the control.
+## CLUSTER
 
-## Deployment Mode
+### Name
+
+`NAME` is a short label for the installation, shown as `CLUSTER` in the top bar. It is the
+same name first-run setup asks for. Renaming is free: it does not change your cluster id, the
+address you reach the cluster by, or anything about accounts, nodes or certificates.
+
+### Deployment Mode
 
 This single choice decides which half of Rasputin runs at all. Three cards; the current one
-carries a **CURRENT** badge and is not clickable, since changing means picking a different
-card. **+ Which mode is right for me?** swaps every card's one-line summary for a fuller
+carries a `CURRENT` badge and is not clickable, since changing means picking a different
+card. `+ Which mode is right for me?` swaps every card's one-line summary for a fuller
 explanation.
 
 | Mode | What it means |
 | --- | --- |
 | **Rasputin runs my internet connection** | The cable from your modem goes straight into Rasputin. It becomes your router — handing out addresses, running the firewall, and watching traffic for threats. The most control, and the biggest change to your network. |
 | **Join my existing network** | Your current router stays in charge and keeps doing the firewalling. Rasputin plugs into a spare port like any other device and runs your apps and storage. The lowest-risk way to start — nothing about your home network changes. |
-| **Give Rasputin its own protected network to learn on** | Badged **RECOMMENDED FOR LEARNING**. Your router stays, but Rasputin gets its own walled-off network branching off it, where you can set up the firewall, threat detection and network rules on a real network without risking the family's Wi-Fi. Your traffic passes through two routers, which is fine for almost everything. |
+| **Give Rasputin its own protected network to learn on** | Badged `RECOMMENDED FOR LEARNING`. Your router stays, but Rasputin gets its own walled-off network branching off it, where you can set up the firewall, threat detection and network rules on a real network without risking the family's Wi-Fi. Your traffic passes through two routers, which is fine for almost everything. |
 
 **What the two firewalling modes protect.** In *Rasputin runs my internet connection* and
 *Give Rasputin its own protected network to learn on*, Rasputin hands out addresses, runs
@@ -60,7 +57,7 @@ enrolled in the cluster. Without one, those two cards are grayed out and hoverin
 dual 2.5GbE)** or equivalent.
 
 **The consequences, per choice.** Changing the mode **reconfigures the firewall node** and
-takes effect within a minute or two. Picking a card opens a **Change deployment mode?**
+takes effect within a minute or two. Picking a card opens a `Change deployment mode?`
 confirmation that states the specific consequence first:
 
 - **To *Rasputin runs my internet connection*** — Rasputin becomes your router: it starts
@@ -82,7 +79,7 @@ you cannot undo is the disruption in the middle: devices that lost their lease w
 was no DHCP server have to get an address from somewhere, and if the machine you are working
 from is one of them you will be fixing it from the other side of the change.
 
-## Network DNS
+### Network DNS
 
 Off by default. Turning it on makes the control plane answer DNS **for your whole network**:
 it resolves your cluster's LAN app and node names — `jellyfin.lan.<cluster-id>.internal` and
@@ -104,15 +101,15 @@ depends on one machine. There is no second control plane to take over: while it 
 rebooting, devices pointed at it cannot resolve names — not your apps, and not the internet.
 Weigh that before you point the router at it.
 
-When the toggle reads **ANSWERING DNS**, the section shows the control plane's current LAN
-address, to point your router's DNS server at, and its MAC address with a **COPY** button.
+When the toggle reads `ANSWERING DNS`, the section shows the control plane's current LAN
+address, to point your router's DNS server at, and its MAC address with a `COPY` button.
 **Reserve that address in your router by MAC.** If the control plane's address moves the next
 time it reboots, every device on the network is pointed at a resolver that is no longer
 there. Both values are your cluster's own — read them off your screen.
 
-**Forward other lookups to** takes an address plus **SAVE**. Leave it blank for `auto`, which
+`Forward other lookups to` takes an address plus `SAVE`. Leave it blank for `auto`, which
 inherits the resolver the control plane itself was given; the page states underneath what it
-is actually forwarding to right now and appends *(auto)* when the value was chosen for you.
+is forwarding to right now and appends *(auto)* when the value was chosen for you.
 If it could not work out a safe upstream from your network, it says so in amber and falls
 back to a public resolver until you enter one.
 
@@ -120,19 +117,63 @@ back to a public resolver until you enter one.
 anything you pointed at it, your router's DNS setting above all, has to be pointed back by
 hand. Rasputin cannot undo a change you made in your router.
 
-## Operator SSH key
+### Metrics & logs
 
-The one SSH **public** key this cluster saves for you, so the Add-node wizard can prefill it
+`METRICS & LOGS` is the switch for the observability stack. Without it you still get node
+status, tasks and basic alerts; with it you also get each node's CPU, memory and disk over
+time, container activity, searchable logs, and threshold alerts. Switching it on confirms
+first, then downloads roughly 500 MB the first time. Expect a few minutes before charts fill
+in, and use the `Follow it in Tasks →` link rather than watching the page. Recorded data
+keeps growing and is not size-capped yet, so this is happiest on a control plane with an SSD
+or NVMe drive rather than a memory card. Turning it off stops recording but **keeps
+everything already recorded**, and turning it back on later picks up where it left off.
+
+## NODE ACCESS
+
+### Console root password
+
+The password `root` uses at a node's own console: a monitor and keyboard plugged into the
+node, or its serial console, reached through a management controller set up under
+[BMC / power & console](#bmc--power--console) below. No Rasputin image ships one. Root's
+console login is locked until you set a password, here or in first-run setup.
+
+**What it gives you.** A way into a node that SSH cannot reach, because the network is down or
+the node was enrolled without an SSH key.
+
+Type the password twice and press `SET ON ALL NODES`, or `CHANGE ON ALL NODES` once one is
+set. It needs at least 12 characters of printable text on one line; spaces are fine. Choose
+something you can type, because a console has no clipboard. Saving applies it to every node
+in the cluster, the control plane included, and to every node that joins later. It is never
+shown again: to change it, type a new one.
+
+Under the form, each node shows where it stands: `HOLDS IT`, `APPLYING…`,
+`HOLDS AN OLDER PASSWORD`, or `DID NOT TAKE IT` with the reason. `RE-APPLY TO ALL NODES` sends
+the saved password again, and `REFRESH` reads the list again.
+
+**What it does not protect.** It has nothing to do with SSH, which stays key-only: this
+password never opens it. Anyone who knows it and can reach a node's console, at the node or
+through the serial console, is root on that node.
+
+**The consequence.** A node that did not take it keeps whatever its console had before: locked,
+or an older password. A node that was off or disconnected gets the new password when it next
+connects to the control plane.
+
+**What you cannot take back.** Once set, the password can be changed but not removed: nothing
+on this page returns the consoles to locked.
+
+### SSH key for new nodes
+
+Under `SSH KEY FOR NEW NODES`: the one SSH **public** key this cluster saves for you, so the Add-node wizard can prefill it
 instead of asking you to paste a key at every enrollment. It is written into the enrollment
 file of each node you add after you save it.
 
 **Put your key here before you enroll anything, and take the prefill every time.** A node
 can only be given an SSH key as it is enrolled. A node enrolled without one has no network
-shell for the rest of its service — the only way into it is the local console, protected by
-a default password shared by every Rasputin OS node. Saving your key here once means every
-later enrollment offers it already filled in, so you cannot forget it on the node you add in
-a hurry. This is the single cheapest thing you can do now to avoid a node you can only fix
-by carrying a keyboard to it.
+shell for the rest of its service: the only way into it is its local console, which stays
+locked until you set a [console root password](#console-root-password). Saving your key here
+once means every later enrollment offers it already filled in, so you cannot forget it on the
+node you add in a hurry. This is the single cheapest thing you can do now to avoid a node you
+can only fix by carrying a keyboard to it.
 
 **What it protects.** Rasputin's OS image runs a key-only SSH server — no password
 authentication at all — and the image bakes in no key. A key seeded at enrollment is
@@ -168,11 +209,11 @@ edit, and the section links to it.
 cannot be treated as one; if you need a key to stop working on a node, you have to do it on the
 node.
 
-## BMC / power & console
+### BMC / power & console
 
 Out-of-band power control and a serial console for nodes reached by a management
 controller — the way to power-cycle a node that is not answering. The section states the
-current state after *Currently:*, which reads **OFF** until you select a backend.
+current state after *Currently:*, which reads `OFF` until you select a backend.
 
 **It is off until you choose a backend here.** Nothing is assumed and nothing is
 auto-detected: with no backend selected, no power or console controls appear anywhere in the
@@ -186,15 +227,15 @@ nothing else in the cluster. It does not discover your hardware: you pick the ba
 you name which node physically reaches the management bus. And it is not a substitute for
 the node being healthy — it acts on the chassis, not on what the node is running.
 
-The controls in brief: **BACKEND** is a list served by the cluster itself — *None (BMC off)*
+The controls in brief: `BACKEND` is a list served by the cluster itself — *None (BMC off)*
 plus the hardware Rasputin can currently drive, which is the **BitScope CB04B blade rack**,
 **Turing Pi 2 / 2.5 (network BMC)**, and a **Mock** backend for development.
-**BMC HOST NODE (owns the bus)** is required once a backend is chosen. Per-backend fields
-appear below it, and the Turing Pi flow has its own steps — **DETECT BOARD**, then an
-explicit **ACCEPT THIS BOARD** — walked through in the [Turing Pi
+`BMC HOST NODE (owns the bus)` is required once a backend is chosen. Per-backend fields
+appear below it, and the Turing Pi flow has its own steps — `DETECT BOARD`, then an
+explicit `ACCEPT THIS BOARD` — walked through in the [Turing Pi
 guide](/docs/turing-pi/).
 
-**What you cannot take back mid-flight.** **APPLY** confirms first, then pushes the selection
+**What you cannot take back mid-flight.** `APPLY` confirms first, then pushes the selection
 to the host node, which takes over the management bus and re-registers. Close any open serial
 console before you press it. The confirmation dialog says `Any open serial console closes.`,
 but what you will meet is a refusal: the control plane will not reconfigure BMC while a
@@ -219,15 +260,10 @@ connectivity as their leases renew. Something else on the network has to hand ou
 **The Firewall section vanished from the nav rail.**
 The cluster is in *Join my existing network* mode and has no firewall to configure.
 
-**Your theme didn't follow you to another browser, or to your phone.**
-It is a per-browser preference held in that browser's local storage, not a cluster setting.
-In a private window, or a browser with site storage disabled, it applies for the session and
-is forgotten when you close it.
-
 **Metrics is on but the charts are empty.**
 The first start downloads roughly 500 MB; give it a few minutes and follow the job from
-**Follow it in Tasks →**. While it is starting, any pull or health failure is shown in the
-**METRICS & LOGS** section itself rather than leaving you to hunt for it.
+`Follow it in Tasks →`. While it is starting, any pull or health failure is shown in the
+`METRICS & LOGS` section itself rather than leaving you to hunt for it.
 
 **Network DNS is on but names still don't resolve on your devices.**
 Turning it on makes the cluster *able* to answer; your router still has to point at the
@@ -235,7 +271,7 @@ control plane's LAN address, and that address should be reserved by MAC so it ca
 
 **The forwarding line under *Forward other lookups to* is amber.**
 The control plane could not work out a safe upstream resolver from your network and has
-fallen back to a public one. Enter an address and **SAVE**.
+fallen back to a public one. Enter an address and `SAVE`.
 
 **The BMC section shows an amber note about an environment variable on a node.**
 That node's agent was started with the backend fixed. It cannot be managed from this page
@@ -249,3 +285,7 @@ was enrolled with — change it on the node, or re-enroll.
 An earlier release kept a list of keys. Only the first was ever filled in by the wizard, so it
 is the key shown, and the others are ignored. Saving the key — even the same key again — or
 clearing it removes the ignored keys from this setting. That changes no node.
+
+**A node shows `DID NOT TAKE IT` under the console root password.**
+The line under it says why. A node that was off or disconnected gets the password when it next
+connects. For anything else, fix what the line names and press `RE-APPLY TO ALL NODES`.

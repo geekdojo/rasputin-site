@@ -25,7 +25,7 @@ Left to right:
 | **ALERTS** | `NONE`, `n CRIT`, `n WARN`, or `n CRIT · n WARN`. **Links to Alerts.** |
 | **TASKS RUNNING** | Jobs running right now. **Links to Tasks.** |
 | Clock | The current time in **UTC**, ticking every second. |
-| Your display name | Who is signed in. |
+| Your name | Who is signed in. It opens your Profile, and your role's badge sits beside it. |
 | **SIGN OUT** | Ends the session and returns you to the sign-in page. |
 
 Both node counters turn amber when the number is short of the total. **ALERTS** turns red

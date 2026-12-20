@@ -182,9 +182,9 @@ What's signed, precisely:
 
 Two steps are deliberately human-only:
 
-- **Passkey registration.** Sign-in is passkey-only — Touch ID, Windows Hello, or a
-  security key at `https://rasputin.local/setup`. No passwords exist, so there is nothing
-  for an agent to type. Walk the human to the browser and wait.
+- **Creating the first account.** The human creates it in the browser, starting at
+  `http://rasputin.local`: they choose the password and save the recovery codes. An agent
+  never types or holds those. Walk the human to the browser and wait.
 - **Adding more nodes.** The dashboard's Add-node wizard mints each new node's one-liner
   with an id-bound join token baked in. Don't hand-construct compute seeds
   (`RASPUTIN_NATS_URL`, `RASPUTIN_CP_JOIN_TOKEN`) — run the wizard's one-liner as given.

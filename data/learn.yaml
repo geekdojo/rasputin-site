@@ -137,8 +137,8 @@ lessons:
     minutes: 10
     prereqs: []
     anchors: ["ADR-0003"]
-    applies-to: "2026.08.5"
-    reviewed: 2026-09-12
+    applies-to: "2026.12.0"
+    reviewed: 2026-12-20
     lab: none
   - id: version-numbers.beginner
     title: "Why software has version numbers"
@@ -296,12 +296,12 @@ lessons:
     lab: build
   - id: passkeys.intermediate
     title: "What passkey-only sign-in costs"
-    description: "Choosing passkey-only sign-in with no password, reset or recovery, what that removes, and what it costs when the only way in is lost or broken."
+    description: "Choosing passkey-only sign-in with no password, reset or recovery, what that removes, and what it costs when the only way in is lost or broken, with Rasputin's first sign-in design, since replaced, as the case."
     minutes: 15
     prereqs: [passkeys.beginner]
     anchors: ["identity design", "rasputin-control-plane api/internal/auth/handlers.go"]
-    applies-to: "2026.08.5"
-    reviewed: 2026-09-12
+    applies-to: "2026.12.0"
+    reviewed: 2026-12-20
     lab: none
   - id: version-numbers.intermediate
     title: "What a calendar version stops telling you"

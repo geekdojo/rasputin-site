@@ -2,12 +2,12 @@
 title: "Restore a cluster"
 description: "Putting a cluster's identity back onto a re-flashed control plane from an adopted backup disk — the first-run-only window, why it needs no sign-in, and why your app data is deliberately left alone."
 weight: 62
-applies-to: "2026.10.5"
+applies-to: "2026.12.0"
 ---
 
 Use this page when the machine running your control plane has died. You flash a replacement,
-plug in your backup disk, and `/restore` puts your cluster back: your operators, passkeys, node
-tokens, keys and your apps' secret store. App data is restored separately, one app at a time.
+plug in your backup disk, and `/restore` puts your cluster back: your accounts and their sign-in
+methods, node tokens, keys and your apps' secret store. App data is restored separately, one app at a time.
 
 Before you start, you need all three:
 
@@ -24,21 +24,23 @@ Before you start, you need all three:
    backup was taken on.** [Get in the first time](/docs/get-in-the-first-time/#before-you-start)
    shows how to flash and where the name is set; older releases are on
    [the rasputin-os releases page](https://github.com/geekdojo/rasputin-os/releases). Stop that
-   page once the machine is powered on: do not press `REGISTER PASSKEY`, it closes restore for
-   good.
+   page once the machine is powered on: do not press `CREATE THE FIRST ACCOUNT`, it closes
+   restore for good.
 2. **Plug the adopted backup disk into the replacement machine.**
 3. **Open the sign-in page and press `RESTORE FROM BACKUP →`.** Do not press
-   `REGISTER PASSKEY`: it closes restore for good.
+   `CREATE THE FIRST ACCOUNT`: it closes restore for good.
 4. **Pick the disk under `1 · BACKUP DISK`.** Press `SCAN AGAIN` if you plugged it in late.
 5. **Pick a generation under `2 · GENERATION`.** The newest usable one is already selected.
 6. **Under `3 · UNLOCK THE ARCHIVE KEY`, choose `PASSPHRASE` or `RECOVERY CODE`** and type
    your secret.
-7. **Press `RESTORE THIS GENERATION`** and wait; the control plane restarts, which can take up
-   to four minutes.
-8. **Press `SIGN IN WITH YOUR PASSKEY`** and use the passkey you had before the machine died.
+7. **Press `RESTORE THIS GENERATION`** and wait while the control plane restarts. The page
+   moves on by itself when it is back; there is no time limit.
+8. **Press `SIGN IN`** and sign in as you did before the machine died.
 9. **Open [Alerts](/docs/respond-to-an-alert/) and check that no secret-store alert is open.**
    `The secret store is paused for a backup.` is normal while a backup runs.
-10. **Restore app data from Apps, one app at a time, only if you need to** — see
+10. **Redo the account changes made since the backup.** See
+    [What a restore undoes](/docs/what-a-restore-undoes/).
+11. **Restore app data from Apps, one app at a time, only if you need to** — see
     [Restoring one app's data](/docs/your-apps/#restoring-one-apps-data).
 
 ## Details
@@ -49,8 +51,10 @@ Read this before you start; it is the single most misread thing about restore.
 
 **Restored — the identity set:**
 
-- The control plane's database: your operators, your **passkeys**, your nodes' enrollment
-  tokens, and your app declarations.
+- The control plane's database: your **accounts and their sign-in methods**, your nodes'
+  enrollment tokens, and your app declarations. Sign-in comes back as it was when the backup
+  was taken, so every account change made since is undone; see
+  [What a restore undoes](/docs/what-a-restore-undoes/).
 - The **mesh certificate authority**.
 - The **mesh state**.
 - The **bus key**: the key every node checks the control plane's bus against, by its pin. Without
@@ -64,8 +68,8 @@ Read this before you start; it is the single most misread thing about restore.
 backup disk**, untouched. The page names them by volume twice: once under the generation you
 picked, and again in the result.
 
-> **IDENTITY ONLY.** This restores the database (users, passkeys, node tokens, app
-> declarations), the mesh certificate authority and the mesh state.
+> **IDENTITY ONLY.** This restores the database (accounts and their sign-in methods, node
+> tokens, app declarations), the mesh certificate authority and the mesh state.
 
 That on-screen notice does not mention the secret store, but the store is restored all the same.
 
@@ -112,44 +116,37 @@ drawer on Storage offers you both paths, adopt. The green callout says so in as 
 ### The cluster-id refusal
 
 `<original-name>` here is the name the dead cluster answered to. If the archive was written by a cluster with a **different name** than the one this box was
-flashed with, the page refuses to submit and explains why in full — that the archive's
-passkeys bind to `<original-name>.local`, that your nodes dial that name, and that you should
+flashed with, the page refuses to submit and explains why in full: that the archive's
+sign-in is bound to the original name, that your nodes dial that name, and that you should
 re-flash with the original cluster name before restoring.
 
 **This is not pedantry about labels.** Your cluster's name is load-bearing in two places the
 archive cannot reach:
 
-- **Your passkeys are bound to `<original-name>.local`.** A browser will not offer a passkey
-  to a site with a different name, so restored passkeys on a differently-named box are
-  unusable credentials.
+- **Sign-in is bound to the original name.** The sign-in page answers at
+  `sso-<original-name>.local`, and a browser offers a passkey only at the name it was made at,
+  so on a differently-named box the restored sign-in has nowhere to answer.
 - **Every node's connection address is derived from it.** Restored node tokens would have your
   nodes dialling a name that no longer answers.
 
 The archive restores credentials and tokens. It cannot restore the hostname — that was written
 when you flashed the machine. **So the fix is to re-flash the replacement with the original
 cluster name and come back.** Nothing is wrong with your disk, and refusing is the right
-outcome: the alternative is a box that half-works, with credentials nothing will offer and
+outcome: the alternative is a box that half-works, with a sign-in at the wrong name and
 nodes calling an address that does not exist.
 
-### If it does not come back — the four-minute deadline
+### If it does not come back
 
-The page polls every couple of seconds, waiting for the control plane to come back **reporting
-operators** — which is the only real proof that the restored database is the one now serving.
-That is why the wait is not a spinner with a guess on it.
+The page re-reads the control plane's status every couple of seconds and moves on only when
+the restored cluster answers that it is set up and its sign-in is ready. It waits on that
+fact, with no deadline: a cold start of sign-in can take minutes.
 
-It waits four minutes, which is generous on purpose: a restart is seconds, but an appliance
-with no battery-backed clock can hold its HTTPS listener considerably longer while it settles
-its time. After four minutes the page says the restore is staged but the control plane has not
-come back, and that **nothing on the backup disk was changed**.
-
-What to do, in order:
-
-1. **Press `RELOAD`.** If the control plane came back while the page was not looking, this
-   finds it.
-2. **If the address does not answer at all, power-cycle or restart the machine.** The staged
-   restore is not lost — it applies on the next start, whenever that is. **The backup disk does
-   not need to be attached for that restart**: everything the restore needs was copied off it
-   before the page ever said `RESTORING`.
+While it waits, the page shows `WAITING FOR THE CONTROLPLANE…` until the control plane answers
+again, then `Rasputin is back. Its sign-in isn't ready yet.` until sign-in is up. Under it, the
+page says what to do if Rasputin never comes back: restart the control plane. The staged
+restore is not lost; it applies at the next start, whenever that is. Nothing on the backup
+disk was changed. **The backup disk does not need to be attached for that restart**:
+everything the restore needs was copied off it before the page ever said `RESTORING`.
 
 ### Checking your nodes and the secret store afterwards
 
@@ -167,12 +164,12 @@ If another is open, read its detail on **Alerts**; the empty-store alert has its
 ### Why this page needs no sign-in, and when it closes forever
 
 The page and the two endpoints behind it are **unauthenticated**, and they have to be. A
-re-flashed control plane has no users, so there is no session to require and no passkey to
-present. Requiring one would make restore impossible in exactly the situation restore exists
+re-flashed control plane has no accounts, so there is no session to require and nobody to
+sign in as. Requiring one would make restore impossible in exactly the situation restore exists
 for.
 
 What gates it instead is the fact that decides whether a box is at first run at all: **does
-any operator exist?** The moment the first passkey is registered, both endpoints answer with a
+any account exist?** The moment the first account is created, both endpoints answer with a
 refusal and **stay closed for the life of the installation**. There is no setting, no
 override, and no re-opening. Visit `/restore` on a cluster that is already set up and the
 whole page is a refusal plus a `SIGN IN` button.
@@ -190,16 +187,17 @@ of it:
 
 So restoring onto a fresh box needs all three of: reach to a freshly flashed machine on your
 network, your backup disk physically plugged into it, and your custody secret. That is a
-description of you, doing the thing this page is for. It is the same open window that
-first-passkey registration already accepts on a fresh box on a private network, and it closes
-at the same moment.
+description of you, doing the thing this page is for. It is the same open window that creating
+the first account already accepts on a fresh box on a private network, and it closes at the
+same moment.
 
-**What that does not protect.** Restore stays open until the first passkey is registered, and
+**What that does not protect.** Restore stays open until the first account is created, and
 the archive secret is the only thing authorizing it. So the practical care is ordinary: keep the
-backup disk and its secret apart rather than together in the same bag, and register the first
-passkey on a replacement box once you are done rather than leaving it unfinished.
+backup disk and its secret apart rather than together in the same bag, and finish the restore,
+or create the first account, on a replacement box once you are done rather than leaving it
+unfinished.
 
-**What you cannot take back.** Registering the first passkey. Do the restore *before* you
+**What you cannot take back.** Creating the first account. Do the restore *before* you
 create an account on the replacement — getting back to this page afterwards means re-flashing
 the control plane onto a fresh partition.
 
@@ -210,7 +208,7 @@ disk's archive key here; that key is checked against the disk, sent once to the 
 over its secure connection, and discarded on both sides when the restore ends."*
 
 That is literally what happens. Your passphrase or recovery code is used **in the browser** to
-unwrap the disk's archive key. The browser then checks that the unwrapped key really belongs
+unwrap the disk's archive key. The browser then checks that the unwrapped key belongs
 to this disk before sending anything. The control plane repeats that check on its own side,
 against the marker it reads off the mounted disk rather than the listing your browser worked
 from — so the two catch different things: a wrong secret never leaves the browser, and a
@@ -261,8 +259,8 @@ its secrets would break your apps in ways no one could predict.
 ## Troubleshooting
 
 **`Restore is offered only before the first operator is registered`.**
-A passkey has been registered on this box and the window is closed permanently. Re-flash the
-control plane, then restore before registering anything.
+An account has been created on this box and the window is closed permanently. Re-flash the
+control plane, then restore before creating an account.
 
 **You cannot find restore in first-run setup.**
 It is not there and never was. Identity restore lives at `/restore`, reached from the sign-in
@@ -313,7 +311,7 @@ those letters, so an `O` typed where a `0` belongs still counts toward the 32 an
 
 **`The controlplane refused the key: it does not belong to this disk.`**
 This is the control plane's check, not the browser's. It re-derives the public key from the key
-it was handed and compares it with the marker on the disk it actually mounted, so you see this
+it was handed and compares it with the marker on the disk it mounted, so you see this
 when the key that arrived belongs to a different backup set, or the disk under it is not the
 one the request named. Restore from the disk the key belongs to. A key mismatch reported during
 *unlock* is a different fault — there the secret is right and the disk's own records disagree
@@ -342,7 +340,7 @@ was: use the one your old control plane last ran. A backup that old holds no sec
 The control plane started with an empty secret store on a cluster that had already been set up,
 so the secrets your apps were given are not there. Apps that use secrets cannot be deployed, and
 backups are refused so the empty store never replaces a good backup. Only a restore brings the
-store's data back, and restore is offered only before the first operator is registered. So
+store's data back, and restore is offered only before the first account is created. So
 re-flash the control plane with the original cluster name and the release your latest backup was
 taken on, then restore from that backup.
 
@@ -350,9 +348,11 @@ taken on, then restore from that backup.
 This build of the control plane has no restore surface wired. Nothing on this page will help;
 flash an appliance image.
 
-**The page sits in `STILL WAITING`.**
-The control plane has not come back with operators within four minutes. `RELOAD`, then restart
-the machine by hand — the restore applies on its next start, with or without the disk attached.
+**The restore page keeps waiting.**
+It shows `WAITING FOR THE CONTROLPLANE…` while the control plane has not come back, and
+`Rasputin is back. Its sign-in isn't ready yet.` once it is back but sign-in is not up. As the
+page says, if Rasputin doesn't come back, restart the control plane: the restore applies at its
+next start, with or without the disk attached. Nothing on the backup disk was changed.
 
 **Restored, but an app has no data.**
 Expected. App volumes are never restored by this page. Restore them per app from the app's
@@ -360,6 +360,11 @@ drawer in **Apps** — see [Restoring one app's data](/docs/your-apps/#restoring
 after checking whether the node's own copy is newer, because in many recoveries it is, and the
 right answer is to restore nothing.
 
-**Your old passkey is not offered on the sign-in page.**
-The cluster name does not match the one the archive was written by. See
+**`That passkey was made before Rasputin's sign-in changed and no longer works. Use your newer passkey or your password.`**
+The backup holds a passkey from before passwords arrived. Sign in with your password. See
+[Get in the first time](/docs/get-in-the-first-time/#signed-in-here-before-this-update-continue-with-your-passkey).
+
+**Your passkey is not offered on the sign-in page.**
+You are at a different address from the one it was made at, or the cluster name does not
+match the one the archive was written by. See
 [The cluster-id refusal](#the-cluster-id-refusal).

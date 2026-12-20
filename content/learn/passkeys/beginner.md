@@ -36,14 +36,14 @@ the page belongs to.
 ## A real example: Rasputin
 
 [Rasputin](https://github.com/geekdojo/rasputin-os) is an open-source system for running a small
-group of computers at home, called a cluster. Its sign-in is passkey-only.
+group of computers at home, called a cluster. Everyone signs in with a password, and a passkey
+is one way to sign in on top of it, an add-on to the password.
 [Its manual](https://rasputin.geekdojo.com/docs/get-in-the-first-time/#the-passkey-is-bound-to-the-clusters-name)
-says: *"There is no username field on the sign-in form, no password, no password reset, no
-emailed code, and no fallback."* Each cluster is reached at its own name, `<cluster-id>.local`,
-where `<cluster-id>` is the identifier fixed when the cluster was provisioned, and a name ending
-in `.local` works only inside your own network. Its decision record chose *"One name, one
-identity"*: the name you browse to is also the passkey's relying party ID. That is why you reach
-the cluster by its name and never by its IP address.
+explains the binding. You browse to the cluster at `<cluster-id>.local`, where `<cluster-id>` is
+the identifier fixed when the cluster was provisioned, and a name ending in `.local` works only
+inside your own network. The sign-in page itself is at `sso-<cluster-id>.local`, and that name is
+the passkey's relying party ID. So a passkey is offered only on that page, and never at the
+cluster's IP address.
 
 ## What happens when a page asks for a passkey
 

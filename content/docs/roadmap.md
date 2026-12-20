@@ -3,7 +3,7 @@ title: "Roadmap"
 description: "What we're building now, next, and later — honestly sequenced, kept current as reality changes, with no dates on anything unshipped."
 weight: 111
 applies-to: "evergreen"
-reviewed: 2026-11-02
+reviewed: 2026-12-20
 ---
 
 This is the order of execution — what we're building **now**, what comes **next**, and
@@ -21,6 +21,13 @@ Two ground rules:
   checked automatically — if it goes stale, our own CI files an issue against us.
 
 ## Recently shipped
+
+**Accounts and sign-in** — `2026.12.0`, 20 Dec 2026. Everyone who uses the cluster gets their
+own account, signs in with a password, and can add a passkey, a security key or an
+authenticator app as a second step. Recovery codes and an administrator's reset get a person
+back in after a forgotten password, with no email involved. Administrators give each account a
+role (Viewer, Operator or Admin) from Settings, and each person manages how they sign in from
+their own Profile. See [Give someone access](/docs/give-someone-access/).
 
 **Integrated secrets store** — `2026.10.2`, 19 Oct 2026; finished in `2026.10.6`, 2 Nov 2026.
 App secrets and the credentials you give an app live in an OpenBao store on the control-plane
@@ -105,10 +112,6 @@ a password manager, a security key, or your phone rather than from the desktop i
 an honest hardware buying guide and a living validated-devices page per node role, so nobody
 guesses what to order.
 
-**Your passkey on every device you own.** Add a passkey to the account you already have,
-give it a name, and revoke it when a device goes away — so a new laptop, phone or desktop
-enrolls in seconds instead of leaning on a credential that lives somewhere else.
-
 **Day-2 trust operations.** Rotation and revocation as first-class operations: scheduled
 node-credential rotation, certificate authority rollover with an operator-paced re-trust
 flow, immediate revocation, and fleet-wide SSH key management that rolls out canary-first.
@@ -122,8 +125,7 @@ the out-of-box experience — pre-built dashboards per node role and sensible de
 **Firewall depth.** Deterministic rule ordering and priorities, live WAN status in the
 UI, and intrusion-detection rules that update independently of image releases.
 
-**Roles and audit.** Operator/viewer roles enforced on every dangerous action, and an
-audit history of who did what, when.
+**Audit.** An audit history of who did what, when.
 
 **Fleet update depth.** The rollout itself has shipped; the controls around it follow —
 hold specific nodes back from a fleet-wide update, stop a run you've changed your mind
@@ -145,5 +147,5 @@ is audible.
 
 ---
 
-*Last reviewed: 2026-11-02. If this page and reality disagree, that's a bug —
+*Last reviewed: 2026-12-20. If this page and reality disagree, that's a bug —
 [tell us](https://github.com/geekdojo/rasputin-site/issues/new?title=Roadmap%20drift).*

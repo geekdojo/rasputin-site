@@ -17,12 +17,23 @@ the first group is in order — read it that way.
 Read these three in order on a new cluster.
 
 - **[Get in the first time](/docs/get-in-the-first-time/)** — your browser says the connection is
-  not private, and there is no password field. Start here.
+  not private, and you have no account yet. Start here.
 - **[Finish first-run setup](/docs/finish-first-run-setup/)** — you are signed in but the box is
   not a cluster yet: which setup cards you have to do, and which deployment mode to pick before
   anything is running.
 - **[Finding your way around](/docs/finding-your-way-around/)** — what the counters in the top bar
   are counting, and what sits behind each slot on the nav rail.
+
+## Accounts and sign-in
+
+- **[Give someone access](/docs/give-someone-access/)** — someone else wants to use the cluster:
+  they create an account, you choose their role.
+- **[Forgot your password](/docs/forgot-your-password/)** — you can't sign in, and Rasputin sends
+  no email: the three ways back in.
+- **[What a restore undoes](/docs/what-a-restore-undoes/)** — you restored from a backup, and
+  every account change since that backup is undone.
+- **[What if my control-plane disk is stolen?](/docs/what-if-my-control-plane-disk-is-stolen/)**
+  — what the disk holds, and what to change because of it.
 
 ## Nodes
 
@@ -59,7 +70,7 @@ Read these three in order on a new cluster.
 - **[Check your backups](/docs/check-your-backups/)** — is my data actually backed up? The one line
   that answers it, and the numbers that do not.
 - **[Restore a cluster](/docs/restore-a-cluster/)** — the control plane died and you are putting its
-  identity onto a replacement, before you register a passkey on it.
+  identity onto a replacement, before you create an account on it.
 
 ## Updates
 

@@ -1,77 +1,69 @@
 ---
 title: "Finish first-run setup"
-description: "The five setup cards on a freshly flashed control plane — the three that are required, the two that are not but matter anyway, and which deployment mode to pick when nothing is running yet."
+description: "The five setup cards on a freshly flashed control plane: the three that are required, the two that are not but matter anyway, and which deployment mode to pick when nothing is running yet."
 weight: 11
-applies-to: "2026.08.5"
+applies-to: "2026.12.0"
 ---
 
-**FIRST-RUN SETUP** turns a freshly flashed control plane into a cluster you can use. It is
+`FIRST-RUN SETUP` turns a freshly flashed control plane into a cluster you can use. It is
 not a wizard: all five cards are on screen at once in the order the control plane serves
 them, each one independently actionable. Do them in any order, and come back afterwards to
 change any of them.
 
-This picks up where [Get in the first time](/docs/get-in-the-first-time/) leaves off — that
-document installs the cluster's certificate and registers the passkey that *is* your
-account, and its last step hands you here.
+This picks up where [Get in the first time](/docs/get-in-the-first-time/) leaves off. That
+document installs the cluster's certificate and creates the first account, and its last step
+hands you here.
 
 <!-- SCREENSHOT: setup.png -->
 
 ## Do this
 
-1. **Sign in.** On a box whose setup is not complete you land on **FIRST-RUN SETUP**
-   automatically. To get back to it later, use the **FINISH SETUP →** link in the banner
-   under the top bar, or the setup row on **Alerts**, or type `/setup`.
-2. **Name your Rasputin.** Type a short label — the placeholder is `rasputin-home` — and
-   press **`SAVE`**. The card ticks, and the name appears as `CLUSTER` in the top bar.
-3. **Choose a deployment mode.** Click the card that matches how you physically plugged the
+1. **Sign in.** On a cluster whose setup is not complete, an administrator lands on
+   `FIRST-RUN SETUP` automatically. To get back to it later, use the `FINISH SETUP →` link in
+   the banner under the top bar, or the setup row on **Alerts**, or type `/setup`.
+2. **`Administrator account`** is already ticked: your account is the administrator, and the
+   card lists each administrator with how they sign in.
+3. **`Name your Rasputin`.** Type a short label (the placeholder is `rasputin-home`) and
+   press `SAVE`. The card ticks, and the name appears as `CLUSTER` in the top bar.
+4. **`Choose a deployment mode`.** Click the card that matches how you physically plugged the
    box in. Read [Which mode to pick now](#which-mode-to-pick-now) first: this is the
    consequential one, and clicking applies it immediately.
-4. **Open [Tasks](/docs/watch-what-the-cluster-is-doing/) and confirm the firewall job
+5. **Open [Tasks](/docs/watch-what-the-cluster-is-doing/) and confirm the firewall job
    succeeded.** Picking a mode submits one, and this page will not tell you if it failed.
-5. **Press `ENROLL <NODE-ID> IN MESH`** on the remote-access card, where `<NODE-ID>` is this
-   control plane's own node id in upper case. Nothing else will ever tick this card.
-6. **Check the trust card is green** and reads *Update signing is verified*. If it is amber,
+6. **`Set the console root password`** (optional). Type it twice and press
+   `SET ON ALL NODES`. See [Settings](/docs/settings/#console-root-password) for what it gives you.
+7. **Check `Verify PKI trust` is green** and reads *Update signing is verified*. If it is amber,
    stop and read [Update trust is not optional](#update-trust-is-not-optional).
-7. **Press `FINISH SETUP & CONTINUE`.** It is grayed out until the three required cards —
-   passkey, name, mode — are done; hovering it then says `Finish the required steps first`.
-   You land back on Nodes.
+8. **Press `FINISH SETUP & CONTINUE`.** It is grayed out until the three required cards
+   (administrator account, name and mode) are done; hovering it then says
+   `Finish the required steps first`. You land back on Nodes.
 
-**The passkey card is already ticked when you arrive**, because `/setup` is behind sign-in.
-Treat it as a record of a condition the page depends on rather than a task.
+**There is no nav-rail entry for this page.** The banner, the Alerts row and the redirect after
+sign-in are the only routes back, so bookmark `/setup` while the banner is still there.
 
-**There is no nav-rail entry for this page.** The banner, the Alerts row and the post-sign-in
-redirect are the only routes back, so bookmark `/setup` while the banner is still there.
+## Details
 
-**On the remote-access card and away-from-home access.** The mesh is the mechanism that could
-carry it and we demonstrate it on our own bench. This release does not claim working access
-from outside your home network. Read the card as "put the control plane on the private mesh",
-which is true and useful, rather than as a remote-access switch. See
-[the Mesh page](/docs/the-mesh/).
+### How the page decides a card is done
 
-## How the page decides a card is done
-
-**Every tick is measured, not remembered.** Each card is derived live from a probe on every
-visit — the sign-in subsystem for the passkey, the saved name, the mesh for membership, the
-update subsystem for the trust root. So the page cannot go stale and is always safe to
-re-open: if the mesh later forgets this node, that card goes back to un-done by itself and
-nothing needs resetting. The deployment mode is the one exception, deliberately — no probe
-can tell you which topology you *meant*, so it is the single piece of intent this page
-stores.
+**Every tick is measured, not remembered.** Each card is derived live on every visit: whether
+any account exists for the administrator card, the saved name, whether a console root password
+is set, the update subsystem for the trust root. So the page cannot go stale and is always
+safe to re-open. The deployment mode is the one exception, deliberately: no probe can tell you
+which topology you *meant*, so it is the single piece of intent this page stores.
 
 **Setup counts as complete only when both things are true:** every required card is done
 *and* you pressed the button, which writes the timestamp a finished page shows as
 `SETUP COMPLETE · <local date and time>`, in your browser's time zone. That second condition
-is not bureaucracy — signing in registers a passkey, so a box can reach "all required done"
-purely by detection, and the control plane will not declare your first hour finished on that
-basis.
+is deliberate: creating the first account ticks the administrator card on its own, so a box
+can reach "all required done" partly by detection, and the control plane will not declare
+your first hour finished on that basis.
 
 **The page keeps working afterwards.** Every control still functions and the timestamp
-replaces the Finish button. Use it later to rename the installation, to check trust and mesh
-are still as you expect, and to enroll the control plane in the mesh if you skipped it. Do
-**not** use it to change the deployment mode of a running cluster — use
-[Settings](/docs/settings/), which confirms first.
+replaces the Finish button. Use it later to rename the installation or to check trust is
+still as you expect. Do **not** use it to change the deployment mode of a running cluster:
+use [Settings](/docs/settings/), which confirms first.
 
-## Which mode to pick now
+### Which mode to pick now
 
 This single choice decides which half of Rasputin runs at all, and on this page it applies
 the moment you click — there is no confirm step and no `APPLY`. That is correct during
@@ -146,14 +138,14 @@ page's state as your only evidence. So after choosing a mode, open Tasks and con
 
 **What you cannot take back.** Nothing here is one-way — you can click a different card, and
 while nothing is live that costs you nothing, which is exactly why first-run is the cheap
-moment to decide. What you cannot undo is a failed firewall job silently leaving the stored
-mode and the box's real state out of step. Nothing is corrupted by that, but it stays that
+moment to decide. What you cannot undo is a failed firewall job leaving the stored mode and
+the box's real state out of step, with nothing on this page to say so. Nothing is corrupted by that, but it stays that
 way until you re-select the mode with the firewall node online, or press `APPLY` on the
 **Firewall** page. And once devices depend on this cluster, switching away from a firewalling
 mode stops being a free choice and becomes a disruption you have to plan — which is why that
 version of the change belongs on [Settings](/docs/settings/) and not here.
 
-## Update trust is not optional
+### Update trust is not optional
 
 The trust card has nothing to click; it reports what a probe found. The word "optional" on it
 is doing a lot of work. It is optional in exactly one sense — it does not block
@@ -178,9 +170,9 @@ badge. See [Roll out an update](/docs/roll-out-an-update/) for what that blocks.
 
 **What to do about it.** On Rasputin hardware the trust root is preinstalled, so on a real
 system an amber card means re-flash the OS image. The same copy also offers a
-`./scripts/pki-init.sh` route and a `RASPUTIN_UPDATE_TRUST=dev-permissive` start-up variable
-— **those are for a laptop checkout, not for hardware.** Do not use them to make the card go
-green on a box you intend to run.
+`./scripts/pki-init.sh` route. **That is for a developer's laptop checkout, not for
+hardware.** Do not use it to make the card go green on a box you intend to run. As the card
+says, there is no mode that skips the check.
 
 **What you cannot take back.** Nothing about the card itself: it is a reading, and it turns
 green on your next visit once a real trust root is in place. The cost is in the timing. On
@@ -190,9 +182,9 @@ empty box, than after you have built a cluster on it.
 ## Troubleshooting
 
 **`FINISH SETUP & CONTINUE` stays grayed out.**
-A required card is still un-done — look for the amber `REQUIRED` badge; only the passkey,
-name and mode cards carry one. The button is also briefly disabled while another card's write
-is in flight, and reads `FINISHING…` while your press is being handled.
+A required card is still un-done. Look for the amber `REQUIRED` badge; only the administrator
+account, name and mode cards carry one. The button is also briefly disabled while another
+card's write is in flight, and reads `FINISHING…` while your press is being handled.
 
 **The banner says setup isn't complete, but every card is ticked.**
 Nobody has pressed Finish. Open `/setup` and press `FINISH SETUP & CONTINUE`.
@@ -200,52 +192,37 @@ Nobody has pressed Finish. Open `/setup` and press `FINISH SETUP & CONTINUE`.
 **A finished page still shows badges.**
 `CURRENT` on your current mode card and `RECOMMENDED FOR LEARNING` on the learning card
 render unconditionally, including after setup is complete. They are labels, not outstanding
-work — only the amber `REQUIRED` badges disappear as cards are satisfied.
+work. Only the amber `REQUIRED` badges disappear as cards are satisfied.
 
 **Two of the three mode cards are dimmed and won't click.**
 No firewall-capable node is registered. Power the firewall node on, wait for it to register,
-and reload the page — or choose *Join my existing network*, which needs no firewall node.
+and reload the page, or choose *Join my existing network*, which needs no firewall node.
 
 **The mode ticked, but the firewall didn't change state.**
 The firewall job was submitted and failed, or could not be submitted at all. Open **Tasks**
 for the reason, then re-select the mode with the firewall node online, or press `APPLY` on
 the **Firewall** page.
 
-**The remote-access card never ticks.**
-It never will on its own. The background mesh reconciler enrolls firewall, compute and storage
-nodes automatically and deliberately never enrolls the control plane, so waiting for the mesh
-to converge waits forever. Press `ENROLL <NODE-ID> IN MESH` here, or use the enroll control on
-[the Mesh page](/docs/the-mesh/).
-
-**`Enrollment failed: <reason>`, or `Enrollment is still running`.**
-The card watches the enrollment job to a finish rather than ticking optimistically, so a
-failure is reported on the card instead of leaving a quietly wrong circle. "Still running"
-means the page waited about a minute and stopped watching; the job is unaffected. Real
-enrollment on modest hardware restarts the mesh daemon, waits for it, and brings the
-interface up, so a slow success is normal. Check **Tasks**, then reload this page.
-
-**An amber `RASPUTIN_SELF_NODE_ID` warning on the remote-access card.**
-The control-plane process was not told which node in inventory it is, so it cannot address
-its own agent. That is a configuration problem on the machine, not something this page can
-fix: set it as the card describes and restart the control plane.
+**`Rasputin can't check the administrator account right now.`**
+The page could not read the accounts. Reload it. The card's tick does not depend on that
+list, so it is still accurate.
 
 **The trust card is amber on real hardware.**
 The OS image's trust root is absent. Re-flash the OS image, and do not reach for the
-dev-permissive option — see [Update trust is not optional](#update-trust-is-not-optional).
+developer option. See [Update trust is not optional](#update-trust-is-not-optional).
 
 **`SAVE` on the name card stays grayed out.**
 The field is empty or holds only spaces. Leading and trailing spaces are trimmed, and you
 cannot submit an empty name from this card at all.
 
 **Renaming the installation didn't change the address you reach it by.**
-It never does. The name is a label — currently its only effect is the `CLUSTER` tile in the
-top bar, which reads `RASPUTIN` before you save one. It is not your cluster id; that was
+It never does. The name is a label; currently its only effect is the `CLUSTER` tile in the
+top bar, which reads `RASPUTIN` before you save one. It is not your cluster id: that was
 fixed when you flashed the machine, is what your address bar resolves, and cannot be changed
-from this page or any other. Renaming is free and has no effect on passkeys, nodes, or
+from this page or any other. Renaming is free and has no effect on accounts, nodes, or
 certificates. The card's copy mentions a later use as a mesh hostname prefix; that does not
 happen in this release.
 
-**The `Register a passkey` card is un-done.**
-You should not be able to see this page in that state, since `/setup` is behind sign-in. If
-you can, register on the sign-in page — see
-[Get in the first time](/docs/get-in-the-first-time/).
+**A node shows `DID NOT TAKE IT` under the console root password.**
+The line under it says why. A node that was off or disconnected gets the password when it
+next connects. For anything else, see [Settings](/docs/settings/#troubleshooting).

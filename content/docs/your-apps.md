@@ -199,7 +199,7 @@ classifies what its volumes hold, and it puts data into an existing install: it 
 one.
 
 This is the per-app half of recovery. The cluster-level half — the control plane's database,
-your passkeys and the mesh — is a separate flow on a separate page, and it never touches app
+your accounts and their sign-in methods, and the mesh — is a separate flow on a separate page, and it never touches app
 volumes; see [Restore a cluster](/docs/restore-a-cluster/).
 
 **What it protects.** Your live volumes, right up to the last answer. The flow is a request,
@@ -276,7 +276,7 @@ The `.lan` name is answered by the control plane's nameserver, and your devices 
 pointed at it — that is the **Network DNS** setting, and your router has to point at the
 control plane. See [Settings](/docs/settings/).
 
-**Your passkey works but an app's page shows a certificate warning.**
+**You can sign in but an app's page shows a certificate warning.**
 The app's certificate comes from the same cluster authority as the control plane's. A device
 that trusts one trusts the other, so this is a device that has not had the authority
 installed — see [Get in the first time](/docs/get-in-the-first-time/).

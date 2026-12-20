@@ -40,7 +40,7 @@ one extra reboot during first boot.
 
 **It is read at first boot, so this is a provisioning-time decision.** If the node you want as
 manager was not provisioned with the flag, provision it again with it set. Then choose that
-same node as the **BMC HOST** in Settings — the two have to agree, and nothing checks that for
+same node as the **BMC HOST** in Settings → NODE ACCESS → BMC — the two have to agree, and nothing checks that for
 you yet.
 
 ## Configure it in Settings
@@ -49,7 +49,7 @@ BMC is off until you select a backend. Nothing registers, nothing is advertised,
 control plane refuses every BMC operation until then — a cluster that has not been told about
 management hardware does not guess.
 
-Go to **Settings → BMC**, choose the **BitScope CB04B blade rack** backend, and pick your rack
+Go to **Settings → NODE ACCESS → BMC**, choose the **BitScope CB04B blade rack** backend, and pick your rack
 manager as the **BMC HOST NODE**. Every BMC command is routed to that node's agent, which is
 why it has to be the one node actually wired to the bus. Then fill in the three fields below
 and press **APPLY**.
@@ -128,7 +128,7 @@ console](/docs/open-a-serial-console/) covers what that means while you are usin
 
 **The OFF button cut power to the wrong node.**
 The address map is off by one, or two entries are swapped. Nothing validates it, so this is a
-typo rather than a fault. Correct it in **Settings → BMC** and walk the rack once with the
+typo rather than a fault. Correct it in **Settings → NODE ACCESS → BMC** and walk the rack once with the
 one-node-at-a-time check above.
 
 **No BMC controls appear anywhere after APPLY.**
