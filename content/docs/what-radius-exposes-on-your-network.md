@@ -65,8 +65,9 @@ The device keeps its secret in its own configuration, so a backup of that config
 hold it.
 
 A recorded request and its answer are enough to test guesses at the secret offline, away from
-your network. So a recording alone exposes a secret that can be guessed. When devices share a secret,
-one device's leaked configuration backup exposes the recordings of every device that uses it. That is why step 1 makes each device's secret with `GENERATE`.
+your network. So a recording alone exposes a secret that can be guessed. When devices share a
+secret, one device's leaked configuration backup exposes the recordings of every device that
+uses it. That is why step 1 makes each device's secret with `GENERATE`.
 
 A network password is not the person's account password. A recovered one opens gear at that
 person's level, and password Wi-Fi if you allow it, but never the console or any app. A gear
@@ -94,9 +95,9 @@ shows no warning. Turning off a running RADIUS shows one warning:
 `Disabling RADIUS will disable login capabilities for any service currently pointing to this RADIUS server.`
 
 While the identity service (the part of the control plane that holds accounts) is down or
-restarting, updates and backups of the control plane
-included, RADIUS gives gear logins no answer. New joins are refused, or pause until it is back,
-and sessions already running continue.
+restarting, updates and backups of the control plane included, RADIUS gives gear logins no
+answer. New joins are refused, or pause until it is back, and sessions already running
+continue.
 
 Gear set up with its own login as a fallback uses that login only when RADIUS gives no answer,
 never when RADIUS refuses. Gear without that fallback has no way in until RADIUS answers, and on
