@@ -28,6 +28,8 @@ topics:
     title: Intrusion detection
   - id: certificates
     title: Certificates
+  - id: radius
+    title: RADIUS
   - id: messaging
     title: Messaging
   - id: compatibility
@@ -121,6 +123,15 @@ lessons:
     anchors: ["rasputin-control-plane api/internal/mesh/tls.go"]
     applies-to: "2026.08.5"
     reviewed: 2026-09-12
+    lab: build
+  - id: radius.beginner
+    title: "What RADIUS, 802.1X and WPA-Enterprise are for"
+    description: "How a switch or access point asks a server whether a device may join, why a certificate per device beats one shared Wi-Fi password, and why a valid certificate is not permission, shown with openssl."
+    minutes: 25
+    prereqs: []
+    anchors: ["RADIUS design", "SEC-ENCRYPT exception for RADIUS over UDP", "rasputin-control-plane api/internal/radius"]
+    applies-to: "2026.12.0"
+    reviewed: 2026-12-21
     lab: build
   - id: messaging.beginner
     title: "How machines send each other messages"
@@ -276,6 +287,15 @@ lessons:
     applies-to: "2026.08.5"
     reviewed: 2026-09-12
     lab: build
+  - id: radius.intermediate
+    title: "What RADIUS over UDP leaves readable"
+    description: "Accepting RADIUS over UDP rather than refusing it, choosing the EAP methods, and staying silent rather than answering from a cache, what each costs, with Rasputin's RADIUS server as the case and a lab that sets a hidden gear password against EAP-TLS."
+    minutes: 35
+    prereqs: [radius.beginner, certificates.beginner]
+    anchors: ["RADIUS design", "SEC-ENCRYPT exception for RADIUS over UDP", "rasputin-control-plane api/internal/radius"]
+    applies-to: "2026.12.0"
+    reviewed: 2026-12-21
+    lab: build
   - id: messaging.intermediate
     title: "Choosing a transport for machines that come and go"
     description: "Choosing a message transport by direction and durability, what a queue fixes and what it only moves, and how to read a design for what actually shipped, with Rasputin's choice of NATS as the case."
@@ -421,7 +441,7 @@ lessons:
 tracks:
   - id: network-engineer
     title: Network engineer
-    topics: [system-shape, engineering-records, changing-state, names, firewalls, overlay-networks, certificates, intrusion-detection, monitoring]
+    topics: [system-shape, engineering-records, changing-state, names, firewalls, overlay-networks, certificates, radius, intrusion-detection, monitoring]
     skip-beginner: [changing-state]
     advanced: [names, overlay-networks]
   - id: software-developer
@@ -434,6 +454,6 @@ tracks:
     advanced: [updates]
   - id: operations
     title: Operations
-    topics: [system-shape, engineering-records, changing-state, provisioning, monitoring, updates, backup, certificates]
+    topics: [system-shape, engineering-records, changing-state, provisioning, monitoring, updates, backup, certificates, radius]
     skip-beginner: [changing-state]
     advanced: [updates, backup]
