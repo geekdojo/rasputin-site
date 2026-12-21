@@ -104,16 +104,17 @@ no terminal unless you add `-t`.
    - type a temporary password into `TEMPORARY PASSWORD` and press `CONFIRM`;
    - wait until `JOBS` shows `accounts.repair_reset — succeeded`.
 8. **Sign in.** Press `SIGN IN NORMALLY`. If you reset an account, sign in to it with the
-   temporary password, then choose a new password and save new recovery codes. The account is
-   an administrator again.
+   temporary password, then choose a new password and save new recovery codes. Once you have
+   done both, Rasputin gives the account its administrator role back.
 
 ## Details
 
 ### What a repair session can and cannot do
 
 A repair session shows the sign-in service's state and can restart it. It can reset the sign-in
-of one administrator or designated account, once. Nothing else in the console works in a
-repair session.
+of one account, once: an administrator, or an account whose role is waiting for it to finish
+setting up (its row in [Give someone access](/docs/give-someone-access/) shows
+`ROLE STARTS AT NEXT SIGN-IN`). Nothing else in the console works in a repair session.
 
 It restores nothing. Accounts that are gone stay gone: they come back only from a backup, by
 [restoring a cluster](/docs/restore-a-cluster/).
@@ -135,7 +136,7 @@ in while you work.
 The page asks you to confirm before it resets anything. Its confirmation reads, with the
 account's name in place of `<name>`:
 
-> This resets <name>'s sign-in: it removes their passkeys, security keys, authenticator apps,
+> This resets `<name>`'s sign-in: it removes their passkeys, security keys, authenticator apps,
 > recovery codes and roles, and sets the temporary password you type. They sign in with it,
 > choose a new password and save new recovery codes, then they are an administrator again, and
 > their account no longer requires a second step. This is recorded and raises an alert.
@@ -149,7 +150,8 @@ One repair session resets one account. To reset another, make a new code.
 
 - The screen shows a `login:` prompt. Nothing logs in by itself.
 - A serial login exists only where the repair page lists the serial way. There is none on an
-  amd64 control plane, and none on a control plane that hosts the management-controller link.
+  amd64 control plane, and none on a control plane that drives a
+  [BitScope blade rack](/docs/bitscope-rack/#the-rack-manager) over its serial port.
 - `root` is locked at the console until a console root password is set.
 - SSH accepts keys only, never a password.
 - The browser serial console in [Open a serial console](/docs/open-a-serial-console/) needs a
