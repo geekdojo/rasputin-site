@@ -1,0 +1,146 @@
+---
+title: "What RADIUS exposes on your network"
+description: "Turning on RADIUS lets people sign in to Wi-Fi, wired ports and network gear with their Rasputin account. What that leaves readable on your network, what it can lock out, and what you can do about each."
+weight: 16
+applies-to: "2026.12.0"
+---
+
+Read this before you turn on `Enable RADIUS`. It lists what you accept when you do: what
+crosses your network readable, and what RADIUS can lock out.
+
+## Do this
+
+1. **Make the secret for each device on UDP with `GENERATE`**, and never give two devices the
+   same secret.
+2. **Keep every network device's configuration backup as secret as a password.** It holds that
+   device's secret.
+3. **Register a device on RadSec (RADIUS inside TLS) when its own manual says it offers RadSec.**
+4. **Put your gear's management addresses on a segment only administrators can reach.** That
+   segment must still reach the control plane's LAN address on UDP 1812 and 1813 (and TCP 2083
+   for RadSec gear), and accept UDP 3799 from it.
+5. **Keep each device's own administrator login set as its fallback login method.** Your gear's
+   manual says how.
+6. **Leave the switch ports and Wi-Fi that Rasputin's own nodes use outside RADIUS.**
+7. **Leave `Allow network passwords for Wi-Fi` off** unless a device can't hold a certificate.
+
+## Details
+
+### What Rasputin does about it
+
+- `GENERATE` gives each device its own random secret of 16 characters. A secret you paste
+  instead must be 16 to 128 characters long.
+- Every login request must carry a Message-Authenticator, a keyed check over the whole packet.
+  No device is exempt.
+- A request from an address you haven't registered gets no answer.
+- RADIUS listens only on the control plane's LAN addresses.
+- No request is passed on to another server.
+- No log holds a user name or a password. For each decision, Rasputin records the outcome, the
+  device and an account id that doesn't name the person.
+- A device registered on RadSec sends its requests inside TLS on TCP 2083
+  ([RFC 6614](https://www.rfc-editor.org/rfc/rfc6614)), and Rasputin opens that port only while
+  at least one such device exists. RadSec gear gets a certificate of its own and uses the fixed
+  secret the standard sets, so step 1 applies to devices on UDP only.
+
+### What crosses your network readable
+
+Over UDP, RADIUS hides only the password, and every other part of a request crosses readable
+([RFC 2865](https://www.rfc-editor.org/rfc/rfc2865)). A recording of the traffic between your
+gear and the control plane shows:
+
+- the user name, and the MAC address of the device signing in;
+- every other detail in the request, such as the switch port or access point it came from;
+- the answer: let in, or refused;
+- the session start and stop messages, which cross the same way on UDP 1813;
+- Rasputin's own sign-off messages to the gear, which end a person's live session, on UDP 3799.
+
+### What hides a gear password, what undoes it, and what it opens
+
+When someone signs in to a switch, access point or firewall, the gear sends their network
+password to RADIUS. That is a separate password each person sets in their Profile for gear and
+password Wi-Fi. Over UDP, that password is hidden only by MD5, keyed on the device's shared
+secret. A gear administrator's code rides at the end of the password, under the same hiding. A
+recorded code can't be used again.
+
+The device keeps its secret in its own configuration, so a backup of that configuration can
+hold it.
+
+A recorded request and its answer are enough to test guesses at the secret offline, away from
+your network. So a recording alone exposes a secret that can be guessed. When devices share a secret,
+one device's leaked configuration backup exposes the recordings of every device that uses it. That is why step 1 makes each device's secret with `GENERATE`.
+
+A network password is not the person's account password. A recovered one opens gear at that
+person's level, and password Wi-Fi if you allow it, but never the console or any app. A gear
+administrator login also needs a fresh code. A person who reuses their account password's text
+as their network password exposes their account password too, so tell people to choose a
+network password they use nowhere else.
+
+A recording plus the device's secret, learned at any later time, gives the password back.
+Changing the secret afterwards does not protect recordings made before the change.
+
+### Wi-Fi with a certificate, and Wi-Fi with a password
+
+Wi-Fi with a per-device certificate (802.1X with EAP-TLS) keeps the credential exchange inside
+TLS, so a recording shows only the outer details listed above. Password Wi-Fi carries the
+network password inside a TLS tunnel too.
+
+Password Wi-Fi is off by default, and `Allow network passwords for Wi-Fi` turns it on. While it
+is on, a device that doesn't check the name on the server's certificate can hand the password to
+an access point that uses the same Wi-Fi name.
+
+### What RADIUS can lock out
+
+Turning on `Enable RADIUS` changes nothing on your network until you point gear at it, and it
+shows no warning. Turning off a running RADIUS shows one warning:
+`Disabling RADIUS will disable login capabilities for any service currently pointing to this RADIUS server.`
+
+While the identity service (the part of the control plane that holds accounts) is down or
+restarting, updates and backups of the control plane
+included, RADIUS gives gear logins no answer. New joins are refused, or pause until it is back,
+and sessions already running continue.
+
+Gear set up with its own login as a fallback uses that login only when RADIUS gives no answer,
+never when RADIUS refuses. Gear without that fallback has no way in until RADIUS answers, and on
+some gear only a factory reset gets back in.
+
+RADIUS on the switch ports or Wi-Fi that Rasputin's own nodes use can keep the cluster off its
+own network while RADIUS restarts.
+
+100 wrong network passwords in a row turn off that person's network password, and a success
+resets the count. Anyone who reaches a gear login page, or password Wi-Fi, can cause this. Web
+sign-in and certificate Wi-Fi are untouched. A warning alert names the person, and setting a new
+network password restores it.
+
+On gear that doesn't accept sign-off messages, a person you remove keeps a live session for up
+to seven days.
+
+Whether gear can reach RADIUS at all depends on where it sits:
+
+- Gear on the cluster's own segment reaches RADIUS in every deployment mode.
+- Under *Join my existing network*, gear on another VLAN reaches RADIUS only if your own network
+  passes UDP 1812 and 1813 (and TCP 2083 for RadSec gear) to the control plane, and UDP 3799
+  back from it.
+- *Rasputin runs my internet connection* has no other segment for gear to sit on.
+- Under *Give Rasputin its own protected network to learn on*, gear on your household's main
+  network can't reach RADIUS.
+
+Reflashing the control plane without a restore voids every Wi-Fi certificate, and each person
+issues new ones for their devices.
+
+## Troubleshooting
+
+### No one can sign in to a switch while the control plane updates
+
+The update restarts the identity service, and RADIUS gives the switch no answer until it is
+back. Use the switch's own administrator login, where it is set as the fallback (step 5). A
+switch without that fallback lets you in again once RADIUS answers.
+
+### New devices can't join Wi-Fi for a moment during an update or backup
+
+An update or a backup restarts the identity service, and new joins pause until it is back.
+Devices already on Wi-Fi stay on. Join again once it finishes.
+
+### Someone's network password stopped working
+
+100 wrong passwords in a row turned it off. Anyone who reaches a gear login page, or password
+Wi-Fi, can cause that. A warning alert names the person. They set a new one under
+`NETWORK PASSWORD` in their Profile.
