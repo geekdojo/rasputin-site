@@ -31,8 +31,8 @@ with no per-device override, and sends no reply to a request without it.
 Gear logins and Wi-Fi use RADIUS differently. A gear login uses **PAP** (the Password
 Authentication Protocol): the gear forwards the typed password, hidden with the shared secret.
 Wi-Fi uses a device certificate inside TLS (EAP-TLS), the encryption under HTTPS. Access is
-granted per person, separately from the roles in Rasputin's own web console: `Join the network`,
-and gear access of none, read-only or administrator.
+granted per person, by grants of its own (`Join the network`, and gear access of none, read-only
+or administrator), kept apart from the roles in Rasputin's own web console.
 
 Most gear speaks RADIUS only over **UDP**, and over UDP nothing is encrypted. Every decision below
 starts from that.
@@ -167,7 +167,8 @@ sh xor.sh "$(cat hidden.txt)" "$(sh hex.sh guess.bin)"
 The first line is the same on every run and on both platforms: `hunter2-gear` in hex, then the four
 `00` padding bytes. XOR with the same value twice gives back the start. The second line, from the
 wrong secret, is noise and changes on every run. The hiding is only as strong as the secret, and a
-recording made today stays readable for as long as the secret does.
+recording made today can be read by anyone who later learns that secret, even after the secret is
+changed.
 
 **5. Option B: a device proves itself with a key.** EAP-TLS runs inside TLS, anchored by the
 network's CA; this step models only its proof, a signature over a fresh random challenge.
@@ -240,8 +241,8 @@ rm -rf udp-lab
 1. The hidden value is the padded password XOR a key made from the secret and the authenticator.
    Anyone with both rebuilds the key, and XOR with it undoes the hiding.
 2. That secret unlocks the passwords in every recording from every switch, not just one.
-3. Gear falls back to its own login only on no answer, never on a reject, so silence keeps the
-   gear's own way in while nothing is accepted.
+3. Gear such as NETGEAR's M4250 falls back to its own login only on no answer, never on a reject,
+   so silence keeps that way in while nothing is accepted.
 4. A signature over the new challenge. Only the phone's private key can make one.
 
 ## Where to go next
