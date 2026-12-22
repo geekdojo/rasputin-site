@@ -1,0 +1,32 @@
+{{ define "main" }}
+<section class="band">
+  <div class="wrap">
+    <h1>Thanks for reporting your install.</h1>
+    <div class="prose">
+      <p>Thank you for helping us see how Rasputin reaches people.</p>
+      <p><a href="{{ "docs/" | relURL }}">Back to the docs</a></p>
+    </div>
+  </div>
+</section>
+{{- /* If the visitor arrived through a tagged campaign link in this browser,
+     record one campaign event. With no stored campaign, or outside a
+     production build (no window.rasputinCampaign), this does nothing. */}}
+<script>
+(function () {
+  var rc = window.rasputinCampaign, c = rc && rc.get();
+  if (!c) return;
+  {{- /* goatcounter is count.js's global, read bare (no window. prefix) with a
+       typeof guard so an absent count.js is no error. */}}
+  function counter() {
+    return typeof goatcounter !== "undefined" && goatcounter && goatcounter.count ? goatcounter : null;
+  }
+  function send() {
+    var g = counter();
+    if (g) g.count({path: "installed-campaign-" + c, event: true});
+  }
+  if (counter()) { send(); return; }
+  var tag = document.querySelector("script[data-goatcounter]");
+  if (tag) tag.addEventListener("load", send);
+})();
+</script>
+{{ end }}

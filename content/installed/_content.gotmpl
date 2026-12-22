@@ -1,0 +1,7 @@
+{{- /* The /installed/<source>/ pages the control plane's install report opens.
+     GoatCounter counts each page load; the weekly growth read sums them per
+     source (geekdojo/geekdojo-brain#1210). The list is the dialog's answer set:
+     change it only with the control plane and the brain's reader. */ -}}
+{{- range slice "search" "youtube" "reddit-forum" "social" "directory" "friend" "other" "unknown" }}
+  {{- $.AddPage (dict "path" . "title" "Thanks for reporting your install") }}
+{{- end }}
