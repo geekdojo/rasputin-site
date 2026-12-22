@@ -11,11 +11,11 @@
       try {
         var s = window.localStorage, raw = s.getItem(KEY), e = null;
         if (raw === null) return null;
-        try { e = JSON.parse(raw); } catch (x) { e = null; }
+        try { e = JSON.parse(raw); } catch (x) { e = null; } // malformed entry: treated as none, removed below
         if (e && typeof e.c === "string" && RE.test(e.c) &&
             typeof e.exp === "number" && Date.now() <= e.exp) return e.c;
         s.removeItem(KEY);
-      } catch (x) {}
+      } catch (x) {} // storage blocked or disabled: no campaign, nothing to report
       return null;
     }
   };
@@ -24,6 +24,6 @@
     if (v !== null && RE.test(v)) {
       window.localStorage.setItem(KEY, JSON.stringify({c: v, exp: Date.now() + TTL}));
     }
-  } catch (x) {}
+  } catch (x) {} // storage blocked or full: the visit simply goes unattributed
 })();
 </script>

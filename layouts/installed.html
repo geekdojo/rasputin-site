@@ -15,11 +15,16 @@
 (function () {
   var rc = window.rasputinCampaign, c = rc && rc.get();
   if (!c) return;
-  function send() {
-    var g = window.goatcounter;
-    if (g && g.count) g.count({path: "installed-campaign-" + c, event: true});
+  {{- /* goatcounter is count.js's global, read bare (no window. prefix) with a
+       typeof guard so an absent count.js is no error. */}}
+  function counter() {
+    return typeof goatcounter !== "undefined" && goatcounter && goatcounter.count ? goatcounter : null;
   }
-  if (window.goatcounter && window.goatcounter.count) { send(); return; }
+  function send() {
+    var g = counter();
+    if (g) g.count({path: "installed-campaign-" + c, event: true});
+  }
+  if (counter()) { send(); return; }
   var tag = document.querySelector("script[data-goatcounter]");
   if (tag) tag.addEventListener("load", send);
 })();
