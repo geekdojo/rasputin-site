@@ -1,0 +1,29 @@
+{{- /* Campaign capture (geekdojo/geekdojo-brain#1210). Remembers a valid
+     utm_campaign for 30 days in this browser, so an install report opened
+     here later can be attributed to it. Nothing else is stored, and the
+     value is never written to the page, the URL or the console. This script
+     is the site's only home of the key, the pattern and the expiry. */ -}}
+<script>
+(function () {
+  var KEY = "rasputin-campaign", RE = /^[a-z0-9_-]{1,40}$/, TTL = 2592000000;
+  window.rasputinCampaign = {
+    get: function () {
+      try {
+        var s = window.localStorage, raw = s.getItem(KEY), e = null;
+        if (raw === null) return null;
+        try { e = JSON.parse(raw); } catch (x) { e = null; }
+        if (e && typeof e.c === "string" && RE.test(e.c) &&
+            typeof e.exp === "number" && Date.now() <= e.exp) return e.c;
+        s.removeItem(KEY);
+      } catch (x) {}
+      return null;
+    }
+  };
+  try {
+    var v = new URLSearchParams(window.location.search).get("utm_campaign");
+    if (v !== null && RE.test(v)) {
+      window.localStorage.setItem(KEY, JSON.stringify({c: v, exp: Date.now() + TTL}));
+    }
+  } catch (x) {}
+})();
+</script>

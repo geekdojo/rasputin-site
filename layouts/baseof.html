@@ -46,6 +46,7 @@
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
 {{ end -}}
 {{ if hugo.IsProduction -}}
+{{ partial "campaign.html" . }}
 <script data-goatcounter="https://geekdojo-rasputin.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 {{ end -}}

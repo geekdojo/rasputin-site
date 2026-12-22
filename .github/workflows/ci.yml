@@ -46,6 +46,13 @@ jobs:
         # --gc surfaces dangling references; a broken ref/relref or template
         # error makes hugo exit non-zero, failing the gate.
         run: hugo --minify --gc
+      - name: Install-report pages
+        # The /installed/<source>/ pages are counted, never linked; a missing,
+        # indexed or linked page only shows up as a wrong count, so check the build.
+        run: python3 test/installed_pages_test.py public
+      - name: Campaign capture
+        # Runs the built campaign and report scripts against fake browser globals.
+        run: node --test test/campaign_test.mjs
 
   # bootstrap.sh is served verbatim from static/ and is the first thing a new
   # operator runs as root, so it gets a gate of its own. The seed it writes is a
