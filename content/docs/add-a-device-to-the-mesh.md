@@ -44,7 +44,7 @@ tailscale up --login-server=<your-rasputin-mesh-url> --auth-key=<your-key>
 The two placeholders are not equal. **`<your-key>` is already substituted for you** — what the
 banner copies contains the real key. **`<your-rasputin-mesh-url>` is a literal placeholder**
 and is the one part you replace: use the **`login server`** URL from the mesh header, which
-looks like `https://<cluster-id>.local:18080`.
+looks like `https://<cluster-id>.local`.
 
 **On a Linux device, add `--accept-routes` if it needs a subnet route.** A Linux Tailscale
 client ignores the subnet routes the mesh offers unless it is told to accept them, and the
