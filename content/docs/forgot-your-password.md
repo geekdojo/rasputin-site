@@ -1,7 +1,7 @@
 ---
 title: "Forgot your password"
 description: "Three ways back into an account after a forgotten password: a passkey, a recovery code, or an administrator. Rasputin sends no email."
-weight: 14
+weight: 15
 applies-to: "2026.12.0"
 ---
 
@@ -41,7 +41,8 @@ signs you out on your other devices. Sign in there again with the new password.
 
 **An administrator's reset sets a role aside.** If you are an operator or an administrator, an
 administrator's `RESET PASSWORD` sets your role aside until you have chosen your new password
-at your next sign-in. Your role comes back once you have.
+at your next sign-in. Your role comes back once you have. Only your own role is set aside: a
+role a group gives you stays.
 
 **The temporary password is told in person.** Don't send it in a message or write it into a
 file. You replace it at your next sign-in, so it is short-lived either way.
