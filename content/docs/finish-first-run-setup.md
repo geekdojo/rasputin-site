@@ -36,7 +36,8 @@ hands you here.
    stop and read [Update trust is not optional](#update-trust-is-not-optional).
 8. **Press `FINISH SETUP & CONTINUE`.** It is grayed out until the three required cards
    (administrator account, name and mode) are done; hovering it then says
-   `Finish the required steps first`. You land back on Nodes.
+   `Finish the required steps first`. You land back on Nodes, which on a newly set-up cluster
+   asks `Rasputin is ready. Help us count installs?` once: choose `Report this install` or `Skip`.
 
 **There is no nav-rail entry for this page.** The banner, the Alerts row and the redirect after
 sign-in are the only routes back, so bookmark `/setup` while the banner is still there.
@@ -178,6 +179,15 @@ says, there is no mode that skips the check.
 green on your next visit once a real trust root is in place. The cost is in the timing. On
 hardware the fix is re-flashing the OS image, so this is much cheaper to notice now, on an
 empty box, than after you have built a cluster on it.
+
+### Reporting the install
+
+**`Report this install` opens a thank-you page on rasputin.geekdojo.com that counts installs.**
+It opens in a new tab, with an optional answer to where you first heard about Rasputin. The
+cluster itself sends nothing: only your browser opening that page is counted.
+
+**`Skip` opens nothing.** Either way the question is asked once per cluster and does not come
+back. A cluster that was already set up, upgraded or restored never asks it.
 
 ## Troubleshooting
 
