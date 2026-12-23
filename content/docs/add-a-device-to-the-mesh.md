@@ -25,8 +25,10 @@ Before you start:
 1. **Sign in at `https://<cluster-id>.local`** on any computer at home, and open Profile.
    Profile opens by itself if your account has no Rasputin role. Otherwise, press your name in
    the top bar.
-2. **Find `ADD A DEVICE`.** It lists the steps and commands with your cluster's address
-   already filled in, so you can copy them from there.
+2. **Find `ADD A DEVICE` just below `YOUR DEVICES`.** It lists the steps and commands with
+   your cluster's address already filled in, so you can copy them from there. If Profile also
+   has a `NETWORK` section, the `ADD A DEVICE` inside it is for Wi-Fi certificates, not the
+   mesh.
 3. **On the new device, follow its section below**:
    [iPhone or iPad](#iphone-or-ipad), [Mac](#mac), [Windows](#windows) or [Linux](#linux).
    Each section is complete on its own.

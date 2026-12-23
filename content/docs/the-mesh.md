@@ -2,7 +2,7 @@
 title: "What the mesh gives you"
 description: "Your cluster runs its own private tailnet: nodes join themselves, your devices join when you sign in on them, and things answer to a different name over the mesh than they do on your LAN."
 weight: 90
-applies-to: "2026.08.5"
+applies-to: "2026.12.1"
 ---
 
 **Mesh** is your cluster's own private network. Every Rasputin node joins it, you can add
@@ -21,7 +21,7 @@ account is created anywhere.** The coordinator is yours, on your hardware.
 
 1. **Look at `Mesh → DEVICES`.** Your nodes are already there. You do not add them —
    firewall, compute, and storage nodes enroll automatically when they register with the
-   control plane, and the control plane itself joins during first-run setup.
+   control plane, and the control plane enrolls itself the same way.
 2. **Add your own laptop or phone** by signing in on it with your Rasputin account, from
    `ADD A DEVICE` in Profile. This is the only task in this section most people ever do. See
    [Add a device to the mesh](/docs/add-a-device-to-the-mesh/).
@@ -106,11 +106,11 @@ reads exactly this way: `IN SYNC`, `never applied`. Nothing is wrong.
 The rest of the header row is three facts about the mesh itself: **`login server`**, the
 address your devices join at, `https://<cluster-id>.local`; **`user`**, the account that owns
 your nodes and every device joined with a key (a device joined by signing in belongs to the
-person who signed in); and
-**`backend`**, normally `headscale`. Two other backend values each come with a warning
-banner — **`mock`** means enrollments and addresses on screen are *simulated* and not a real
-tailnet, and **`unavailable`** means no coordinator is configured, so device listing and
-enrollment will fail.
+person who signed in); and **`backend`**, normally `real`, meaning a real coordinator is
+running. Two other backend values each come with a warning banner — **`mock`** means
+enrollments and addresses on screen are *simulated* and not a real tailnet, and
+**`unavailable`** means no coordinator is configured, so device listing and enrollment will
+fail.
 
 ## The tabs, briefly
 
@@ -141,9 +141,10 @@ mechanism on screen — so if you need Headplane, that is a request to make of u
 something to turn on from the UI.
 
 What Rasputin *does* model is pre-auth keys, subnet routes, and node enrollment. On those
-three, Rasputin wins: change a key or a route anywhere else and the next reconcile flags
-`DRIFT`, and the fix is to make the Rasputin intent say what you want and `APPLY`. On
-anything else, Headscale wins — Rasputin does not observe it and will not warn you about it.
+three, Rasputin's intent is the one that counts: change a key or a route anywhere else and
+the next reconcile flags `DRIFT`, and the fix is to make the Rasputin intent say what you want
+and `APPLY`. On anything else, Headscale's own setting stands — Rasputin does not observe it
+and will not warn you about it.
 
 ## Troubleshooting
 

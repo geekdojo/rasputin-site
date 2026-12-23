@@ -20,7 +20,9 @@ your home network.
 2. **You open Settings → `ACCOUNTS`.** Their account appears under `WAITING FOR ACCESS`.
 3. **Press `GIVE ACCESS` on their row.**
 4. **Choose their `RASPUTIN ROLE`** (see [What each role can do](#what-each-role-can-do)) and
-   their `APPS & DEVICES` level.
+   their `APPS & DEVICES` level. The default, User, lets them put their own devices on the
+   mesh, which reaches every node, approved subnet and device on it
+   ([What joining grants](/docs/add-a-device-to-the-mesh/#what-joining-grants)).
 5. **Tick `This email address is theirs.` only if you know it is.**
 6. **Press `GIVE ACCESS`.** If Rasputin asks you to sign in again, do; the change goes
    through once you have.
@@ -88,9 +90,14 @@ second steps here. Another administrator can make those changes.
 ### The sign-in rules
 
 The `SIGN-IN POLICY` tab lists the rules Rasputin enforces: the second step, the password
-rule, how failed sign-ins are handled, new accounts and sessions. It is read-only:
-`For information only. Rasputin sets these rules, and they can't be changed.` The one rule a
-person sets is their own: `REQUIRE A SECOND STEP` in their Profile.
+rule, how failed sign-ins are handled, new accounts, where accounts work, and sessions. It
+says:
+`For information only. Rasputin sets these sign-in rules, and they can't be changed. The one setting here is Enable RADIUS, below them.`
+The one rule a person sets is their own: `REQUIRE A SECOND STEP` in their Profile.
+
+Below the rules, `Enable RADIUS` is a switch, off by default. Turning it on lets Wi-Fi and
+network gear sign in with Rasputin accounts. Turning it off shows a warning first, and goes
+through when you press `CONFIRM`.
 
 ### Claims
 
