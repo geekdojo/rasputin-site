@@ -30,6 +30,8 @@ Read these three in order on a new cluster.
   they create an account, you choose their role.
 - **[Forgot your password](/docs/forgot-your-password/)** — you can't sign in, and Rasputin sends
   no email: the three ways back in.
+- **[Use a repair code](/docs/use-a-repair-code/)** — no administrator can sign in: the last
+  way back in, from the control plane itself.
 - **[What a restore undoes](/docs/what-a-restore-undoes/)** — you restored from a backup, and
   every account change since that backup is undone.
 - **[What if my control-plane disk is stolen?](/docs/what-if-my-control-plane-disk-is-stolen/)**

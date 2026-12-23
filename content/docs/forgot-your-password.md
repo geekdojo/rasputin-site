@@ -48,9 +48,10 @@ file. You replace it at your next sign-in, so it is short-lived either way.
 
 ### When none of the three works
 
-`Use a repair code` on the sign-in page, under "Administrator, and sign-in is broken?", is the
-last resort for the only administrator of a cluster whose sign-in is not working. It is not
-covered here.
+[`Use a repair code`](/docs/use-a-repair-code/) on the sign-in page, under "Administrator, and
+sign-in is broken?", is the last resort when no administrator can sign in: sign-in is not
+working, or every administrator has lost every way in. See
+[Use a repair code](/docs/use-a-repair-code/).
 
 ## Troubleshooting
 
