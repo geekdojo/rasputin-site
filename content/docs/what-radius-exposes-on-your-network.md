@@ -57,9 +57,8 @@ gear and the control plane shows:
 
 When someone signs in to a switch, access point or firewall, the gear sends their network
 password to RADIUS. That is a separate password each person sets in their Profile for gear and
-password Wi-Fi. Over UDP, that password is hidden only by MD5, keyed on the device's shared
-secret. A gear administrator's code rides at the end of the password, under the same hiding. A
-recorded code can't be used again.
+password Wi-Fi. Over UDP, that password is hidden only by MD5, keyed on the device's
+shared secret.
 
 The device keeps its secret in its own configuration, so a backup of that configuration can
 hold it.
@@ -70,10 +69,11 @@ secret, one device's leaked configuration backup exposes the recordings of every
 uses it. That is why step 1 makes each device's secret with `GENERATE`.
 
 A network password is not the person's account password. A recovered one opens gear at that
-person's level, and password Wi-Fi if you allow it, but never the console or any app. A gear
-administrator login also needs a fresh code. A person who reuses their account password's text
-as their network password exposes their account password too, so tell people to choose a
-network password they use nowhere else.
+person's level, and password Wi-Fi if you allow it, but never the console or any app. Gear
+administrators sign in with the network password alone, so a gear administrator's recovered
+network password gives administrator access to your gear. A person who reuses their account
+password's text as their network password exposes their account password too, so tell people to
+choose a network password they use nowhere else.
 
 A recording plus the device's secret, learned at any later time, gives the password back.
 Changing the secret afterwards does not protect recordings made before the change.
