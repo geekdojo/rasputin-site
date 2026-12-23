@@ -31,8 +31,8 @@ with no per-device override, and sends no reply to a request without it.
 Gear logins and Wi-Fi use RADIUS differently. A gear login uses **PAP** (the Password
 Authentication Protocol): the gear forwards the typed password, hidden with the shared secret.
 Wi-Fi uses a device certificate inside TLS (EAP-TLS), the encryption under HTTPS. Access is
-granted per person, by grants of its own (`Join the network`, and gear access of none, read-only
-or administrator), kept apart from the roles in Rasputin's own web console.
+granted per person, by grants of its own (`Join the network`, and gear access of none or
+read-only), kept apart from the roles in Rasputin's own web console.
 
 Most gear speaks RADIUS only over **UDP**, and over UDP nothing is encrypted. Every decision below
 starts from that.
@@ -61,9 +61,11 @@ authentication logging is off; and each device has its own secret.
 **Stay silent rather than answer from a cache.** Every request is decided from the person's
 account, read live. No cached grants answer during an outage; the record rejects them because
 *"grants must stay live for revocation"*. When Rasputin cannot decide, it sends no reply and
-accepts nothing. A real refusal is an Access-Reject. Gear such as NETGEAR's M4250, per its manual,
-falls back to its own administrator login when RADIUS gives no answer, never on a reject. So keep
-that login.
+accepts nothing. A real refusal is an Access-Reject, and a refusal never sends gear to its own
+login. Gear such as NETGEAR's M4250, per its manual, falls back to its own login only when RADIUS
+gives no answer. Through RADIUS, Rasputin gives gear access of read-only at most, so nobody changes
+gear settings that way. Changing them needs the gear's own login, which it reaches only when RADIUS
+gives no answer: during an outage, or once you turn off `Enable RADIUS`. So keep that login.
 
 ## What it cost
 
@@ -72,7 +74,7 @@ card's hardware address) cross in the clear. A password is hidden only by an MD5
 with the shared secret (RFC 2865 §5.2). Disconnect-Messages, which ask gear to end a session, cross UDP too. A
 recording of a gear login, plus the secret learned later, gives the password back. The manual's
 [risks page](https://rasputin.geekdojo.com/docs/what-radius-exposes-on-your-network/) states each
-of these for an administrator.
+of these for the person who runs Rasputin.
 
 **Silence.** An outage of the identity service, which holds the accounts, pauses new joins, and
 so do updates that restart it.
