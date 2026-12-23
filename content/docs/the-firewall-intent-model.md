@@ -152,6 +152,9 @@ Before you start:
 - You need SSH access to the firewall as `root`, with the SSH key it was given when it was
   enrolled (see [SSH key for new nodes](/docs/settings/#ssh-key-for-new-nodes)). A firewall
   enrolled without a key has no SSH, and this doesn't work.
+- The admin interface asks you to sign in. Sign in as `root` with the
+  [console root password](/docs/settings/#console-root-password). Until a console root
+  password is set, that sign-in accepts no password, so set one first.
 - Your computer needs `ssh`. Run `ssh -V` to check. macOS and most Linux systems include it.
   On Windows, it is the *OpenSSH Client* optional feature in Windows Settings.
 - Use a computer on your home network.
