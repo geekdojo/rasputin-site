@@ -1,6 +1,6 @@
 ---
 title: "What the mesh gives you"
-description: "Your cluster runs its own private tailnet: nodes join themselves, your devices join with a one-time key, and things answer to a different name over the mesh than they do on your LAN."
+description: "Your cluster runs its own private tailnet: nodes join themselves, your devices join when you sign in on them, and things answer to a different name over the mesh than they do on your LAN."
 weight: 90
 applies-to: "2026.08.5"
 ---
@@ -22,8 +22,8 @@ account is created anywhere.** The coordinator is yours, on your hardware.
 1. **Look at `Mesh → DEVICES`.** Your nodes are already there. You do not add them —
    firewall, compute, and storage nodes enroll automatically when they register with the
    control plane, and the control plane itself joins during first-run setup.
-2. **Add your own laptop or phone** with a one-time key from `Mesh → KEYS`. This is the only
-   task in this section most people ever do. See
+2. **Add your own laptop or phone** by signing in on it with your Rasputin account, from
+   `ADD A DEVICE` in Profile. This is the only task in this section most people ever do. See
    [Add a device to the mesh](/docs/add-a-device-to-the-mesh/).
 3. **Reach things by name.** From a device on the mesh, a node or app answers to
    `<name>.<cluster-id>.internal`. On your LAN it answers to
@@ -78,14 +78,16 @@ name today you reach by name tomorrow.
   with an open design question behind it, and nothing on the Mesh tabs changes it.
 - **The tailnet is open internally.** This release ships no access-control policy, so a
   device you add can reach every node on the mesh, every advertised subnet, and every other
-  device on it. That makes *who you give a key to* the trust boundary — see
+  device on it. That makes *who can add a device* the trust boundary: everyone whose
+  `APPS & DEVICES` is User or Administrator, and anyone you give a key to. See
   [Add a device to the mesh](/docs/add-a-device-to-the-mesh/).
 
-**What you cannot take back.** **There is no way to remove a device from the mesh in this
-release.** Not on any tab — the DEVICES table has no action controls at all, and deleting the
-key a device joined with does not evict it. Removing a device is an API operation with no
-interface in front of it. Plan for that before you hand out a key; if you need a device off
-the mesh today, that is a request to make of us.
+**What you cannot take back.** A device someone added by signing in can be removed: with
+`REMOVE` under `YOUR DEVICES` in their Profile, or by an administrator with `REMOVE DEVICE`.
+Ending their access signs it out. **A device that joined with a key cannot be removed in this
+release.** The DEVICES table has no action controls, and deleting the key a device joined with
+does not evict it. Plan for that before you hand out a key; if you need such a device off the
+mesh today, that is a request to make of us.
 
 ## `IN SYNC` alongside `never applied` is normal
 
@@ -101,9 +103,10 @@ Meanwhile DEVICES can show every node in your cluster, because **nodes do not jo
 intent list. So a healthy cluster with a fully-formed tailnet and no keys or routes of its own
 reads exactly this way: `IN SYNC`, `never applied`. Nothing is wrong.
 
-The rest of the header row is three facts about the mesh itself: **`login server`**, the URL
-your devices are told to log in to and the value you need when you enroll a laptop or phone;
-**`user`**, the single owner account this release uses for everything on the tailnet; and
+The rest of the header row is three facts about the mesh itself: **`login server`**, the
+address your devices join at, `https://<cluster-id>.local`; **`user`**, the account that owns
+your nodes and every device joined with a key (a device joined by signing in belongs to the
+person who signed in); and
 **`backend`**, normally `headscale`. Two other backend values each come with a warning
 banner — **`mock`** means enrollments and addresses on screen are *simulated* and not a real
 tailnet, and **`unavailable`** means no coordinator is configured, so device listing and
@@ -162,8 +165,10 @@ so.
 No coordinator is configured, so listing devices and enrolling them will fail.
 
 **You need a device off the mesh.**
-There is no control for it, here or anywhere in the UI, and deleting its key does not evict
-it. That is a request to make of us.
+If it was added by signing in, press `REMOVE` beside it under `YOUR DEVICES` in its owner's
+Profile, or `REMOVE DEVICE` in that person's entry in Settings → `ACCOUNTS`. If it joined with
+a key, there is no control for it, and deleting its key does not evict it. That is a request
+to make of us.
 
 **A name that works on your LAN does not work over the mesh, or the reverse.**
 They are different names. `<name>.<cluster-id>.internal` is the tailnet name;

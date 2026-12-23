@@ -54,8 +54,10 @@ their next sign-in, such as choosing a new password, an Operator or Admin role (
 Administrator) waits until they finish it. Their row shows `ROLE STARTS AT NEXT SIGN-IN` until
 then.
 
-**`APPS & DEVICES`** has three choices: None, User (the default) and Administrator. No app or
-device uses it in this release.
+**`APPS & DEVICES`** has three choices: None, User (the default) and Administrator. User and
+Administrator let the person add their own devices to the mesh by signing in on them; see
+[Add a device to the mesh](/docs/add-a-device-to-the-mesh/). Setting it back to None signs
+those devices out.
 
 **Email.** `This email address is theirs.` appears only for an account that gave an email
 address you haven't confirmed. Apps receive the address only once it is ticked, and it isn't
