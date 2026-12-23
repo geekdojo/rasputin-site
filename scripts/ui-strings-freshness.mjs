@@ -67,7 +67,9 @@
 //     notices a fragment vanishing, not a reorder; the runtime value itself
 //     (`STABLE` in `STABLE CHANNEL`) is not verified.
 //   * It cannot see a label the manual describes in prose without quoting it in
-//     a code span, and it does not read fenced code blocks.
+//     a code span, and it checks no label inside fenced code blocks. It reads
+//     them only for JSON keys, so a span that names a key of an API response
+//     the page shows is not taken for a label.
 //
 // FAILING LOUDLY. If the stable tag, the tarball, or the source tree cannot be
 // read, or the corpus or the manual's candidate set is implausibly small, the
@@ -473,6 +475,18 @@ function codeSpans(md) {
   return spans;
 }
 
+// The JSON object keys inside a page's fenced code blocks: the key of an API
+// response the page shows (`{"Transferring":{…}}`), which its prose then names
+// in a code span. That is another system's output, not Rasputin UI copy.
+function fencedJsonKeys(md) {
+  const body = md.replace(/^---\n[\s\S]*?\n---\n/, '');
+  const keys = new Set();
+  for (const f of body.matchAll(/^([ \t]*)(```+|~~~+)[\s\S]*?^[ \t]*\2[ \t]*$/gm)) {
+    for (const k of f[0].matchAll(/"([^"\\\n]+)"\s*:/g)) keys.add(k[1]);
+  }
+  return keys;
+}
+
 // What a span is, if it is plainly not UI copy. null means "check it".
 function classify(span) {
   const s = span.trim();
@@ -490,8 +504,11 @@ function classify(span) {
   return null;
 }
 // Commands the manual quotes inline without a flag, and whose output it quotes:
-// `docker compose down`, `docker compose up: exit status 1`, `tpi uart`.
-const COMMANDS = new Set(['docker', 'tpi']);
+// `docker compose down`, `docker compose up: exit status 1`, `tpi uart`. A
+// command run on the reader's own machine is never UI copy either: anything
+// run through sudo or a package manager (`brew install xz mtools`,
+// `sudo apt install xz-utils mtools`).
+const COMMANDS = new Set(['docker', 'tpi', 'sudo', 'brew', 'apt', 'apt-get', 'dnf', 'yum', 'pacman']);
 
 // Quoted text that is not Rasputin UI copy at all, and that no rule above can
 // tell apart from a label. Each entry says what it really is. NEVER add text
@@ -531,8 +548,11 @@ function readManual() {
   if (!existsSync(dir)) throw new Broken(`\`${DOCS}/\` does not exist`);
   const pages = readdirSync(dir).filter((f) => f.endsWith('.md')).sort();
   const quotes = new Map(); // span -> Set(page)
+  const jsonKeys = new Map(); // page -> Set(key in its fenced code)
   for (const p of pages) {
-    for (const span of codeSpans(readFileSync(join(dir, p), 'utf8'))) {
+    const md = readFileSync(join(dir, p), 'utf8');
+    jsonKeys.set(`${DOCS}/${p}`, fencedJsonKeys(md));
+    for (const span of codeSpans(md)) {
       if (!quotes.has(span)) quotes.set(span, new Set());
       quotes.get(span).add(`${DOCS}/${p}`);
     }
@@ -542,7 +562,9 @@ function readManual() {
   const elsewhere = [];
   for (const [span, pagesOf] of quotes) {
     if (ELSEWHERE.has(span)) { elsewhere.push({ label: span, pages: [...pagesOf].sort(), why: ELSEWHERE.get(span) }); continue; }
-    const why = NOT_UI.has(span) ? 'not-ui (named in NOT_UI)' : classify(span);
+    // A span is an API key only when every page quoting it shows it as one.
+    const apiKey = [...pagesOf].every((pg) => jsonKeys.get(pg).has(span));
+    const why = NOT_UI.has(span) ? 'not-ui (named in NOT_UI)' : apiKey ? 'json-key-in-code-block' : classify(span);
     if (why) { (skipped[why] ||= []).push(span); continue; }
     const frags = fragments(span);
     if (!frags.length) { (skipped['placeholders-only'] ||= []).push(span); continue; }

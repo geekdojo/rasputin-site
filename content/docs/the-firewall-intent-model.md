@@ -2,7 +2,7 @@
 title: "How the Firewall section works"
 description: "The firewall is an intent model: you edit a list, nothing reaches the box until APPLY, and RECONCILE tells you when something changed the firewall behind Rasputin's back."
 weight: 80
-applies-to: "2026.08.5"
+applies-to: "2026.12.0"
 ---
 
 Read this before you touch anything else under **Firewall**. Every other firewall
@@ -141,11 +141,40 @@ Rasputin WAN profiles, so no later apply re-asserts the old intent over your fix
 is no copy of it to restore. If you want to keep something you did in the native UI, write
 it into the matching intent *before* your next apply.
 
-Two details about the tab itself: **`firewall host` starts empty.** What you see in it is a
-grayed-out placeholder built from the firewall's node name, not a value — you type the
-address yourself, and **`OPEN NATIVE UI`** stays disabled until you do. And the link is
-built as plain `http://`, with no TLS; whether that interface redirects you to HTTPS is up
-to the firewall, not to Rasputin.
+### Opening it
+
+The firewall's admin interface listens only on the firewall's own loopback address, so it
+isn't served to your network and the tab has no link to it. You reach it through an SSH
+tunnel from your computer.
+
+Before you start:
+
+- You need SSH access to the firewall as `root`, with the SSH key it was given when it was
+  enrolled (see [SSH key for new nodes](/docs/settings/#ssh-key-for-new-nodes)). A firewall
+  enrolled without a key has no SSH, and this doesn't work.
+- Your computer needs `ssh`. Run `ssh -V` to check. macOS and most Linux systems include it.
+  On Windows, it is the *OpenSSH Client* optional feature in Windows Settings.
+- Use a computer on your home network.
+
+Then:
+
+1. **Type the firewall's LAN address or hostname into `firewall host`** on the ADVANCED tab.
+   The field starts empty. The grayed-out text in it is a placeholder built from the
+   firewall's node name, not a value.
+2. **Copy the command the tab fills in, run it in a terminal, and leave it running.** It looks
+   like this:
+
+   ```
+   ssh -L 8080:127.0.0.1:80 root@<firewall-host>
+   ```
+
+3. **Open `http://127.0.0.1:8080/` in your browser.**
+
+`<firewall-host>` is what you typed in step 1. `root@` logs in to the firewall as `root`, the
+account your SSH key is for. `-L 8080:127.0.0.1:80` forwards port 8080 on your computer to
+port 80 on the firewall's own loopback address, where the admin interface listens. Closing the
+SSH session closes the tunnel. If port 8080 is already in use on your computer, change the
+first number in the command and open that port instead.
 
 ## What is in your list on day one
 
