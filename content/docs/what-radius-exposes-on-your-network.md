@@ -106,10 +106,14 @@ some gear only a factory reset gets back in.
 RADIUS on the switch ports or Wi-Fi that Rasputin's own nodes use can keep the cluster off its
 own network while RADIUS restarts.
 
-100 wrong network passwords in a row turn off that person's network password, and a success
-resets the count. Anyone who reaches a gear login page, or password Wi-Fi, can cause this. Web
-sign-in and certificate Wi-Fi are untouched. A warning alert names the person, and setting a new
-network password restores it.
+After 5 wrong network passwords in a row, each further attempt waits before RADIUS checks it:
+30 seconds at first, doubling with each wrong password after that, up to an hour. An attempt during
+a wait is refused even when the password is right, and a refusal never sends gear to its own
+fallback login. After 100 wrong passwords that RADIUS checked, that person's network password
+turns off. A correct password after the wait resets the count. Anyone who reaches a gear login
+page, or password Wi-Fi, can cause both the waits and the turn-off. Web sign-in and certificate
+Wi-Fi are untouched. When the password turns off, a warning alert names the person, and they
+restore it by setting a new one under `NETWORK PASSWORD` in their Profile.
 
 On gear that doesn't accept sign-off messages, a person you remove keeps a live session for up
 to seven days.
@@ -142,6 +146,13 @@ Devices already on Wi-Fi stay on. Join again once it finishes.
 
 ### Someone's network password stopped working
 
-100 wrong passwords in a row turned it off. Anyone who reaches a gear login page, or password
-Wi-Fi, can cause that. A warning alert names the person. They set a new one under
-`NETWORK PASSWORD` in their Profile.
+Either their attempts are in a wait, or their network password is turned off. Anyone who reaches
+a gear login page, or password Wi-Fi, can cause both.
+
+After 5 wrong passwords in a row, each further attempt waits up to an hour before it is checked,
+and an attempt during a wait is refused even when the password is right. The gear doesn't offer
+its own login on that refusal. Wait up to an hour, then type the right password once. That resets
+the count.
+
+If a warning alert names the person, 100 wrong passwords turned the password off. They set a new
+one under `NETWORK PASSWORD` in their Profile.
