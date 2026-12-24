@@ -55,6 +55,10 @@ Read these three in order on a new cluster.
   give it and its restore-data action live, and what `LAN ACCESS` actually turns on.
 - **[Stop or delete an app](/docs/stop-or-delete-an-app/)** — you want an app gone, and one
   checkbox decides whether its data goes with it.
+- **[Sign in to apps with your Rasputin account](/docs/sign-in-to-apps/)** — people should sign
+  in to Vaultwarden, Immich or Home Assistant with the account they already have.
+- **[Connect an outside server to Rasputin sign-in](/docs/connect-an-outside-server/)** — a
+  server or network device you run yourself should take Rasputin sign-in, over OIDC or SAML.
 
 ## Observability
 
@@ -104,6 +108,12 @@ Read these three in order on a new cluster.
   the mesh, and you need to know what a joined device can reach.
 - **[Reach your LAN over the mesh](/docs/reach-your-lan-over-the-mesh/)** — a machine you want to
   reach is not a Rasputin node, and the mesh cannot see it yet.
+
+## Wi-Fi and network gear
+
+- **[Set up RADIUS for Wi-Fi and network gear](/docs/set-up-radius/)** — people should join
+  Wi-Fi and sign in to your switches with their Rasputin account: register the gear, give
+  network access, and keep a way back in.
 
 ## Occasional reference
 
