@@ -49,17 +49,17 @@ Before you start:
 
 ### What the server needs, by network mode
 
-The line under `SIGN-IN ADDRESSES` depends on the network mode you picked at first-run setup:
+The line under `SIGN-IN ADDRESSES` depends on the network mode you picked at first-run setup.
+`<cluster-id>` is your cluster's own identifier.
 
 | Network mode | The line |
 | --- | --- |
 | *Rasputin runs my internet connection* | `Outside servers must trust this system's certificate: install it on the server.` |
-| *Join my existing network* | `Outside servers must trust this system's certificate, and reach the sign-in address: add one router setting that sends` <cluster-id>.internal `names to this system, or join the server to the private network.` |
+| *Join my existing network* | `Outside servers must trust this system's certificate, and reach the sign-in address: add one router setting that sends` `<cluster-id>.internal` `names to this system, or join the server to the private network.` |
 | *Give Rasputin its own protected network to learn on* | `Outside servers on the protected segment must trust this system's certificate. A server on your main network can't reach Rasputin sign-in yet.` |
 | Not set | `This system's network mode isn't set, so what an outside server needs can't be stated yet.` |
 
-`<cluster-id>` is your cluster's own identifier. For the router setting under
-*Join my existing network*, see [Network DNS](/docs/settings/#network-dns).
+For the router setting under *Join my existing network*, see [Network DNS](/docs/settings/#network-dns).
 
 Below the line, the tab also says:
 `Unraid can't use Rasputin sign-in yet: it has no lasting way to trust this system's certificate.`
