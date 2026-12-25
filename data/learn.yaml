@@ -32,8 +32,16 @@ topics:
     title: Messaging
   - id: compatibility
     title: Compatibility
+  - id: identity-providers
+    title: Identity providers
+  - id: openid-connect
+    title: OpenID Connect
   - id: passkeys
     title: Passkeys
+  - id: second-steps
+    title: Second steps
+  - id: roles
+    title: Roles
   - id: version-numbers
     title: Version numbers
   - id: signing
@@ -131,6 +139,24 @@ lessons:
     applies-to: "2026.08.5"
     reviewed: 2026-09-12
     lab: build
+  - id: identity-providers.beginner
+    title: "What an identity provider does"
+    description: "What authentication and authorization each answer, what an identity provider does for the apps that trust it, and why being signed in is not being allowed."
+    minutes: 15
+    prereqs: []
+    anchors: ["identity design", "rasputin-control-plane api/internal/auth/signin.go"]
+    applies-to: "2026.12.0"
+    reviewed: 2026-12-25
+    lab: none
+  - id: openid-connect.beginner
+    title: "How OpenID Connect tells an app who you are"
+    description: "The parts of an OpenID Connect sign-in, from the redirect to the ID token, why the password never reaches the app, and why a copied code or another app's token is refused."
+    minutes: 15
+    prereqs: [identity-providers.beginner]
+    anchors: ["identity design", "rasputin-control-plane api/internal/auth/idtoken/idtoken.go"]
+    applies-to: "2026.12.0"
+    reviewed: 2026-12-25
+    lab: none
   - id: passkeys.beginner
     title: "Why a passkey belongs to one name"
     description: "What a passkey is, what it replaces, and why a browser refuses to use it anywhere but the name it belongs to."
@@ -139,6 +165,24 @@ lessons:
     anchors: ["ADR-0003"]
     applies-to: "2026.12.0"
     reviewed: 2026-12-20
+    lab: none
+  - id: second-steps.beginner
+    title: "What a second step protects against"
+    description: "What a second step adds to a password, how passkeys, security keys and authenticator apps differ, and why recovery codes are the spare for a lost device."
+    minutes: 15
+    prereqs: [identity-providers.beginner]
+    anchors: ["identity design", "rasputin-control-plane api/internal/accounts/requiremfa.go"]
+    applies-to: "2026.12.0"
+    reviewed: 2026-12-25
+    lab: none
+  - id: roles.beginner
+    title: "Roles built from operations"
+    description: "What an operation and a role are, why access is the union of a person's roles and groups, and why checks that name operations let custom roles work."
+    minutes: 15
+    prereqs: [identity-providers.beginner]
+    anchors: ["capabilities design", "rasputin-control-plane api/internal/authz/roletable.go"]
+    applies-to: "2026.12.0"
+    reviewed: 2026-12-25
     lab: none
   - id: version-numbers.beginner
     title: "Why software has version numbers"
@@ -437,3 +481,6 @@ tracks:
     topics: [system-shape, engineering-records, changing-state, provisioning, monitoring, updates, backup, certificates]
     skip-beginner: [changing-state]
     advanced: [updates, backup]
+  - id: iam
+    title: Identity and access (IAM)
+    topics: [identity-providers, openid-connect, passkeys, second-steps, roles]
