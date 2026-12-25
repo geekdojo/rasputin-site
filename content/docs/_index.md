@@ -28,6 +28,8 @@ Read these three in order on a new cluster.
 
 - **[Give someone access](/docs/give-someone-access/)** — someone else wants to use the cluster:
   they create an account, you choose their role.
+- **[Give access through a group](/docs/give-access-through-a-group/)** — several people need
+  the same roles: make a group, give it roles, add them to it.
 - **[Forgot your password](/docs/forgot-your-password/)** — you can't sign in, and Rasputin sends
   no email: the three ways back in.
 - **[Use a repair code](/docs/use-a-repair-code/)** — no administrator can sign in: the last

@@ -1,6 +1,6 @@
 ---
 title: "Give someone access"
-description: "Let another person in: they create an account on your home network, you choose their Rasputin role, and they make their own recovery codes. What each role can do, and what the person drawer changes."
+description: "Let another person in: they create an account on your home network, you choose their Rasputin roles, and they make their own recovery codes. What each role can do, and what the person drawer changes."
 weight: 13
 applies-to: "2026.12.0"
 ---
@@ -19,8 +19,8 @@ your home network.
    cluster's own identifier.
 2. **You open Settings → `ACCOUNTS`.** Their account appears under `WAITING FOR ACCESS`.
 3. **Press `GIVE ACCESS` on their row.**
-4. **Choose their `RASPUTIN ROLE`** (see [What each role can do](#what-each-role-can-do)) and
-   their `APPS & DEVICES` level.
+4. **Choose their `APPS & DEVICES` level, and tick their `RASPUTIN ROLES`** (see
+   [What each role can do](#what-each-role-can-do)).
 5. **Tick `This email address is theirs.` only if you know it is.**
 6. **Press `GIVE ACCESS`.** If Rasputin asks you to sign in again, do; the change goes
    through once you have.
@@ -31,31 +31,44 @@ your home network.
 
 ### What each role can do
 
-`RASPUTIN ROLE` decides what the person can do in Rasputin's own web interface. The dialog
-shows each choice with its note:
+`RASPUTIN ROLES` decides what the person can do in Rasputin's own web interface. It has a
+checkbox for each role, with the role's note. Tick none, one or several: the person can do
+what any of their roles allows. With none ticked, they have no role of their own, but a group
+they are in can still give them one (see
+[Give access through a group](/docs/give-access-through-a-group/)). The built-in roles are:
 
-| Role | The dialog's note |
+| Role | Its note |
 | --- | --- |
-| None | `No access to Rasputin itself` |
-| Viewer | `Sees the cluster, changes nothing` |
+| Administrator | `Changes anything, including accounts.` |
 | Operator | `Deploys and updates catalog apps, sets their secrets and runs system updates; sees the rest.` |
-| Admin | `Changes anything, including accounts.` |
+| Viewer | `Sees the cluster, changes nothing.` |
 
-**Only the Admin role can open a root console on nodes a BMC backend covers.** With a BMC
-backend set up (Settings → NODE ACCESS → BMC), the serial console reaches root on every node
-it covers, so giving someone Admin gives them root on those nodes. See
-[Open a serial console](/docs/open-a-serial-console/).
+Any custom role you have made is in the same list.
+
+**A role that can open the serial console gives root on nodes a BMC backend covers.** Of the
+built-in roles, only Administrator can open it, and a custom role can be given it too. With a
+BMC backend set up (Settings → NODE ACCESS → BMC), the serial console reaches root on every
+node it covers. See [Open a serial console](/docs/open-a-serial-console/).
+
+A person also holds the roles of every group they are in, and can do what any of their own or
+their groups' roles allows. See [Give access through a group](/docs/give-access-through-a-group/).
 
 A person with no role signs in and sees "Your account is ready, but an administrator hasn't
 given you access yet…" on their Profile, where they can still set up how they sign in.
 
 **`ROLE STARTS AT NEXT SIGN-IN`.** If the person still has a step of their own to finish at
-their next sign-in, such as choosing a new password, an Operator or Admin role (or app
-Administrator) waits until they finish it. Their row shows `ROLE STARTS AT NEXT SIGN-IN` until
-then.
+their next sign-in, such as choosing a new password, a privileged choice waits until they
+finish it: Operator, Administrator, a custom role with an operation marked
+`Gives administrator-level power`, or the apps level Administrator. Their row shows
+`ROLE STARTS AT NEXT SIGN-IN` until then. The wait applies to the roles you tick here, their
+own; a role a group gives them starts at once.
 
-**`APPS & DEVICES`** has three choices: None, User (the default) and Administrator. No app or
-device uses it in this release.
+**`APPS & DEVICES`** is separate from the roles, and no role changes it. It has three
+choices:
+
+- None: `No apps or devices.`
+- User, the default: `Signs in to apps and adds their own devices to your private network.`
+- Administrator: `Also an administrator inside apps.`
 
 **Email.** `This email address is theirs.` appears only for an account that gave an email
 address you haven't confirmed. Apps receive the address only once it is ticked, and it isn't
@@ -66,9 +79,9 @@ needed to give access. Rasputin itself sends no email.
 Press a person's name under `PEOPLE` to open their drawer. Each change below is its own
 action, and the destructive ones ask you to confirm first:
 
-- `SAVE ACCESS` saves a changed role or apps level.
-- `RESET PASSWORD` sets a temporary password you type. Tell it to them in person. See
-  [Forgot your password](/docs/forgot-your-password/).
+- `SAVE ACCESS` saves changed roles or a changed apps level.
+- `RESET PASSWORD` sets a temporary password you type. Tell it to them in person. It changes
+  their password only, never their roles. See [Forgot your password](/docs/forgot-your-password/).
 - `REMOVE SECOND STEPS` removes their second steps, for someone who has lost the device
   that held one. Their password keeps working.
 - `UNLOCK` appears on an account locked after too many failed sign-ins.
@@ -78,17 +91,28 @@ action, and the destructive ones ask you to confirm first:
 
 On a sign-up you don't want, press `DECLINE…` under `WAITING FOR ACCESS` instead.
 
-**Your own account.** Some changes can't be made to your own account, so an administrator
-can't lock themselves out by accident: `You can't change your own role.`, and the same for
-disabling or deleting your own account, changing your own app access, and removing your own
-second steps here. Another administrator can make those changes.
+Under `RASPUTIN ROLES`, the drawer says which roles the person's groups give them, in a line
+that reads `Their groups give them` … `(from` … `)`. Its `GROUPS` section lists each group they
+are in, with that group's roles.
+
+**Your own account.** You can take a role away from yourself, but not give yourself one: in
+your own drawer a role you don't hold can't be ticked, and the drawer says
+`You can't give yourself access. Ask another administrator.` Taking a role away applies at
+once, and only another administrator can give it back. Four changes can't be made to your own
+account, so an administrator can't lock themselves out by accident:
+`You can't disable your own account.`, `You can't delete your own account.`,
+`You can't change your own app access.` and `You can't remove your own second steps here.`
+Another administrator can make those changes. No change, to your own account or anyone's, may
+leave the cluster with nobody holding Administrator:
+`This would leave nobody with the Administrator role. Give it to someone else first.`
 
 ### The sign-in rules
 
 The `SIGN-IN POLICY` tab lists the rules Rasputin enforces: the second step, the password
-rule, how failed sign-ins are handled, new accounts and sessions. It is read-only:
-`For information only. Rasputin sets these rules, and they can't be changed.` The one rule a
-person sets is their own: `REQUIRE A SECOND STEP` in their Profile.
+rule, how failed sign-ins are handled, new accounts, where accounts work, and sessions. It
+says:
+`For information only. Rasputin sets these sign-in rules, and they can't be changed. The one setting here is Enable RADIUS, below them.`
+The one rule a person sets is their own: `REQUIRE A SECOND STEP` in their Profile.
 
 ### Claims
 
@@ -97,11 +121,9 @@ says `No app can receive claims yet.`
 
 ### Groups
 
-The `GROUPS` tab makes groups: type a name and press `ADD GROUP`. The tab says:
-`No app receives groups in this release. They give no Rasputin role and no access to catalog apps.`
-
-Once a group exists, `GIVE ACCESS` also shows a `GROUPS` checklist. Ticking a group adds the
-person to it. In this release that gives them nothing.
+Once a group exists, `GIVE ACCESS` also shows a `GROUPS` checklist, with each group's roles
+beside its name. Ticking a group adds the person to it, and they then hold its roles. To make
+groups and give them roles, see [Give access through a group](/docs/give-access-through-a-group/).
 
 ## Troubleshooting
 
@@ -110,11 +132,13 @@ Creating an account works only on your home network. Have them open `<cluster-id
 a device on it.
 
 **The person signed in but sees only their Profile.**
-They have no Rasputin role yet. Give them one in their drawer and press `SAVE ACCESS`; they
-see it at their next sign-in.
+They have no Rasputin role yet. Give them one in their drawer and press `SAVE ACCESS`; it
+reaches them without signing in again. If they still have a setup step to finish, a privileged
+role waits until they have.
 
-**`You can't change your own role.`**
-The drawer is your own. Ask another administrator.
+**`This would leave nobody with the Administrator role. Give it to someone else first.`**
+The change would leave nobody able to administer the cluster. Give someone else Administrator
+first, either as their own role or through a group, then try again.
 
 **`This role starts after` … `finishes setting up their account at the next sign-in.`**
 The person has a step to finish first. The role starts once they sign in and finish it.
