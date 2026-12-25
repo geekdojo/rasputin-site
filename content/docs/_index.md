@@ -32,6 +32,8 @@ Read these three in order on a new cluster.
   no email: the three ways back in.
 - **[Use a repair code](/docs/use-a-repair-code/)** — no administrator can sign in: the last
   way back in, from the control plane itself.
+- **[Make a custom role](/docs/make-a-custom-role/)** — no built-in role fits someone: build one
+  from the operations they need.
 - **[What a restore undoes](/docs/what-a-restore-undoes/)** — you restored from a backup, and
   every account change since that backup is undone.
 - **[What if my control-plane disk is stolen?](/docs/what-if-my-control-plane-disk-is-stolen/)**
