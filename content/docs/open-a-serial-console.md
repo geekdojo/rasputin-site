@@ -152,12 +152,13 @@ being up, which is exactly why it exists.
 Reaching a node's serial line puts you where someone standing in front of that machine with a
 keyboard would be — see *Signing in protects the web interface, not the box* in
 [Get in the first time](/docs/get-in-the-first-time/) for what a local console grants on a
-Rasputin OS node. What stands in front of it is the web interface's sign-in and the Admin
-role, and nothing narrower: only an account with the Admin role can open a console here, and it
-can open one on any node the management hardware advertises. The console screen itself asks
-you for nothing. Stated plainly: with a BMC backend configured, the Admin role reaches a root
-console on any node it covers, so giving someone Admin gives them root on those nodes. The
-action that follows is to be deliberate about who you give the Admin role to; see
+Rasputin OS node. What stands in front of it is the web interface's sign-in and a role that
+can open the serial console, and nothing narrower. Of the built-in roles, only Administrator
+can open it, and a custom role can be given it too. An account with such a role can open a
+console on any node the management hardware advertises. The console screen itself asks you for
+nothing. Stated plainly: with a BMC backend configured, a role that can open the serial console
+reaches a root console on any node it covers, so giving someone that role gives them root on
+those nodes. The action that follows is to be deliberate about who you give such a role to; see
 [Give someone access](/docs/give-someone-access/).
 
 **The consequence of each available choice.** On a BitScope rack the surprising part is that
