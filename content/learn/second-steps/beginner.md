@@ -83,8 +83,8 @@ sheet of codes, which replaces the old one.
 
 If Alex kept no codes, Alex is locked out. The password is right, and it isn't enough. Someone
 else has to let Alex in: an administrator removes Alex's second steps, and Alex then signs in
-with the password and sets up a new one. If Alex is the only administrator, there is
-nobody to ask. That is why the codes exist.
+with the password and sets up a new one. A sole administrator has one last way back. That is
+why the codes exist.
 
 ### The sheet runs down
 
@@ -124,5 +124,6 @@ step again.
 - **Using a recovery code:** [Forgot your password](https://rasputin.geekdojo.com/docs/forgot-your-password/).
 - **When someone's device is lost:** [Give someone access](https://rasputin.geekdojo.com/docs/give-someone-access/#changing-someones-access-later)
   describes removing their second steps.
+- **Sole administrator locked out:** [Use a repair code](https://rasputin.geekdojo.com/docs/use-a-repair-code/).
 - **What a passkey is:** [Why a passkey belongs to one name](https://rasputin.geekdojo.com/learn/passkeys/beginner/).
 - **What access is, once you are in:** [Roles built from operations](https://rasputin.geekdojo.com/learn/roles/beginner/).

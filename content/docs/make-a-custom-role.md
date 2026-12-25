@@ -107,6 +107,8 @@ the group too.
 
 If the cluster falls back after an update finished, the older release doesn't start sign-in ("The
 sign-in data was last used by a newer sign-in version …"), so nobody can change roles there.
+Restarting doesn't bring the newer release back. Reflash the control plane with the release that
+took your latest backup, then [restore that backup](/docs/restore-a-cluster/).
 
 ## Troubleshooting
 
