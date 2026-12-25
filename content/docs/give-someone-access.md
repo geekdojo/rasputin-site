@@ -33,8 +33,9 @@ your home network.
 
 `RASPUTIN ROLES` decides what the person can do in Rasputin's own web interface. It has a
 checkbox for each role, with the role's note. Tick none, one or several: the person can do
-what any of their roles allows. With none ticked, they have no Rasputin role. The built-in
-roles are:
+what any of their roles allows. With none ticked, they have no role of their own, but a group
+they are in can still give them one (see
+[Give access through a group](/docs/give-access-through-a-group/)). The built-in roles are:
 
 | Role | Its note |
 | --- | --- |
