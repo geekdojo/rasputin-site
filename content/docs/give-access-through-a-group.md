@@ -70,6 +70,10 @@ press `SAVE APPS`: the server then receives, for each member, the names of their
 list it. The `APPS` column on the `GROUPS` tab names the apps a group is sent to, or reads
 `None`. With no such server, the section says `No app can receive groups.`
 
+When you add a server to a group that carries a privileged role, `SAVE APPS` asks `CONFIRM`
+first, with a warning such as "People in this group get the Operator role in Rasputin. This app
+will also receive the group's name. Some apps give administrator rights from group names."
+
 ### Changes that move someone's roles
 
 `SAVE ROLES`, `REMOVE` and `DELETE GROUP` can change what people can do. Before sending one that
@@ -81,7 +85,7 @@ The dialog says how many people are in the group, for example
 `1 person is in this group. Deleting it takes them out of it.`, followed by any of those
 per-person lines.
 
-`ADD`, and any other change that moves nobody's roles, send at once.
+`ADD`, and a `SAVE ROLES` or `REMOVE` that moves nobody's roles, send at once.
 
 ### Your own access and the last administrator
 
