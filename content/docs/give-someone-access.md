@@ -1,6 +1,6 @@
 ---
 title: "Give someone access"
-description: "Let another person in: they create an account on your home network, you choose their Rasputin role, and they make their own recovery codes. What each role can do, and what the person drawer changes."
+description: "Let another person in: they create an account on your home network, you choose their Rasputin roles, and they make their own recovery codes. What each role can do, and what the person drawer changes."
 weight: 13
 applies-to: "2026.12.0"
 ---
@@ -19,10 +19,10 @@ your home network.
    cluster's own identifier.
 2. **You open Settings → `ACCOUNTS`.** Their account appears under `WAITING FOR ACCESS`.
 3. **Press `GIVE ACCESS` on their row.**
-4. **Choose their `RASPUTIN ROLE`** (see [What each role can do](#what-each-role-can-do)) and
-   their `APPS & DEVICES` level. The default, User, lets them put their own devices on the
-   mesh, which reaches every node, approved subnet and device on it
-   ([What joining grants](/docs/add-a-device-to-the-mesh/#what-joining-grants)).
+4. **Choose their `APPS & DEVICES` level, and tick their `RASPUTIN ROLES`** (see
+   [What each role can do](#what-each-role-can-do)). The default, User, lets them sign in to
+   apps and put their own devices on the mesh, which reaches every node, approved subnet and
+   device on it ([What joining grants](/docs/add-a-device-to-the-mesh/#what-joining-grants)).
 5. **Tick `This email address is theirs.` only if you know it is.**
 6. **Press `GIVE ACCESS`.** If Rasputin asks you to sign in again, do; the change goes
    through once you have.
@@ -33,33 +33,47 @@ your home network.
 
 ### What each role can do
 
-`RASPUTIN ROLE` decides what the person can do in Rasputin's own web interface. The dialog
-shows each choice with its note:
+`RASPUTIN ROLES` decides what the person can do in Rasputin's own web interface. It has a
+checkbox for each role, with the role's note. Tick none, one or several: the person can do
+what any of their roles allows. With none ticked, they have no Rasputin role. The built-in
+roles are:
 
-| Role | The dialog's note |
+| Role | Its note |
 | --- | --- |
-| None | `No access to Rasputin itself` |
-| Viewer | `Sees the cluster, changes nothing` |
+| Administrator | `Changes anything, including accounts.` |
 | Operator | `Deploys and updates catalog apps, sets their secrets and runs system updates; sees the rest.` |
-| Admin | `Changes anything, including accounts.` |
+| Viewer | `Sees the cluster, changes nothing.` |
 
-**Only the Admin role can open a root console on nodes a BMC backend covers.** With a BMC
-backend set up (Settings → NODE ACCESS → BMC), the serial console reaches root on every node
-it covers, so giving someone Admin gives them root on those nodes. See
-[Open a serial console](/docs/open-a-serial-console/).
+Any custom role you have made is in the same list. See
+[Make a custom role](/docs/make-a-custom-role/), and
+[Roles built from operations](/learn/roles/beginner/) for how roles add up.
+
+**A role that can open the serial console gives root on nodes a BMC backend covers.** Of the
+built-in roles, only Administrator can open it, and a custom role can be given it too. With a
+BMC backend set up (Settings → NODE ACCESS → BMC), the serial console reaches root on every
+node it covers. See [Open a serial console](/docs/open-a-serial-console/).
 
 A person with no role signs in and sees "Your account is ready, but an administrator hasn't
 given you access yet…" on their Profile, where they can still set up how they sign in.
 
 **`ROLE STARTS AT NEXT SIGN-IN`.** If the person still has a step of their own to finish at
-their next sign-in, such as choosing a new password, an Operator or Admin role (or app
+their next sign-in, such as choosing a new password, any role that can change things (Operator, Administrator, or apps
 Administrator) waits until they finish it. Their row shows `ROLE STARTS AT NEXT SIGN-IN` until
 then.
 
-**`APPS & DEVICES`** has three choices: None, User (the default) and Administrator. User and
-Administrator let the person add their own devices to the mesh by signing in on them; see
-[Add a device to the mesh](/docs/add-a-device-to-the-mesh/). Setting it back to None signs
-those devices out.
+**`APPS & DEVICES`** is separate from the roles, and no role changes it. It has three
+choices:
+
+- None: `No apps or devices.`
+- User, the default: `Signs in to apps and adds their own devices to your private network.`
+- Administrator: `Also an administrator inside apps.`
+
+With User or Administrator, the person signs in with their Rasputin account to the apps that
+use it (see [Sign in to apps](/docs/sign-in-to-apps/)) and to outside servers you connect
+(see [Connect an outside server](/docs/connect-an-outside-server/)). They can also add their
+own devices to the mesh by signing in on them (see
+[Add a device to the mesh](/docs/add-a-device-to-the-mesh/)). Setting it back to None stops
+their sign-ins to apps and signs those devices out.
 
 **Email.** `This email address is theirs.` appears only for an account that gave an email
 address you haven't confirmed. Apps receive the address only once it is ticked, and it isn't
@@ -70,9 +84,9 @@ needed to give access. Rasputin itself sends no email.
 Press a person's name under `PEOPLE` to open their drawer. Each change below is its own
 action, and the destructive ones ask you to confirm first:
 
-- `SAVE ACCESS` saves a changed role or apps level.
-- `RESET PASSWORD` sets a temporary password you type. Tell it to them in person. See
-  [Forgot your password](/docs/forgot-your-password/).
+- `SAVE ACCESS` saves changed roles or a changed apps level.
+- `RESET PASSWORD` sets a temporary password you type. Tell it to them in person. It changes
+  their password only, never their roles. See [Forgot your password](/docs/forgot-your-password/).
 - `REMOVE SECOND STEPS` removes their second steps, for someone who has lost the device
   that held one. Their password keeps working.
 - `UNLOCK` appears on an account locked after too many failed sign-ins.
@@ -97,12 +111,12 @@ The one rule a person sets is their own: `REQUIRE A SECOND STEP` in their Profil
 
 Below the rules, `Enable RADIUS` is a switch, off by default. Turning it on lets Wi-Fi and
 network gear sign in with Rasputin accounts. Turning it off shows a warning first, and goes
-through when you press `CONFIRM`.
+through when you press `CONFIRM`. See [Set up RADIUS](/docs/set-up-radius/).
 
 ### Claims
 
-The `CLAIMS` tab holds details you can attach to people for apps to read. In this release it
-says `No app can receive claims yet.`
+The `CLAIMS` tab holds details you can attach to people for apps to read. Apps can sign people
+in, but none can receive claims yet, and the tab says `No app can receive claims yet.`
 
 ### Groups
 

@@ -2,7 +2,7 @@
 title: "What the mesh gives you"
 description: "Your cluster runs its own private tailnet: nodes join themselves, your devices join when you sign in on them, and things answer to a different name over the mesh than they do on your LAN."
 weight: 90
-applies-to: "2026.12.1"
+applies-to: "2026.12.0"
 ---
 
 **Mesh** is your cluster's own private network. Every Rasputin node joins it, you can add

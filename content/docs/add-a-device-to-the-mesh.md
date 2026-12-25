@@ -2,7 +2,7 @@
 title: "Add a device to the mesh"
 description: "Put your laptop or phone on your cluster's private network by signing in on it: trust the cluster's certificate, install the app, connect it to Rasputin and sign in. Whose device it becomes, how to remove it, and what joining grants."
 weight: 91
-applies-to: "2026.12.1"
+applies-to: "2026.12.0"
 ---
 
 Use this page to put your own laptop, phone or tablet on the mesh, your cluster's private
