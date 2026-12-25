@@ -23,6 +23,8 @@ your home network.
    [What each role can do](#what-each-role-can-do)). The default, User, lets them sign in to
    apps and put their own devices on the mesh, which reaches every node, approved subnet and
    device on it ([What joining grants](/docs/add-a-device-to-the-mesh/#what-joining-grants)).
+   While RADIUS is on, the dialog also shows a `NETWORK` block with `Join the network` ticked
+   (see [Set up RADIUS](/docs/set-up-radius/)).
 5. **Tick `This email address is theirs.` only if you know it is.**
 6. **Press `GIVE ACCESS`.** If Rasputin asks you to sign in again, do; the change goes
    through once you have.
@@ -35,8 +37,9 @@ your home network.
 
 `RASPUTIN ROLES` decides what the person can do in Rasputin's own web interface. It has a
 checkbox for each role, with the role's note. Tick none, one or several: the person can do
-what any of their roles allows. With none ticked, they have no Rasputin role. The built-in
-roles are:
+what any of their roles allows. With none ticked, they have no role of their own, but a group
+they are in can still give them one (see
+[Give access through a group](/docs/give-access-through-a-group/)). The built-in roles are:
 
 | Role | Its note |
 | --- | --- |
@@ -85,8 +88,9 @@ Press a person's name under `PEOPLE` to open their drawer. Each change below is 
 action, and the destructive ones ask you to confirm first:
 
 - `SAVE ACCESS` saves changed roles or a changed apps level.
-- `RESET PASSWORD` sets a temporary password you type. Tell it to them in person. It changes
-  their password only, never their roles. See [Forgot your password](/docs/forgot-your-password/).
+- `RESET PASSWORD` sets a temporary password you type. Tell it to them in person. It replaces
+  their password and signs them out everywhere, and never changes their roles. See
+  [Forgot your password](/docs/forgot-your-password/).
 - `REMOVE SECOND STEPS` removes their second steps, for someone who has lost the device
   that held one. Their password keeps working.
 - `UNLOCK` appears on an account locked after too many failed sign-ins.

@@ -39,9 +39,8 @@ running low. A new sheet replaces the old one.
 **Your other sign-ins end.** After a reset by recovery code, or by an administrator, Rasputin
 signs you out on your other devices. Sign in there again with the new password.
 
-**An administrator's reset sets a role aside.** If you are an operator or an administrator, an
-administrator's `RESET PASSWORD` sets your role aside until you have chosen your new password
-at your next sign-in. Your role comes back once you have.
+**An administrator's reset keeps your roles.** An administrator's `RESET PASSWORD` changes your
+password only. Your roles, and any roles your groups give you, stay as they were.
 
 **The temporary password is told in person.** Don't send it in a message or write it into a
 file. You replace it at your next sign-in, so it is short-lived either way.
