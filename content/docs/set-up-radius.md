@@ -115,8 +115,9 @@ RADIUS gives no answer while the part of the control plane that holds accounts i
 
 ### Gear access is read-only
 
-Read-only is the most gear access RADIUS gives anyone, a Rasputin Admin included. When RADIUS
-refuses a login, the gear never falls back to its own login.
+For gear you register in the console, read-only is the most gear access RADIUS gives anyone, a
+Rasputin Admin included. A custom profile, set for a device through Rasputin's API, can give more.
+When RADIUS refuses a login, the gear never falls back to its own login.
 
 To change a device's settings, turn off `Enable RADIUS`. It warns
 `Disabling RADIUS will disable login capabilities for any service currently pointing to this RADIUS server.`
