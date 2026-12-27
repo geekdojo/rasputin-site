@@ -6,15 +6,14 @@ lesson: radius.intermediate
 
 - **The beginner lesson,** [What RADIUS, 802.1X and WPA-Enterprise are for](https://rasputin.geekdojo.com/learn/radius/beginner/),
   and the certificates beginner lesson, [Why a browser warns about a private certificate authority](https://rasputin.geekdojo.com/learn/certificates/beginner/).
-- **A terminal on macOS or Linux.** The lab was run on macOS with its built-in `openssl`
-  (LibreSSL 3.3.6), and on Debian 13 with OpenSSL 3.5.10, where `sh` is `dash`. Windows (WSL) and
-  other Linux distributions were not tested.
+- **A terminal on macOS or Linux.** The lab was run on macOS (built-in LibreSSL 3.3.6) and on
+  Debian 13 (OpenSSL 3.5.10, where `sh` is `dash`). Windows (WSL) and other Linux distributions
+  were not tested.
 - **`openssl`**, plus `sh`, `od`, `tr`, `fold`, `paste`, `head` and `cat`, which every Mac and
   Linux system has. Type `openssl version` and press Return. Every Mac has it, as LibreSSL. On
-  Linux, if it is missing, install the package `openssl`, which needs administrator rights.
-  Nothing else needs them.
+  Linux, if it is missing, install the package `openssl`; only that needs administrator rights.
 
-Nothing in the lab touches your network. You do not need Rasputin hardware or network gear.
+The lab does not touch your network and needs no Rasputin hardware or network gear.
 
 ## The situation
 
@@ -26,29 +25,29 @@ of 16 characters, or takes a pasted one of 16 to 128.
 
 **Message-Authenticator** is a keyed hash over the packet, made with that secret. Without it, a
 reply can be forged (the Blast-RADIUS flaw, CVE-2024-3596). Rasputin requires it on every request,
-with no per-device override, and sends no reply to a request without it.
+with no per-device override, and answers no request without it.
 
 Gear logins and Wi-Fi use RADIUS differently. A gear login uses **PAP** (the Password
 Authentication Protocol): the gear forwards the typed password, hidden with the shared secret.
 Wi-Fi uses a device certificate inside TLS (EAP-TLS), the encryption under HTTPS. Access is
-granted per person, by grants of its own (`Join the network`, and gear access of none or
-read-only), kept apart from the roles in Rasputin's own web console.
+granted per person, by its own grants (`Join the network`, and gear access of none or
+read-only), kept apart from the roles in Rasputin's web console.
 
 Most gear speaks RADIUS only over **UDP**, and over UDP nothing is encrypted. Every decision below
 starts from that.
 
 ## The decision, and what lost
 
-Rasputin's records, internal design documents, make three choices.
+Rasputin's internal design records make three choices.
 
-**Accept UDP rather than refuse it.** Rasputin's own rules say all data is encrypted in transit,
-and the record of the exception for RADIUS says: *"Refusing UDP would leave out most of the gear
-customers own."* It also says that is unverified against any gear list. The alternative, accepting
-only **RadSec** (RADIUS over TLS, on TCP port 2083), lost on that count. UDP is narrowed instead:
-only registered devices are answered, and others go unanswered; only the home-network (LAN)
+**Accept UDP rather than refuse it.** Rasputin's rules say all data is encrypted in transit, but
+the RADIUS exception record says: *"Refusing UDP would leave out most of the gear customers
+own."* It also says that is unverified against any gear list. Accepting only **RadSec** (RADIUS
+over TLS, on TCP port 2083) lost on that count. UDP is narrowed instead: only registered devices
+get an answer; only the home-network (LAN)
 addresses of the control plane, the computer that runs Rasputin's server, listen; a device that
-supports RadSec is registered on it, and port 2083 opens only while one exists; proxying is off;
-authentication logging is off; and each device has its own secret.
+supports RadSec is registered on it, and port 2083 opens only while one exists; proxying and
+authentication logging are off; and each device has its own secret.
 
 **Choose the EAP method.**
 
@@ -59,13 +58,13 @@ authentication logging is off; and each device has its own secret.
 | PEAP-MSCHAPv2 | Not built | It needs the NT hash, an unsalted hash of the password that works as well as the password. |
 
 **Stay silent rather than answer from a cache.** Every request is decided from the person's
-account, read live. No cached grants answer during an outage; the record rejects them because
+account, read live. No cached grants answer during an outage; the record says
 *"grants must stay live for revocation"*. When Rasputin cannot decide, it sends no reply and
-accepts nothing. A real refusal is an Access-Reject, and a refusal never sends gear to its own
-login: gear such as NETGEAR's M4250, per its manual, falls back to it only when RADIUS gives no
-answer. With the Standard device profile, which the console sets up, RADIUS gives gear read-only
-access at most, so nobody changes gear settings that way. That needs the gear's own login, reached
-only during an outage or once you turn off `Enable RADIUS`. So keep that login.
+accepts nothing. A real refusal is an Access-Reject, which never sends gear to its own login: gear
+such as NETGEAR's M4250, per its manual, falls back to it only on no answer. For gear you register
+in the console, read-only is the most gear access RADIUS gives anyone, so nobody changes gear
+settings that way. That needs the gear's own login, reached only during an outage or once you turn
+off `Enable RADIUS`, so keep that login.
 
 ## What it cost
 
@@ -74,12 +73,12 @@ card's hardware address) cross in the clear. A password is hidden only by an MD5
 with the shared secret (RFC 2865 §5.2). Disconnect-Messages, which ask gear to end a session, cross UDP too. A
 recording of a gear login, plus the secret learned later, gives the password back. The manual's
 [risks page](https://rasputin.geekdojo.com/docs/what-radius-exposes-on-your-network/) states each
-of these for the person who runs Rasputin.
+of these.
 
 **Silence.** An outage of the identity service, which holds the accounts, pauses new joins, and
 so do updates that restart it.
 
-**Sessions already running.** Taking someone's access away refuses their next sign-in at once, but a session that is already open can outlast it. Wi-Fi on gear without Disconnect-Message keeps it for up to seven days. A switch's web page that Rasputin can't end, such as the Netgear M4250's, keeps it until the person signs out or the switch's own timeout ends it ([what RADIUS can lock out](https://rasputin.geekdojo.com/docs/what-radius-exposes-on-your-network/#what-radius-can-lock-out)).
+**Sessions already running.** Taking someone's access away refuses their next sign-in at once, but an open session can outlast it. Wi-Fi on gear without Disconnect-Message keeps it for up to seven days. A switch's web page that Rasputin can't end, such as the NETGEAR M4250's, stays open until the person signs out or the switch times it out ([what RADIUS can lock out](https://rasputin.geekdojo.com/docs/what-radius-exposes-on-your-network/#what-radius-can-lock-out)).
 
 ## What Rasputin does not do here
 
@@ -87,9 +86,9 @@ It gives no per-vendor setup, does not assign VLANs, and does not build PEAP.
 
 ## Try it
 
-This lab shows decision 1 from the exposure side: what the UDP hop Rasputin accepts reveals for a
-typed password (option A, a gear login over PAP), against the same hop under EAP-TLS (option B). It
-does not show the cost of refusing UDP, which is gear that cannot join at all.
+This lab shows decision 1 from the exposure side: what the UDP hop reveals for a typed password
+(option A, a gear login over PAP), against EAP-TLS on the same hop (option B). It does not show
+the cost of refusing UDP: gear that cannot join at all.
 
 **1. Make a sandbox, and two helpers.**
 
@@ -111,7 +110,7 @@ rm a.tmp b.tmp
 EOF
 ```
 
-`sh hex.sh <file>` prints a file as hex: `od -An -v -tx1` writes one byte per pair of digits, and
+`sh hex.sh <file>` prints a file as hex: `od -An -v -tx1` writes each byte as two digits, and
 `tr` removes the spaces and line breaks. `sh xor.sh <hex> <hex>` combines two equal-length hex
 strings byte by byte with XOR (exclusive or), which flips the bits of one wherever the other has
 a 1. `fold -w2` splits each string into bytes, and `paste` lines them up.
@@ -147,7 +146,7 @@ User-Name: alex
 dde259d41b3d077a62340a53173c6e10
 ```
 
-The second line is the authenticator and the third is the hidden password, the request's
+Line two is the authenticator; line three is the hidden password, the request's
 `User-Password`. Both change on every run, because `openssl rand` picks a new authenticator.
 `User-Name: alex` stays the same: the name crosses as plain bytes.
 
@@ -166,11 +165,10 @@ sh xor.sh "$(cat hidden.txt)" "$(sh hex.sh guess.bin)"
 4d84def455eba022bb751524e7325480
 ```
 
-The first line is the same on every run and on both platforms: `hunter2-gear` in hex, then the four
-`00` padding bytes. XOR with the same value twice gives back the start. The second line, from the
-wrong secret, is noise and changes on every run. The hiding is only as strong as the secret, and a
-recording made today can be read by anyone who later learns that secret, even after the secret is
-changed.
+The first line never changes, on either platform: `hunter2-gear` in hex, then the four `00`
+padding bytes. XOR with the same value twice gives back the start. The second line, from the
+wrong secret, is noise and changes on every run. The hiding is only as strong as the secret, and
+anyone who later learns it can read today's recording, even after the secret is changed.
 
 **5. Option B: a device proves itself with a key.** EAP-TLS runs inside TLS, anchored by the
 network's CA; this step models only its proof, a signature over a fresh random challenge.
@@ -184,17 +182,16 @@ sh hex.sh answer.sig
 openssl dgst -sha256 -verify phone.pub -signature answer.sig challenge.bin
 ```
 
-The first line makes the phone's key pair and certificate, as in the beginner lesson, and the
-second takes the public key out of the certificate. `-sign` signs the challenge with the private
-key, and `-verify` checks the signature with the public key.
+The first line makes the phone's key pair and certificate, as in the beginner lesson; the second
+takes out the public key. `-sign` signs the challenge with the private key, and `-verify` checks
+the signature with the public key.
 
 ```
 3044022073bff98e279be9c79548d8f5ed9580b218bda9ff44996e65cdb0f985c9425fd102200379081072d7923034385cd91d8b8136143126064c1d5cb5dc8464ec07a88035
 Verified OK
 ```
 
-The signature changes on every run, and its length can differ by a byte or two. `Verified OK`
-does not change.
+The signature changes on every run, its length by a byte or two; `Verified OK` does not.
 
 **6. Replay the recording.** Predict: the server sends a new challenge, and someone replays the
 old signature.
@@ -217,7 +214,7 @@ OpenSSL 3 prints:
 Verification failure
 ```
 
-The 16 hex digits before `:error:` change on every run; the rest of both lines stays the same.
+The 16 hex digits before `:error:` change on every run; the rest stays the same.
 The recorded signature proves nothing about a new challenge, and the private key never left the
 phone. Option A's recording holds a password that the secret unlocks; option B's holds nothing
 anyone can reuse.
@@ -232,8 +229,7 @@ rm -rf udp-lab
 ## Check yourself
 
 1. In step 4, why did the right secret give back the password, trailing zeros and all?
-2. What breaks if one shared secret is copied onto every switch, and one switch's configuration
-   backup leaks?
+2. What breaks if every switch shares one secret, and one switch's configuration backup leaks?
 3. Why does Rasputin send no reply, rather than an Access-Reject, when it cannot reach the
    person's account?
 4. In step 6, what did the replayed signature lack?
@@ -249,9 +245,8 @@ rm -rf udp-lab
 
 ## Where to go next
 
-- **What an administrator accepts by turning RADIUS on:** [What RADIUS exposes on your network](https://rasputin.geekdojo.com/docs/what-radius-exposes-on-your-network/),
-  in Rasputin's manual.
+- **What an administrator accepts by turning RADIUS on:** [What RADIUS exposes on your network](https://rasputin.geekdojo.com/docs/what-radius-exposes-on-your-network/).
 - **The basics again:** [the beginner lesson](https://rasputin.geekdojo.com/learn/radius/beginner/).
-- **The code:** the RADIUS service in
+- **The code:**
   [`api/internal/radius`](https://github.com/geekdojo/rasputin-control-plane/tree/main/api/internal/radius)
   in the public `rasputin-control-plane` repository.
