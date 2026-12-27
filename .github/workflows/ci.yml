@@ -53,6 +53,12 @@ jobs:
       - name: Campaign capture
         # Runs the built campaign and report scripts against fake browser globals.
         run: node --test test/campaign_test.mjs
+      - name: Check the site mark and GitHub previews
+        # Use the renderer's locked Playwright and the runner's Chrome. No macOS export step.
+        working-directory: tools/social-preview
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node render.mjs --check
 
   # bootstrap.sh is served verbatim from static/ and is the first thing a new
   # operator runs as root, so it gets a gate of its own. The seed it writes is a
