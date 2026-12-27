@@ -79,7 +79,7 @@ of these for the person who runs Rasputin.
 **Silence.** An outage of the identity service, which holds the accounts, pauses new joins, and
 so do updates that restart it.
 
-**Sessions already running.** Gear without Disconnect-Message keeps a session for up to seven days ([what RADIUS can lock out](https://rasputin.geekdojo.com/docs/what-radius-exposes-on-your-network/#what-radius-can-lock-out)).
+**Sessions already running.** Taking someone's access away refuses their next sign-in at once, but a session that is already open can outlast it. Wi-Fi on gear without Disconnect-Message keeps it for up to seven days. A switch's web page that Rasputin can't end, such as the Netgear M4250's, keeps it until the person signs out or the switch's own timeout ends it ([what RADIUS can lock out](https://rasputin.geekdojo.com/docs/what-radius-exposes-on-your-network/#what-radius-can-lock-out)).
 
 ## What Rasputin does not do here
 
