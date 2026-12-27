@@ -23,8 +23,9 @@ Before you start, know two things:
    made for.
 3. **Path 2, a recovery code.** Enter your sign-in name, then the code from your sheet with
    the number the screen shows at `RECOVERY CODE NUMBER <n>` (`<n>` is that number, such as 2).
-   Then choose a new password at `Choose a new password`. If your account requires a second
-   step, you need the code and your second step.
+   The codes are in order. If your copy has no numbers, count down the list: number 2 is the
+   second code. Then choose a new password at `Choose a new password`. If your account
+   requires a second step, you need the code and your second step.
 4. **Path 3, an administrator.** Ask an administrator to type a temporary password in your
    account's drawer, press `RESET PASSWORD`, and tell it to you in person. Sign in with it, and
    choose a new password when the sign-in page asks.
@@ -63,6 +64,8 @@ path 1 or path 3.
 **`That recovery code didn't work. Check it and try again.`**
 The code must be the one with the number `RECOVERY CODE NUMBER <n>` shows, and unused. A
 code with another number is refused. Find that number on your sheet and type its code again.
+The codes are in order. If your copy has no numbers, count down the list: number 2 is the
+second code.
 
 **`This account requires a second step, so resetting its password needs one too.`**
 Your account asks for a second step at every sign-in. Use your passkey, security key or
