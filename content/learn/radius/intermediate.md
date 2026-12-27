@@ -62,10 +62,10 @@ authentication logging is off; and each device has its own secret.
 account, read live. No cached grants answer during an outage; the record rejects them because
 *"grants must stay live for revocation"*. When Rasputin cannot decide, it sends no reply and
 accepts nothing. A real refusal is an Access-Reject, and a refusal never sends gear to its own
-login. Gear such as NETGEAR's M4250, per its manual, falls back to its own login only when RADIUS
-gives no answer. Through RADIUS, Rasputin gives gear access of read-only at most, so nobody changes
-gear settings that way. Changing them needs the gear's own login, which it reaches only when RADIUS
-gives no answer: during an outage, or once you turn off `Enable RADIUS`. So keep that login.
+login: gear such as NETGEAR's M4250, per its manual, falls back to it only when RADIUS gives no
+answer. With the Standard device profile, which the console sets up, RADIUS gives gear read-only
+access at most, so nobody changes gear settings that way. That needs the gear's own login, reached
+only during an outage or once you turn off `Enable RADIUS`. So keep that login.
 
 ## What it cost
 
