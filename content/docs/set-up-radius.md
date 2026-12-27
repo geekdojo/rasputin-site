@@ -139,6 +139,10 @@ password to a look-alike Wi-Fi network. See
 - `SAVE NETWORK ACCESS` after changing a person's choices in `NETWORK` changes their access,
   your own included.
 
+Taking access away, or disabling the person, refuses their next sign-in at once. A sign-in
+that is already open can stay open: on a switch whose web page Rasputin can't end, such as the
+Netgear M4250's, it stays until the person signs out or the switch's own session timeout ends it.
+
 ## Troubleshooting
 
 **Profile has no `NETWORK`.**
