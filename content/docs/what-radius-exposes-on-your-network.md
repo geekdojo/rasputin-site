@@ -15,6 +15,8 @@ crosses your network readable, and what RADIUS can lock out.
 2. **Keep every network device's configuration backup as secret as a password.** It holds that
    device's secret.
 3. **Register a device on RadSec (RADIUS inside TLS) when its own manual says it offers RadSec.**
+   The console registers devices on UDP only, so a RadSec device is registered through Rasputin's
+   API.
 4. **Put your gear's management addresses on a segment only administrators can reach.** That
    segment must still reach the control plane's LAN address on UDP 1812 and 1813 (and TCP 2083
    for RadSec gear), and accept UDP 3799 from it.
@@ -51,8 +53,8 @@ gear and the control plane shows:
 - every other detail in the request, such as the switch port or access point it came from;
 - the answer: let in, or refused;
 - the session start and stop messages, which cross the same way on UDP 1813;
-- Rasputin's own sign-off messages, which ask the gear to end a person's live session, on UDP
-  3799.
+- any sign-off message Rasputin sends on UDP 3799, which asks the gear to end a person's
+  network session.
 
 ### What hides a gear password, what undoes it, and what it opens
 
@@ -69,11 +71,12 @@ your network. So a recording alone exposes a secret that can be guessed. When de
 secret, one device's leaked configuration backup exposes the recordings of every device that
 uses it. That is why step 1 makes each device's secret with `GENERATE`.
 
-A network password is not the person's account password. A recovered one opens at most
-read-only access to gear, and password Wi-Fi if you allow it, but never the console or any app.
-If the person has no gear access, it opens no gear login at all. A person who reuses their
-account password's text as their network password exposes their account password too, so tell
-people to choose a network password they use nowhere else.
+A network password is not the person's account password. A recovered one opens gear with that
+person's gear access (read-only, on gear you register in the console), and password Wi-Fi if you
+allow it, but never the console or any app. If the person has no gear access, it opens no gear
+login at all. A person who reuses their account password's text as their network password
+exposes their account password too, so tell people to choose a network password they use nowhere
+else.
 
 A recording plus the device's secret, learned at any later time, gives the password back.
 Changing the secret afterwards does not protect recordings made before the change.
@@ -99,18 +102,18 @@ restarting, updates and backups of the control plane included, RADIUS gives gear
 answer. New joins are refused, or pause until it is back, and sessions already running
 continue.
 
-RADIUS lets people in to gear with read-only access and nothing more, a Rasputin Administrator
-included. It refuses every other gear login, the gear's own administrator login among them. Gear
-set up with its own login as a fallback uses that login only when RADIUS gives no answer, never
-when RADIUS refuses. So while RADIUS answers, nobody can change settings on gear that asks
-RADIUS first.
+For gear you register in the console, read-only is the most gear access RADIUS gives anyone, a
+Rasputin Admin included. A custom profile, set for a device through Rasputin's API, can give more.
+RADIUS refuses every gear login without gear access, the gear's own administrator login among
+them. Gear set up with its own login as a fallback uses that login only when RADIUS gives no
+answer, never when RADIUS refuses. So while RADIUS answers, nobody can change the settings of gear
+you register in the console when it asks RADIUS first.
 
 To change that gear's settings, turn off `Enable RADIUS`. RADIUS then stops listening and gives
 the gear no answer, so the gear's own administrator login works again where it is set as the
 fallback (step 5). As the warning says, every login that goes through RADIUS stops until you
-turn it back on. Gear without that fallback has no way in while RADIUS is off or gives no answer.
-Because RADIUS never gives more than read-only access, that gear's settings can be changed only
-after a factory reset.
+turn it back on. Gear without that fallback has no way in while RADIUS is off or gives no answer,
+so its settings can be changed only after a factory reset.
 
 RADIUS on the switch ports or Wi-Fi that Rasputin's own nodes use can keep the cluster off its
 own network while RADIUS restarts.
@@ -125,9 +128,9 @@ Wi-Fi are untouched. When the password turns off, a warning alert names the pers
 restore it by setting a new one under `NETWORK PASSWORD` in their Profile.
 
 Removing someone, or taking their access away, refuses their next sign-in at once. A session
-that is already open can stay open. Wi-Fi gear that Rasputin can't send sign-off messages to
-keeps it for up to seven days. A switch's web login that Rasputin can't end keeps it until the
-person signs out or the switch's own session timeout ends it.
+that is already open can stay open. Gear that Rasputin can't send sign-off messages to keeps a
+network session, on Wi-Fi or a wired port, for up to seven days. Rasputin doesn't end a switch's
+web login: it stays open until the person signs out or the switch's own session timeout ends it.
 
 Whether gear can reach RADIUS at all depends on where it sits:
 
@@ -146,10 +149,12 @@ issues new ones for their devices.
 
 ### No one can change a switch's settings while it uses RADIUS
 
-RADIUS lets people in to the switch with read-only access, and refuses the switch's own
-administrator login. Turn off `Enable RADIUS`, sign in with the switch's own administrator login
-where it is set as the fallback (step 5), and turn `Enable RADIUS` back on when you're done. A
-switch without that fallback can have its settings changed only after a factory reset.
+On a switch you register in the console, RADIUS gives read-only access at most, and refuses the
+switch's own administrator login. Turn off `Enable RADIUS`, sign in with the switch's own
+administrator login where it is set as the fallback (step 5), and turn `Enable RADIUS` back on
+when you're done. That sign-in can take half a minute, while the switch waits for RADIUS before
+it gives up. A switch without that fallback can have its settings changed only after a
+factory reset.
 
 ### No one can sign in to a switch while the control plane updates
 
