@@ -2,7 +2,7 @@
 title: "What RADIUS exposes on your network"
 description: "Turning on RADIUS lets people sign in to Wi-Fi, wired ports and network gear with their Rasputin account. What that leaves readable on your network, what it can lock out, and what you can do about each."
 weight: 16
-applies-to: "2026.12.0"
+applies-to: "2026.12.1"
 ---
 
 Read this before you turn on `Enable RADIUS`. It lists what you accept when you do: what
@@ -16,7 +16,8 @@ crosses your network readable, and what RADIUS can lock out.
    device's secret.
 3. **Register a device on RadSec (RADIUS inside TLS) when its own manual says it offers RadSec.**
    The console registers devices on UDP only, so a RadSec device is registered through Rasputin's
-   API.
+   API. Unless you give it a custom profile there, it gives the same gear access as a device you
+   register in the console.
 4. **Put your gear's management addresses on a segment only administrators can reach.** That
    segment must still reach the control plane's LAN address on UDP 1812 and 1813 (and TCP 2083
    for RadSec gear), and accept UDP 3799 from it.
@@ -103,7 +104,7 @@ answer. New joins are refused, or pause until it is back, and sessions already r
 continue.
 
 For gear you register in the console, read-only is the most gear access RADIUS gives anyone, a
-Rasputin Admin included. A custom profile, set for a device through Rasputin's API, can give more.
+Rasputin Administrator included. A custom profile, set for a device through Rasputin's API, can give more.
 RADIUS refuses every gear login without gear access, the gear's own administrator login among
 them. Gear set up with its own login as a fallback uses that login only when RADIUS gives no
 answer, never when RADIUS refuses. So while RADIUS answers, nobody can change the settings of gear
@@ -127,10 +128,11 @@ page, or password Wi-Fi, can cause both the waits and the turn-off. Web sign-in 
 Wi-Fi are untouched. When the password turns off, a warning alert names the person, and they
 restore it by setting a new one under `NETWORK PASSWORD` in their Profile.
 
-Removing someone, or taking their access away, refuses their next sign-in at once. A session
+When you remove someone, or take their access away, their next sign-in is refused at once. A session
 that is already open can stay open. Gear that Rasputin can't send sign-off messages to keeps a
 network session, on Wi-Fi or a wired port, for up to seven days. Rasputin doesn't end a switch's
-web login: it stays open until the person signs out or the switch's own session timeout ends it.
+web login that it can't track. That login stays open until the person signs out or the switch's
+own session timeout ends it.
 
 Whether gear can reach RADIUS at all depends on where it sits:
 
@@ -152,8 +154,8 @@ issues new ones for their devices.
 On a switch you register in the console, RADIUS gives read-only access at most, and refuses the
 switch's own administrator login. Turn off `Enable RADIUS`, sign in with the switch's own
 administrator login where it is set as the fallback (step 5), and turn `Enable RADIUS` back on
-when you're done. That sign-in can take half a minute, while the switch waits for RADIUS before
-it gives up. A switch without that fallback can have its settings changed only after a
+when you're done. That sign-in can take half a minute, while the switch's request to RADIUS
+times out. A switch without that fallback can have its settings changed only after a
 factory reset.
 
 ### No one can sign in to a switch while the control plane updates
