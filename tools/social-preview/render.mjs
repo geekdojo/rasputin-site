@@ -2,9 +2,10 @@
 // Render GitHub social-preview cards (1280x640) for the public Rasputin repos,
 // in the rasputin-site design language (dark, Pantone 172 C, equatorial trench).
 //
-//   npm install                once
+//   npm ci                     once
 //   node render.mjs            renders every REPOS entry into ./out — captured
 //                              at 2x, downscaled to the final 1280x640 via sips
+//   node render.mjs --check    checks the Hugo build and tracked previews without writing
 //
 // Upload each PNG by hand in the repo's Settings → General → Social preview
 // (GitHub has no API for it). New repo or new wording: edit REPOS, rerun, re-upload.
@@ -12,16 +13,19 @@
 
 import { chromium } from 'playwright';
 import { execFile } from 'node:child_process';
-import { mkdirSync, rmSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { checkSite, checkPreview } from './check-marks.mjs';
 
 const exec = promisify(execFile);
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, 'out');
-mkdirSync(OUT, { recursive: true });
+// Use the header's transparent A2-R1 artwork at both sizes, including its padding.
+const mark = readFileSync(join(HERE, '../../static/brand/rasputin-mark-transparent.svg'), 'utf8');
+const check = process.argv.includes('--check');
 
 const REPOS = [
   {
@@ -72,7 +76,7 @@ const card = ({ name, role }) => `<!doctype html>
 
   /* ghost diamond, cropped by the right edge, clipped inside the frame */
   .ghost-wrap { position: absolute; inset: 23px; overflow: hidden; }
-  .ghost {
+  .ghost-wrap svg {
     position: absolute; top: 50%; right: -322px;
     width: 880px; height: 880px; transform: translateY(-50%);
     opacity: 0.15;
@@ -97,7 +101,7 @@ const card = ({ name, role }) => `<!doctype html>
     font-family: var(--mono); font-weight: 700;
     font-size: 26px; letter-spacing: 0.18em; color: var(--text);
   }
-  .brand svg { display: block; }
+  .brand svg { display: block; width: 34px; height: 34px; }
   .tagline {
     font-family: var(--mono); font-size: 16px; letter-spacing: 0.14em;
     text-transform: uppercase; color: var(--muted);
@@ -126,22 +130,12 @@ const card = ({ name, role }) => `<!doctype html>
     color: var(--muted);
   }
 </style></head><body>
-  <div class="ghost-wrap">
-    <svg class="ghost" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-      <path d="M256 86 426 256 256 426 86 256Z" fill="none" stroke="#fa4616" stroke-width="28" stroke-linejoin="round"/>
-      <path d="M100 248h312" stroke="#fa4616" stroke-width="12"/>
-      <path d="M100 264h312" stroke="#fa4616" stroke-width="12"/>
-    </svg>
-  </div>
+  <div class="ghost-wrap" aria-hidden="true">${mark}</div>
   <div class="frame"></div>
   <div class="inner">
     <div class="head">
       <div class="brand">
-        <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 1 23 12 12 23 1 12Z" fill="none" stroke="#fa4616" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M5.4 10.8h13.2" stroke="#fa4616" stroke-width="1.1"/>
-          <path d="M5.4 13.2h13.2" stroke="#fa4616" stroke-width="1.1"/>
-        </svg>
+        ${mark}
         RASPUTIN
       </div>
       <div class="tagline">Open-source homelab cluster system</div>
@@ -162,8 +156,7 @@ const page = await browser.newPage({
   deviceScaleFactor: 2,
 });
 
-for (const repo of REPOS) {
-  await page.setContent(card(repo), { waitUntil: 'networkidle' });
+async function exportCard(repo, final) {
   // Shrink the repo name until it clears the ghost diamond's visible tip.
   await page.evaluate(() => {
     const el = document.querySelector('.repo');
@@ -174,11 +167,25 @@ for (const repo of REPOS) {
     }
   });
   const raw = join(OUT, `${repo.name}@2x.png`);
-  const final = join(OUT, `${repo.name}.png`);
   await page.screenshot({ path: raw, clip: { x: 0, y: 0, width: 1280, height: 640 } });
   await exec('sips', ['-z', '640', '1280', raw, '--out', final]);
   rmSync(raw);
   console.log('rendered', final);
 }
 
-await browser.close();
+try {
+  const reference = check && await checkSite(page, join(HERE, '../../public'));
+  if (!check) mkdirSync(OUT, { recursive: true });
+  for (const repo of REPOS) {
+    await page.setContent(card(repo), { waitUntil: 'networkidle' });
+    const final = join(OUT, `${repo.name}.png`);
+    if (check) {
+      await checkPreview(page, final, reference);
+      console.log('checked', final);
+    } else {
+      await exportCard(repo, final);
+    }
+  }
+} finally {
+  await browser.close();
+}
