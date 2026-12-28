@@ -130,8 +130,8 @@ lessons:
     minutes: 25
     prereqs: []
     anchors: ["RADIUS design", "SEC-ENCRYPT exception for RADIUS over UDP", "rasputin-control-plane api/internal/radius"]
-    applies-to: "2026.12.0"
-    reviewed: 2026-12-21
+    applies-to: "2026.12.1"
+    reviewed: 2026-12-28
     lab: build
   - id: messaging.beginner
     title: "How machines send each other messages"
@@ -293,8 +293,8 @@ lessons:
     minutes: 35
     prereqs: [radius.beginner, certificates.beginner]
     anchors: ["RADIUS design", "SEC-ENCRYPT exception for RADIUS over UDP", "rasputin-control-plane api/internal/radius"]
-    applies-to: "2026.12.0"
-    reviewed: 2026-12-21
+    applies-to: "2026.12.1"
+    reviewed: 2026-12-28
     lab: build
   - id: messaging.intermediate
     title: "Choosing a transport for machines that come and go"
