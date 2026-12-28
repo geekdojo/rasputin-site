@@ -76,9 +76,9 @@ Three changes in a person's row under `PEOPLE` ask you to confirm with a sentenc
 - `DELETE`:
   `This deletes the account and ends the person's Rasputin sessions. Their data inside apps stays in those apps.`
 
-Each of these sentences then names the apps that keep their own session. Of these three apps,
-that is Home Assistant only, so the sentence ends "Home Assistant keeps its own session until it
-ends there."
+Each of these sentences then names the apps that keep their own session, by the name each was
+installed under. Of these three apps, that is Home Assistant only. With the name the install
+form fills in, the sentence ends "home-assistant keeps its own session until it ends there."
 
 ### Apps installed before this release
 
