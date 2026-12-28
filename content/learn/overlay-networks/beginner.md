@@ -213,7 +213,8 @@ you typed `overlay-lab`.
 - **The mesh itself:** [What the mesh gives you](https://rasputin.geekdojo.com/docs/the-mesh/),
   in Rasputin's manual, covers the names devices use on the mesh and what it does not give you.
 - **Adding a device:** [Add a device to the mesh](https://rasputin.geekdojo.com/docs/add-a-device-to-the-mesh/)
-  explains the one-time key and what joining grants.
+  explains how to add one by signing in on it, and what
+joining grants.
 - **The code:** the mesh
   [source](https://github.com/geekdojo/rasputin-control-plane/tree/v2026.08.5/api/internal/mesh)
   in the public `rasputin-control-plane` repository.

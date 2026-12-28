@@ -132,9 +132,13 @@ Each of these signs out every device the person added by signing in:
 
 To do it, Rasputin restarts the mesh's coordinator, the service your devices connect to, and
 then signs each of the person's devices out. The restart also stops any join of theirs that was
-still in progress. Their devices stay listed as
+still in progress.
+
+After None or `DISABLE`, their devices stay listed as
 `Signed out. Sign in on it again to use it.` Signing in again works only once they have access
-again.
+again. After `DELETE`, their devices are signed out too, but stay in `Mesh → DEVICES`, where
+nothing removes them. To clear them, press `REMOVE DEVICE` on each one before you delete the
+account.
 
 If the coordinator isn't answering at that moment, Rasputin shows the alert
 `Some devices may still be on the private network after their owner lost access.` and finishes
@@ -143,7 +147,7 @@ the sign-out when the coordinator answers again.
 A device joined with a key belongs to no one, so ending someone's access doesn't sign it
 out. See [Join a device with a key](#join-a-device-with-a-key).
 
-### Trusting your cluster's certificate
+### Trusting your cluster's certificate on that device
 
 **This is the most likely reason a device that looks set up correctly won't connect.** The
 address the device joins at uses a certificate from your own cluster, not from a public
@@ -199,8 +203,9 @@ To do it:
    tailscale up --login-server=https://<cluster-id>.local --auth-key=<your-key>
    ```
 
-6. **Check `Mesh → DEVICES`.** The device appears with kind `USER`, within five minutes or as
-   soon as you press `RECONCILE`.
+6. **Check `Mesh → DEVICES`.** The device appears with kind `USER` within five minutes. To see it
+   sooner, press `RECONCILE`, wait a few seconds, then reload the page. An iPhone can be listed
+   as `localhost`.
 
 The expiry you choose, `1h`, `24h (recommended)` or `7d`, limits how long the key can be used
 to join. It does nothing to a device that has already joined. A `reusable` key adds a device
@@ -239,8 +244,9 @@ Reload Profile. If it still isn't there, check that you signed in on the device 
 account, and that you confirmed the device on the page after signing in.
 
 **A device shows `Signed out. Sign in on it again to use it.`**
-Your access ended, or an administrator removed it. Sign in on the device again. That works
-only while your `APPS & DEVICES` is User or Administrator.
+Your access ended at some point, or the device was signed out. Sign in on the device again.
+That works only while your `APPS & DEVICES` is User or Administrator. A device that was removed
+isn't listed at all.
 
 **You see the alert `Some devices may still be on the private network after their owner lost access.`**
 Rasputin couldn't reach the coordinator when someone's access ended. It finishes signing their
