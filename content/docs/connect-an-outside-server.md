@@ -2,7 +2,7 @@
 title: "Connect an outside server to Rasputin sign-in"
 description: "Let people sign in to a server or network device you run yourself, outside the catalog, with their Rasputin account over OIDC or SAML: what the server needs, what Rasputin sends it, and which addresses it refuses."
 weight: 44
-applies-to: "2026.12.0"
+applies-to: "2026.12.1"
 ---
 
 Use this page to let people sign in to a server you run yourself, one that isn't from the

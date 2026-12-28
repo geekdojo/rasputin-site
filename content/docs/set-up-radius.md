@@ -2,7 +2,7 @@
 title: "Set up RADIUS for Wi-Fi and network gear"
 description: "Turn on RADIUS so people join Wi-Fi and wired ports, and sign in to switches, access points and firewalls, with their Rasputin account: registering gear, giving network access, Wi-Fi certificates, network passwords, and what stays read-only."
 weight: 93
-applies-to: "2026.12.0"
+applies-to: "2026.12.1"
 ---
 
 Use this page to turn on RADIUS, so people join your Wi-Fi and wired ports, and sign in to your

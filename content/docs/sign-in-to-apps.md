@@ -2,7 +2,7 @@
 title: "Sign in to apps with your Rasputin account"
 description: "Let people sign in to Vaultwarden, Immich and Home Assistant with the Rasputin account they already have: who can sign in, what each app asks of you, and how far signing someone out reaches."
 weight: 43
-applies-to: "2026.12.0"
+applies-to: "2026.12.1"
 ---
 
 Use this page to let people sign in to Vaultwarden, Immich and Home Assistant with the Rasputin
