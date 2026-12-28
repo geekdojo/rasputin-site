@@ -82,6 +82,7 @@ password each time you sign in to it.
 
 1. **In Profile → `NETWORK PASSWORD`, type 15 to 64 characters and press `SET`** (or `CHANGE`,
    if one is set already).
+2. **Sign in again when asked.**
 
 A network password needs gear access Read-only, or `Join the network` while
 `Allow network passwords for Wi-Fi` is on. Profile says:
@@ -122,7 +123,8 @@ When RADIUS refuses a login, the gear never falls back to its own login.
 To change a device's settings, turn off `Enable RADIUS`. It warns
 `Disabling RADIUS will disable login capabilities for any service currently pointing to this RADIUS server.`
 and goes through when you press `CONFIRM`. The gear's own login then works only where it is set
-as the fallback. See
+as the fallback, and signing in with it can take a while: on one switch it took about 25 seconds.
+See
 [What RADIUS can lock out](/docs/what-radius-exposes-on-your-network/#what-radius-can-lock-out).
 
 ### Password Wi-Fi
@@ -141,8 +143,9 @@ password to a look-alike Wi-Fi network. See
   your own included.
 
 Taking access away, or disabling the person, refuses their next sign-in at once. A sign-in
-that is already open can stay open: on a switch whose web page Rasputin can't end, such as the
-Netgear M4250's, it stays until the person signs out or the switch's own session timeout ends it.
+that is already open can stay open. On a Netgear M4250, Rasputin sends the switch nothing, so the
+person stays signed in to its web page until they sign out or the switch's own session timeout
+ends it.
 
 ## Troubleshooting
 
@@ -171,7 +174,10 @@ The sentence beside it says why:
 Press `GENERATE` for one that passes.
 
 **`MOVED: this device may still point at the control plane's old address.`**
-The control plane's address changed. Enter the new `ADDRESS` in the device.
+The control plane's address changed. Put the new `ADDRESS` from the `RADIUS` tab in the device.
+Some devices don't let you edit a RADIUS server's address. On those, add a new RADIUS server
+with the new address and the same secret, then delete the old one. The line goes once someone
+signs in through the device again.
 
 **`RADIUS is enabled but not running.`**
 RADIUS is on but isn't answering gear. The `RADIUS` tab shows `NOT RUNNING` with the reason
