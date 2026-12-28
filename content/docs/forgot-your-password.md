@@ -2,7 +2,7 @@
 title: "Forgot your password"
 description: "Three ways back into an account after a forgotten password: a passkey, a recovery code, or an administrator. Rasputin sends no email."
 weight: 15
-applies-to: "2026.12.0"
+applies-to: "2026.12.1"
 ---
 
 Use this page when you can't remember your password. There are three ways back in, and which

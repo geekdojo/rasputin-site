@@ -2,7 +2,7 @@
 title: "Give access through a group"
 description: "Give several people the same Rasputin roles at once: make a group, give it roles, add people to it. What a person can do when they hold roles from groups, and which group changes ask you to confirm."
 weight: 14
-applies-to: "2026.12.0"
+applies-to: "2026.12.1"
 ---
 
 Use this page to give several people the same Rasputin roles through a group, such as
