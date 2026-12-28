@@ -45,8 +45,9 @@ nothing is registered with anyone else.
 3. **Turn on full trust for it** in *Settings → General → About → Certificate Trust Settings*.
    The certificate doesn't work without this step.
 4. **Install Tailscale** from the App Store.
-5. **Before you sign in, point the app at your cluster.** In the app's account settings,
-   choose the custom or alternate server option and enter `https://<cluster-id>.local`.
+5. **Before you sign in, point the app at your cluster.** In Tailscale, open the accounts
+   screen and press the menu at the top right. Under *Advanced Login Options*, choose
+   *Use a custom coordination server* and enter `https://<cluster-id>.local`.
 6. **Sign in with your Rasputin account** when the sign-in page opens.
 7. **Confirm the device** on the page that opens after you sign in.
 
@@ -181,10 +182,13 @@ To do it:
 1. **Open `Mesh → KEYS` and press `ADD DEVICE`.** Give it a name, and leave `reusable`
    unchecked, so the key works for one device only.
 2. **Press `GENERATE KEY`.** A banner shows the key and a command, once only.
-3. **Copy the command now.** You can't show the key again.
+3. **Copy the command now**, or only the key for an iPhone or iPad. You can't show the key
+   again.
 4. **On the device**, trust your cluster's certificate and install Tailscale, as in its section
    above.
-5. **Run the command, with the address filled in.** The command has the key in it, but
+5. **On an iPhone or iPad, enter the key in the app**, as in
+   [Enter a key on an iPhone or iPad](#enter-a-key-on-an-iphone-or-ipad). **On anything else,
+   run the command, with the address filled in.** The command has the key in it, but
    `<your-rasputin-mesh-url>` is left for you: replace it with the `login server` shown in the
    Mesh header, `https://<cluster-id>.local`.
 
@@ -199,6 +203,18 @@ The expiry you choose, `1h`, `24h (recommended)` or `7d`, limits how long the ke
 to join. It does nothing to a device that has already joined. A `reusable` key adds a device
 each time someone uses it, until it expires. Only a key's name and device hint can be changed
 after you make it.
+
+#### Enter a key on an iPhone or iPad
+
+1. **In Tailscale, open the accounts screen and press the menu at the top right.** Under
+   *Advanced Login Options*, choose *Use an auth key*.
+2. **Paste the key.**
+3. **Turn on *Use a custom coordination server*** on the same screen, and enter
+   `https://<cluster-id>.local` in the box that appears.
+4. **Press *Log in*.** The device joins without opening a sign-in page.
+
+Don't choose *Use a custom coordination server* from the menu itself: that one opens the
+sign-in page and doesn't take a key.
 
 ## Troubleshooting
 

@@ -19,13 +19,14 @@ your home network.
    cluster's own identifier.
 2. **You open Settings → `ACCOUNTS`.** Their account appears under `WAITING FOR ACCESS`.
 3. **Press `GIVE ACCESS` on their row.**
-4. **Choose their `APPS & DEVICES` level, and tick their `RASPUTIN ROLES`** (see
-   [What each role can do](#what-each-role-can-do)). The default, User, lets them sign in to
-   apps and put their own devices on the mesh, which reaches every node, approved subnet and
-   device on it ([What joining grants](/docs/add-a-device-to-the-mesh/#what-joining-grants)).
+4. **Tick `This email address is theirs.` only if you know it is.** It is there only when the
+   account gave an email address you haven't confirmed.
+5. **Choose their `APPS & DEVICES` level, then tick their `RASPUTIN ROLES`** (see
+   [What each role can do](#what-each-role-can-do)). The default level, User, lets them sign
+   in to apps and put their own devices on the mesh, which reaches every node, approved
+   subnet and device on it ([What joining grants](/docs/add-a-device-to-the-mesh/#what-joining-grants)).
    While RADIUS is on, the dialog also shows a `NETWORK` block with `Join the network` ticked
    (see [Set up RADIUS](/docs/set-up-radius/)).
-5. **Tick `This email address is theirs.` only if you know it is.**
 6. **Press `GIVE ACCESS`.** If Rasputin asks you to sign in again, do; the change goes
    through once you have.
 7. **The person makes recovery codes** with `MAKE NEW CODES` in their Profile, and keeps them
@@ -56,13 +57,18 @@ built-in roles, only Administrator can open it, and a custom role can be given i
 BMC backend set up (Settings → NODE ACCESS → BMC), the serial console reaches root on every
 node it covers. See [Open a serial console](/docs/open-a-serial-console/).
 
+A person also holds the roles of every group they are in, and can do what any of their own or
+their groups' roles allows. See [Give access through a group](/docs/give-access-through-a-group/).
+
 A person with no role signs in and sees "Your account is ready, but an administrator hasn't
 given you access yet…" on their Profile, where they can still set up how they sign in.
 
 **`ROLE STARTS AT NEXT SIGN-IN`.** If the person still has a step of their own to finish at
-their next sign-in, such as choosing a new password, any role that can change things (Operator, Administrator, or apps
-Administrator) waits until they finish it. Their row shows `ROLE STARTS AT NEXT SIGN-IN` until
-then.
+their next sign-in, such as choosing a new password, a privileged choice waits until they
+finish it: Operator, Administrator, a custom role with an operation marked
+`Gives administrator-level power`, or the apps level Administrator. Their row shows
+`ROLE STARTS AT NEXT SIGN-IN` until then. The wait applies to the roles you tick here, their
+own; a role a group gives them starts at once.
 
 **`APPS & DEVICES`** is separate from the roles, and no role changes it. It has three
 choices:
@@ -100,10 +106,20 @@ action, and the destructive ones ask you to confirm first:
 
 On a sign-up you don't want, press `DECLINE…` under `WAITING FOR ACCESS` instead.
 
-**Your own account.** Some changes can't be made to your own account, so an administrator
-can't lock themselves out by accident: `You can't change your own role.`, and the same for
-disabling or deleting your own account, changing your own app access, and removing your own
-second steps here. Another administrator can make those changes.
+Under `RASPUTIN ROLES`, the drawer says which roles the person's groups give them, in a line
+that reads `Their groups give them` … `(from` … `)`. Its `GROUPS` section lists each group they
+are in, with that group's roles.
+
+**Your own account.** You can take a role away from yourself, but not give yourself one: in
+your own drawer a role you don't hold can't be ticked, and the drawer says
+`You can't give yourself access. Ask another administrator.` Taking a role away applies at
+once, and only another administrator can give it back. Four changes can't be made to your own
+account, so an administrator can't lock themselves out by accident:
+`You can't disable your own account.`, `You can't delete your own account.`,
+`You can't change your own app access.` and `You can't remove your own second steps here.`
+Another administrator can make those changes. No change, to your own account or anyone's, may
+leave the cluster with nobody holding Administrator:
+`This would leave nobody with the Administrator role. Give it to someone else first.`
 
 ### The sign-in rules
 
@@ -124,11 +140,9 @@ in, but none can receive claims yet, and the tab says `No app can receive claims
 
 ### Groups
 
-The `GROUPS` tab makes groups: type a name and press `ADD GROUP`. The tab says:
-`No app receives groups in this release. They give no Rasputin role and no access to catalog apps.`
-
-Once a group exists, `GIVE ACCESS` also shows a `GROUPS` checklist. Ticking a group adds the
-person to it. In this release that gives them nothing.
+Once a group exists, `GIVE ACCESS` also shows a `GROUPS` checklist, with each group's roles
+beside its name. Ticking a group adds the person to it, and they then hold its roles. To make
+groups and give them roles, see [Give access through a group](/docs/give-access-through-a-group/).
 
 ## Troubleshooting
 
@@ -137,11 +151,13 @@ Creating an account works only on your home network. Have them open `<cluster-id
 a device on it.
 
 **The person signed in but sees only their Profile.**
-They have no Rasputin role yet. Give them one in their drawer and press `SAVE ACCESS`; they
-see it at their next sign-in.
+They have no Rasputin role yet. Give them one in their drawer and press `SAVE ACCESS`; it
+reaches them without signing in again. If they still have a setup step to finish, a privileged
+role waits until they have.
 
-**`You can't change your own role.`**
-The drawer is your own. Ask another administrator.
+**`This would leave nobody with the Administrator role. Give it to someone else first.`**
+The change would leave nobody able to administer the cluster. Give someone else Administrator
+first, either as their own role or through a group, then try again.
 
 **`This role starts after` … `finishes setting up their account at the next sign-in.`**
 The person has a step to finish first. The role starts once they sign in and finish it.
