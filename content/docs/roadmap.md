@@ -3,7 +3,7 @@ title: "Roadmap"
 description: "What we're building now, next, and later — honestly sequenced, kept current as reality changes, with no dates on anything unshipped."
 weight: 111
 applies-to: "evergreen"
-reviewed: 2026-12-20
+reviewed: 2026-12-28
 ---
 
 This is the order of execution — what we're building **now**, what comes **next**, and
@@ -27,7 +27,10 @@ own account, signs in with a password, and can add a passkey, a security key or 
 authenticator app as a second step. Recovery codes and an administrator's reset get a person
 back in after a forgotten password, with no email involved. Administrators give each account a
 role (Viewer, Operator or Admin) from Settings, and each person manages how they sign in from
-their own Profile. See [Give someone access](/docs/give-someone-access/).
+their own Profile. See [Give someone access](/docs/give-someone-access/). The same account now
+also signs people in to Vaultwarden, Immich and Home Assistant
+([Sign in to apps](/docs/sign-in-to-apps/)), and to Wi-Fi, wired ports and network gear
+through RADIUS ([Set up RADIUS](/docs/set-up-radius/)).
 
 **Integrated secrets store** — `2026.10.2`, 19 Oct 2026; finished in `2026.10.6`, 2 Nov 2026.
 App secrets and the credentials you give an app live in an OpenBao store on the control-plane
@@ -147,5 +150,5 @@ is audible.
 
 ---
 
-*Last reviewed: 2026-12-20. If this page and reality disagree, that's a bug —
+*Last reviewed: 2026-12-28. If this page and reality disagree, that's a bug —
 [tell us](https://github.com/geekdojo/rasputin-site/issues/new?title=Roadmap%20drift).*
