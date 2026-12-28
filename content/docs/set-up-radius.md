@@ -117,7 +117,7 @@ RADIUS gives no answer while the part of the control plane that holds accounts i
 ### Gear access is read-only
 
 For gear you register in the console, read-only is the most gear access RADIUS gives anyone, a
-Rasputin Admin included. A custom profile, set for a device through Rasputin's API, can give more.
+Rasputin Administrator included. A custom profile, set for a device through Rasputin's API, can give more.
 When RADIUS refuses a login, the gear never falls back to its own login.
 
 To change a device's settings, turn off `Enable RADIUS`. It warns
@@ -176,8 +176,10 @@ Press `GENERATE` for one that passes.
 **`MOVED: this device may still point at the control plane's old address.`**
 The control plane's address changed. Put the new `ADDRESS` from the `RADIUS` tab in the device.
 Some devices don't let you edit a RADIUS server's address. On those, add a new RADIUS server
-with the new address and the same secret, then delete the old one. The line goes once someone
-signs in through the device again.
+with the new address and the same secret, then delete the old one. The console never shows a
+saved secret again. If you don't have it, press `EDIT` in the device's row, then `GENERATE`,
+which copies a new secret, then `SAVE`, and use that secret in the new server entry. The line
+goes once someone signs in through the device again.
 
 **`RADIUS is enabled but not running.`**
 RADIUS is on but isn't answering gear. The `RADIUS` tab shows `NOT RUNNING` with the reason
