@@ -177,14 +177,16 @@ for a device that can't sign in, because a device joined this way belongs to no 
 - Ending someone's access doesn't sign it out.
 - Rasputin has no control that removes it from the mesh. Deleting its key doesn't remove it.
 
+For an iPhone or iPad, do step 4 first. Then open Rasputin in Safari on that device and make the
+key there, so you can paste it straight into the app.
+
 To do it:
 
 1. **Open `Mesh → KEYS` and find `ADD DEVICE`.** Give the key a name, and leave `reusable`
    unchecked, so the key works for one device only.
 2. **Press `GENERATE KEY`.** A banner shows the key and a command, once only.
-3. **Copy the command now.** You can't show the key again. For an iPhone or iPad, do step 4
-   first, then open Rasputin in Safari on that device and do steps 1 and 2 there. Copy only
-   the key, so you can paste it into the app.
+3. **Copy the command now**, or only the key for an iPhone or iPad. You can't show the key
+   again.
 4. **On the device**, trust your cluster's certificate and install Tailscale, as in its section
    above.
 5. **On an iPhone or iPad, enter the key in the app**, as in
