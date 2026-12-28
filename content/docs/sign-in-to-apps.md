@@ -68,6 +68,9 @@ The same lines appear in each app drawer under `SIGN-IN`, and in each person's `
 their Profile and on "Your account" at `https://signin.<cluster-id>.internal/account`.
 `<cluster-id>` is your cluster's own identifier.
 
+A Bitwarden app that already has the vault can still open its saved copy with the master password
+until it next syncs with Vaultwarden.
+
 Three changes in a person's row under `PEOPLE` ask you to confirm with a sentence first:
 
 - `SAVE ACCESS` with `APPS & DEVICES` set to None:
