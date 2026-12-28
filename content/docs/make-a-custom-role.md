@@ -2,7 +2,7 @@
 title: "Make a custom role"
 description: "Build a role from the operations someone needs, starting from a built-in role or from nothing. What a role covers, how roles add up, and what happens to roles when Rasputin updates or falls back."
 weight: 16
-applies-to: "2026.12.0"
+applies-to: "2026.12.1"
 ---
 
 Use this page when none of the built-in roles fits someone: you want a role that can do some of

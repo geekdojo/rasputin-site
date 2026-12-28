@@ -145,7 +145,7 @@ lessons:
     minutes: 15
     prereqs: []
     anchors: ["identity design", "rasputin-control-plane api/internal/auth/signin.go"]
-    applies-to: "2026.12.0"
+    applies-to: "2026.12.1"
     reviewed: 2026-12-25
     lab: none
   - id: openid-connect.beginner
@@ -154,7 +154,7 @@ lessons:
     minutes: 15
     prereqs: [identity-providers.beginner]
     anchors: ["identity design", "rasputin-control-plane api/internal/auth/idtoken/idtoken.go"]
-    applies-to: "2026.12.0"
+    applies-to: "2026.12.1"
     reviewed: 2026-12-25
     lab: none
   - id: passkeys.beginner
@@ -172,7 +172,7 @@ lessons:
     minutes: 15
     prereqs: [identity-providers.beginner]
     anchors: ["identity design", "rasputin-control-plane api/internal/accounts/requiremfa.go"]
-    applies-to: "2026.12.0"
+    applies-to: "2026.12.1"
     reviewed: 2026-12-25
     lab: none
   - id: roles.beginner
@@ -181,7 +181,7 @@ lessons:
     minutes: 15
     prereqs: [identity-providers.beginner]
     anchors: ["capabilities design", "rasputin-control-plane api/internal/authz/roletable.go"]
-    applies-to: "2026.12.0"
+    applies-to: "2026.12.1"
     reviewed: 2026-12-25
     lab: none
   - id: version-numbers.beginner
