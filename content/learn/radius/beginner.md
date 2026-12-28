@@ -181,8 +181,8 @@ rm -rf radius-lab
 
 ## Where to go next
 
-- **The risks of turning RADIUS on:** [What RADIUS exposes on your network](https://rasputin.geekdojo.com/docs/what-radius-exposes-on-your-network/),
-  in Rasputin's manual.
+- **Before you turn RADIUS on:** [What RADIUS exposes on your network](https://rasputin.geekdojo.com/docs/what-radius-exposes-on-your-network/),
+  then [Set up RADIUS](https://rasputin.geekdojo.com/docs/set-up-radius/), in Rasputin's manual.
 - **Certificates by hand:** [Why a browser warns about a private certificate authority](https://rasputin.geekdojo.com/learn/certificates/beginner/).
 - **A credential that does not depend on noticing a look-alike:** [Why a passkey belongs to one name](https://rasputin.geekdojo.com/learn/passkeys/beginner/).
 - **What a RADIUS exchange leaves readable:** the [intermediate lesson](https://rasputin.geekdojo.com/learn/radius/intermediate/).

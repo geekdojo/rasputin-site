@@ -27,14 +27,13 @@ of 16 characters, or takes a pasted one of 16 to 128.
 reply can be forged (the Blast-RADIUS flaw, CVE-2024-3596). Rasputin requires it on every request,
 with no per-device override, and answers no request without it.
 
-Gear logins and Wi-Fi use RADIUS differently. A gear login uses **PAP** (the Password
-Authentication Protocol): the gear forwards the typed password, hidden with the shared secret.
+A gear login uses **PAP** (the Password Authentication Protocol): the gear forwards the typed
+password, hidden with the shared secret.
 Wi-Fi uses a device certificate inside TLS (EAP-TLS), the encryption under HTTPS. Access is
 granted per person, by its own grants (`Join the network`, and gear access of none or
 read-only), kept apart from the roles in Rasputin's web console.
 
-Most gear speaks RADIUS only over **UDP**, and over UDP nothing is encrypted. Every decision below
-starts from that.
+Most gear speaks RADIUS only over **UDP**, and over UDP nothing is encrypted.
 
 ## The decision, and what lost
 
@@ -76,9 +75,9 @@ recording of a gear login, plus the secret learned later, gives the password bac
 of these.
 
 **Silence.** An outage of the identity service, which holds the accounts, pauses new joins, and
-so do updates that restart it.
+so do updates and backups ([new joins pause](https://rasputin.geekdojo.com/docs/set-up-radius/#new-joins-pause-during-an-update)).
 
-**Sessions already running.** Taking someone's access away refuses their next sign-in at once, but an open session can outlast it. Wi-Fi on gear without Disconnect-Message keeps it for up to seven days. A switch's web page that Rasputin can't end, such as the NETGEAR M4250's, stays open until the person signs out or the switch times it out ([what RADIUS can lock out](https://rasputin.geekdojo.com/docs/what-radius-exposes-on-your-network/#what-radius-can-lock-out)).
+**Sessions already running.** Disabling someone, or taking their access away, refuses their next sign-in at once, but an open session can outlast it. Wi-Fi gear that Rasputin can't send a Disconnect-Message to keeps it for up to seven days. Rasputin doesn't end a switch's web session it can't track: on the NETGEAR M4250, neither change sent the switch anything, and the person stayed signed in until they signed out or the switch timed the session out ([what RADIUS can lock out](https://rasputin.geekdojo.com/docs/what-radius-exposes-on-your-network/#what-radius-can-lock-out)).
 
 ## What Rasputin does not do here
 
@@ -191,7 +190,7 @@ the signature with the public key.
 Verified OK
 ```
 
-The signature changes on every run, its length by a byte or two; `Verified OK` does not.
+The signature changes on every run, and its length can differ by a byte or two; `Verified OK` does not.
 
 **6. Replay the recording.** Predict: the server sends a new challenge, and someone replays the
 old signature.
