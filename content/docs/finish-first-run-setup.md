@@ -2,7 +2,7 @@
 title: "Finish first-run setup"
 description: "The five setup cards on a freshly flashed control plane: the three that are required, the two that are not but matter anyway, and which deployment mode to pick when nothing is running yet."
 weight: 11
-applies-to: "2026.12.0"
+applies-to: "2026.12.1"
 ---
 
 `FIRST-RUN SETUP` turns a freshly flashed control plane into a cluster you can use. It is
