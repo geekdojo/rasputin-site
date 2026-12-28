@@ -2,7 +2,7 @@
 title: "Add a device to the mesh"
 description: "Put your laptop or phone on your cluster's private network by signing in on it: trust the cluster's certificate, install the app, connect it to Rasputin and sign in. Whose device it becomes, how to remove it, and what joining grants."
 weight: 91
-applies-to: "2026.12.0"
+applies-to: "2026.12.1"
 ---
 
 Use this page to put your own laptop, phone or tablet on the mesh, your cluster's private
@@ -179,11 +179,12 @@ for a device that can't sign in, because a device joined this way belongs to no 
 
 To do it:
 
-1. **Open `Mesh → KEYS` and press `ADD DEVICE`.** Give it a name, and leave `reusable`
+1. **Open `Mesh → KEYS` and find `ADD DEVICE`.** Give the key a name, and leave `reusable`
    unchecked, so the key works for one device only.
 2. **Press `GENERATE KEY`.** A banner shows the key and a command, once only.
-3. **Copy the command now**, or only the key for an iPhone or iPad. You can't show the key
-   again.
+3. **Copy the command now.** You can't show the key again. For an iPhone or iPad, do step 4
+   first, then open Rasputin in Safari on that device and do steps 1 and 2 there. Copy only
+   the key, so you can paste it into the app.
 4. **On the device**, trust your cluster's certificate and install Tailscale, as in its section
    above.
 5. **On an iPhone or iPad, enter the key in the app**, as in
@@ -206,15 +207,15 @@ after you make it.
 
 #### Enter a key on an iPhone or iPad
 
+The menu below also has its own *Use a custom coordination server*. Don't choose that one: it
+opens the sign-in page and doesn't take a key.
+
 1. **In Tailscale, open the accounts screen and press the menu at the top right.** Under
    *Advanced Login Options*, choose *Use an auth key*.
 2. **Paste the key.**
 3. **Turn on *Use a custom coordination server*** on the same screen, and enter
    `https://<cluster-id>.local` in the box that appears.
 4. **Press *Log in*.** The device joins without opening a sign-in page.
-
-Don't choose *Use a custom coordination server* from the menu itself: that one opens the
-sign-in page and doesn't take a key.
 
 ## Troubleshooting
 

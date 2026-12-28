@@ -2,7 +2,7 @@
 title: "Give someone access"
 description: "Let another person in: they create an account on your home network, you choose their Rasputin roles, and they make their own recovery codes. What each role can do, and what the person drawer changes."
 weight: 13
-applies-to: "2026.12.0"
+applies-to: "2026.12.1"
 ---
 
 Use this page to let someone else use your cluster. They create their own account, and an
@@ -60,8 +60,9 @@ node it covers. See [Open a serial console](/docs/open-a-serial-console/).
 A person also holds the roles of every group they are in, and can do what any of their own or
 their groups' roles allows. See [Give access through a group](/docs/give-access-through-a-group/).
 
-A person with no role signs in and sees "Your account is ready, but an administrator hasn't
-given you access yet…" on their Profile, where they can still set up how they sign in.
+A person with no role and `APPS & DEVICES` set to None signs in and sees "Your account is
+ready, but an administrator hasn't given you access yet…" on their Profile, where they can
+still set up how they sign in.
 
 **`ROLE STARTS AT NEXT SIGN-IN`.** If the person still has a step of their own to finish at
 their next sign-in, such as choosing a new password, a privileged choice waits until they

@@ -2,7 +2,7 @@
 title: "Use a repair code"
 description: "The last way back in when no administrator can sign in: make a one-time repair code on the control plane, open a repair session, and restart sign-in or reset one administrator's sign-in."
 weight: 15
-applies-to: "2026.12.0"
+applies-to: "2026.12.1"
 ---
 
 Use this page when no administrator can sign in: sign-in itself is not working, or every
@@ -136,13 +136,11 @@ in while you work.
 The page asks you to confirm before it resets anything. Its confirmation reads, with the
 account's name in place of `<name>`:
 
-> This resets `<name>`'s sign-in: it removes their passkeys, security keys, authenticator apps,
-> recovery codes and roles, and sets the temporary password you type. They sign in with it,
-> choose a new password and save new recovery codes, then they are an administrator again, and
-> their account no longer requires a second step. This is recorded and raises an alert.
-
-Despite that wording, the reset keeps every role the account holds: it changes only how the
-account signs in.
+> This resets `<name>`'s sign-in: it removes their passkeys, security keys, authenticator apps
+> and recovery codes, and sets the temporary password you type. They sign in with it, choose a
+> new password and save new recovery codes before they can use the console. They keep their
+> roles, and their account no longer requires a second step. This is recorded and raises an
+> alert.
 
 Tell the temporary password to the account's owner in person. Don't send it in a message or
 write it into a file. It is replaced at their next sign-in.
