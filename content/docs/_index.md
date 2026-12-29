@@ -36,6 +36,9 @@ Read these three in order on a new cluster.
   every account change since that backup is undone.
 - **[What if my control-plane disk is stolen?](/docs/what-if-my-control-plane-disk-is-stolen/)**
   — what the disk holds, and what to change because of it.
+- **[What RADIUS exposes on your network](/docs/what-radius-exposes-on-your-network/)** — read
+  this before you turn on `Enable RADIUS`: what crosses your network readable, and what it can
+  lock out.
 
 ## Nodes
 
