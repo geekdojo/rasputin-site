@@ -3,7 +3,7 @@ title: "Roadmap"
 description: "What we're building now, next, and later — honestly sequenced, kept current as reality changes, with no dates on anything unshipped."
 weight: 111
 applies-to: "evergreen"
-reviewed: 2026-12-20
+reviewed: 2026-12-28
 ---
 
 This is the order of execution — what we're building **now**, what comes **next**, and
@@ -21,6 +21,12 @@ Two ground rules:
   checked automatically — if it goes stale, our own CI files an issue against us.
 
 ## Recently shipped
+
+**One account for apps and network gear** — `2026.12.1`, 28 Dec 2026. The same account now
+also signs people in to Vaultwarden, Immich and Home Assistant
+([Sign in to apps](/docs/sign-in-to-apps/)), to servers you run yourself
+([Connect an outside server](/docs/connect-an-outside-server/)), and to Wi-Fi, wired ports and
+network gear through RADIUS ([Set up RADIUS](/docs/set-up-radius/)).
 
 **Accounts and sign-in** — `2026.12.0`, 20 Dec 2026. Everyone who uses the cluster gets their
 own account, signs in with a password, and can add a passkey, a security key or an
@@ -147,5 +153,5 @@ is audible.
 
 ---
 
-*Last reviewed: 2026-12-20. If this page and reality disagree, that's a bug —
+*Last reviewed: 2026-12-28. If this page and reality disagree, that's a bug —
 [tell us](https://github.com/geekdojo/rasputin-site/issues/new?title=Roadmap%20drift).*
