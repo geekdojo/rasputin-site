@@ -616,7 +616,20 @@ article h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 10px 0 30px; }
 .hw-expected { color: var(--muted); }
 
 /* Homepage: setup first, useful apps next, then the system around them. */
-.home-story .hero { padding: 72px 0 0; }
+.home-story .hero { padding: 6px 0 0; background: var(--bg); text-align: center; }
+.launch-services, .launch-services img { display: block; }
+.launch-services img { width: 100%; height: auto; margin: 0 auto; }
+.home-story .hero .cta-row { justify-content: center; margin: 8px 0 14px; }
+.home-story .hero .hero-fine { font-size: .85rem; }
+@media (max-width: 859px) {
+  .launch-services { margin-inline: calc(-1 * var(--rail-pad)); }
+  .launch-services img { max-width: 490px; }
+}
+@media (max-width: 540px) {
+  .home-story .hero .cta-row { flex-direction: column; align-items: center; gap: 10px; }
+  .home-story .hero .btn { width: min(100%, 300px); padding-inline: 14px; }
+  .home-story .hero .hero-fine { font-size: .8rem; text-wrap: balance; }
+}
 .home-story .band { border-bottom: 1px solid var(--line); }
 .home-story .band-alt { border-top: 0; }
 .home-story h2 { border: 0; padding: 0; margin-bottom: 18px; font-size: 1.9rem; line-height: 1.2; }
@@ -624,7 +637,7 @@ article h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 10px 0 30px; }
 .home-story .home-split > div > p:not(.eyebrow) { color: #aeb3bc; }
 .home-story .eyebrow { margin-bottom: 18px; }
 .home-proof { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 28px; padding: 22px 0;
-  margin-top: 48px; border-top: 1px solid var(--line); color: #aeb3bc; font: 0.78rem/1.6 var(--mono); }
+  margin-top: 24px; justify-content: center; border-top: 1px solid var(--line); color: #aeb3bc; font: 0.78rem/1.6 var(--mono); }
 .home-proof a { color: inherit; }
 /* Two columns inside the rail — not a reading-measure cap. */
 .home-split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
@@ -643,8 +656,6 @@ article h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 10px 0 30px; }
 .home-story .email-form { margin-top: 0; }
 @media (max-width: 760px) {
   .home-split, .home-benefits { grid-template-columns: 1fr; gap: 28px; }
-  .home-story .hero { padding-top: 48px; }
   .home-story .band { padding: 40px 0; }
   .home-story h2 { font-size: 1.65rem; }
-  .home-proof { margin-top: 32px; }
 }

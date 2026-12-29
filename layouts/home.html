@@ -2,15 +2,30 @@
 <div class="home-story">
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Beta · Open-source homelab OS · AGPL-3.0</p>
-    <h1>The feature rich homelab that works in the <span class="accent">first hour.</span></h1>
-    <p class="lede">Bring your Pi, your mini-PC, or both. Run your apps, manage your network,
-    and back up your work from one place.</p>
+    <h1 class="visually-hidden">Rasputin OS — From boot to dashboard in under 10 minutes.</h1>
+    <picture class="launch-services">
+      <source media="(max-width: 859px)" srcset="{{ "img/launch/rasputin-services-mobile.webp" | relURL }}" width="864" height="1872">
+      <img src="{{ "img/launch/rasputin-services.webp" | relURL }}" width="2560" height="1568"
+           alt="Rasputin OS services on arm64 and amd64"
+           fetchpriority="high" decoding="async">
+    </picture>
+    <div id="services" class="visually-hidden">
+      <p>Your first node brings up the dashboard. Here’s what you can manage as you add hardware.</p>
+      <ul>
+        <li>Install apps from the App Catalog or run Docker Compose on compute nodes. The built-in certificate authority issues and renews HTTPS certificates.</li>
+        <li>Manage users, passkeys, OpenID Connect single sign-on, RADIUS switch logins and OpenBao secrets.</li>
+        <li>Connect Tailscale clients to a private mesh, run authoritative DNS for &lt;cid&gt;.internal and manage an optional OpenWrt firewall node.</li>
+        <li>View Grafana dashboards, metrics, logs, alerts and job history.</li>
+        <li>Manage Raspberry Pi and UEFI mini PC nodes with staged operating system updates and automatic rollback.</li>
+        <li>Encrypt backups of the control plane and app data from compute nodes on a backup disk. Restore individual apps.</li>
+      </ul>
+      <p>GitHub Actions runners are coming soon.</p>
+    </div>
     <div class="cta-row">
       <a class="btn btn-primary" href="{{ "download/" | relURL }}">Download Rasputin →</a>
       <a class="btn btn-ghost" href="#apps">See what you can run ↓</a>
     </div>
-    <p class="hero-fine muted">One-command flasher. Guided setup. Free software, with no feature paywall.</p>
+    <p class="hero-fine muted">Beta · Open-source homelab OS · AGPL-3.0</p>
     <ul class="home-proof" aria-label="Hardware and setup">
       <li><a href="{{ "docs/hardware/" | relURL }}">Raspberry Pi 4 / 5 / CM5 + UEFI amd64</a></li>
       <li>Start with one node</li>
@@ -34,7 +49,7 @@
       <a class="home-link" href="{{ "docs/install-an-app/" | relURL }}">Explore app installation →</a>
     </div>
     {{ partial "shot.html" (dict "id" "catalog" "src" "img/ui/app-catalog.png"
-      "width" "3200" "height" "1800" "eager" true
+      "width" "3200" "height" "1800"
       "alt" "Rasputin app catalog showing Home Assistant, Jellyfin, Uptime Kuma, Vaultwarden, and other apps with hardware requirements and install controls"
       "caption" "The app catalog, captured from a running cluster. App availability changes with catalog releases.") }}
   </div>
