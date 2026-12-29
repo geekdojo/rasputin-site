@@ -247,5 +247,5 @@ rm -rf udp-lab
 - **What an administrator accepts by turning RADIUS on:** [What RADIUS exposes on your network](https://rasputin.geekdojo.com/docs/what-radius-exposes-on-your-network/).
 - **The basics again:** [the beginner lesson](https://rasputin.geekdojo.com/learn/radius/beginner/).
 - **The code:**
-  [`api/internal/radius`](https://github.com/geekdojo/rasputin-control-plane/tree/main/api/internal/radius)
+  [`api/internal/radius`](https://github.com/geekdojo/rasputin-control-plane/tree/v2026.12.1/api/internal/radius)
   in the public `rasputin-control-plane` repository.
