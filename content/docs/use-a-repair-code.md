@@ -2,7 +2,7 @@
 title: "Use a repair code"
 description: "The last way back in when no administrator can sign in: make a one-time repair code on the control plane, open a repair session, and restart sign-in or reset one administrator's sign-in."
 weight: 15
-applies-to: "2026.12.0"
+applies-to: "2026.12.1"
 ---
 
 Use this page when no administrator can sign in: sign-in itself is not working, or every
@@ -104,8 +104,8 @@ no terminal unless you add `-t`.
    - type a temporary password into `TEMPORARY PASSWORD` and press `CONFIRM`;
    - wait until `JOBS` shows `accounts.repair_reset — succeeded`.
 8. **Sign in.** Press `SIGN IN NORMALLY`. If you reset an account, sign in to it with the
-   temporary password, then choose a new password and save new recovery codes. Once you have
-   done both, Rasputin gives the account its administrator role back.
+   temporary password, then choose a new password and save new recovery codes. The reset
+   doesn't change the account's roles.
 
 ## Details
 
@@ -136,10 +136,11 @@ in while you work.
 The page asks you to confirm before it resets anything. Its confirmation reads, with the
 account's name in place of `<name>`:
 
-> This resets `<name>`'s sign-in: it removes their passkeys, security keys, authenticator apps,
-> recovery codes and roles, and sets the temporary password you type. They sign in with it,
-> choose a new password and save new recovery codes, then they are an administrator again, and
-> their account no longer requires a second step. This is recorded and raises an alert.
+> This resets `<name>`'s sign-in: it removes their passkeys, security keys, authenticator apps
+> and recovery codes, and sets the temporary password you type. They sign in with it, choose a
+> new password and save new recovery codes before they can use the console. They keep their
+> roles, and their account no longer requires a second step. This is recorded and raises an
+> alert.
 
 Tell the temporary password to the account's owner in person. Don't send it in a message or
 write it into a file. It is replaced at their next sign-in.
@@ -238,7 +239,7 @@ rules, and the message says which. Type one that does and press `CONFIRM` again.
 **The `accounts.repair_reset` line under `JOBS` shows `failed` and a message.**
 The message says what was and wasn't removed, such as
 `Rasputin couldn't start this person's repair reset, so nothing was removed.` or
-`This person's second steps, recovery codes and roles were removed, but the temporary password was refused:`.
+`This person's second steps and recovery codes were removed, but the temporary password was refused:`.
 This session's reset is used up. Make a new code and reset that account again.
 
 **`This repair session has already reset a sign-in. Make a new repair code to reset another.`**
