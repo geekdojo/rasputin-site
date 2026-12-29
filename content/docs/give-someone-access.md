@@ -19,9 +19,14 @@ your home network.
    cluster's own identifier.
 2. **You open Settings → `ACCOUNTS`.** Their account appears under `WAITING FOR ACCESS`.
 3. **Press `GIVE ACCESS` on their row.**
-4. **Choose their `APPS & DEVICES` level, and tick their `RASPUTIN ROLES`** (see
-   [What each role can do](#what-each-role-can-do)).
-5. **Tick `This email address is theirs.` only if you know it is.**
+4. **Tick `This email address is theirs.` only if you know it is.** It is there only when the
+   account gave an email address you haven't confirmed.
+5. **Choose their `APPS & DEVICES` level, then tick their `RASPUTIN ROLES`** (see
+   [What each role can do](#what-each-role-can-do)). The default level, User, lets them sign
+   in to apps and put their own devices on the mesh, which reaches every node, approved
+   subnet and device on it ([What joining grants](/docs/add-a-device-to-the-mesh/#what-joining-grants)).
+   While RADIUS is on, the dialog also shows a `NETWORK` block with `Join the network` ticked
+   (see [Set up RADIUS](/docs/set-up-radius/)).
 6. **Press `GIVE ACCESS`.** If Rasputin asks you to sign in again, do; the change goes
    through once you have.
 7. **The person makes recovery codes** with `MAKE NEW CODES` in their Profile, and keeps them
@@ -43,7 +48,9 @@ they are in can still give them one (see
 | Operator | `Deploys and updates catalog apps, sets their secrets and runs system updates; sees the rest.` |
 | Viewer | `Sees the cluster, changes nothing.` |
 
-Any custom role you have made is in the same list.
+Any custom role you have made is in the same list. See
+[Make a custom role](/docs/make-a-custom-role/), and
+[Roles built from operations](/learn/roles/beginner/) for how roles add up.
 
 **A role that can open the serial console gives root on nodes a BMC backend covers.** Of the
 built-in roles, only Administrator can open it, and a custom role can be given it too. With a
@@ -71,6 +78,13 @@ choices:
 - User, the default: `Signs in to apps and adds their own devices to your private network.`
 - Administrator: `Also an administrator inside apps.`
 
+With User or Administrator, the person signs in with their Rasputin account to the apps that
+use it (see [Sign in to apps](/docs/sign-in-to-apps/)) and to outside servers you connect
+(see [Connect an outside server](/docs/connect-an-outside-server/)). They can also add their
+own devices to the mesh by signing in on them (see
+[Add a device to the mesh](/docs/add-a-device-to-the-mesh/)). Setting it back to None stops
+their sign-ins to apps and signs those devices out.
+
 **Email.** `This email address is theirs.` appears only for an account that gave an email
 address you haven't confirmed. Apps receive the address only once it is ticked, and it isn't
 needed to give access. Rasputin itself sends no email.
@@ -81,8 +95,9 @@ Press a person's name under `PEOPLE` to open their drawer. Each change below is 
 action, and the destructive ones ask you to confirm first:
 
 - `SAVE ACCESS` saves changed roles or a changed apps level.
-- `RESET PASSWORD` sets a temporary password you type. Tell it to them in person. It changes
-  their password only, never their roles. See [Forgot your password](/docs/forgot-your-password/).
+- `RESET PASSWORD` sets a temporary password you type. Tell it to them in person. It replaces
+  their password and signs them out everywhere, and never changes their roles. See
+  [Forgot your password](/docs/forgot-your-password/).
 - `REMOVE SECOND STEPS` removes their second steps, for someone who has lost the device
   that held one. Their password keeps working.
 - `UNLOCK` appears on an account locked after too many failed sign-ins.
@@ -115,10 +130,14 @@ says:
 `For information only. Rasputin sets these sign-in rules, and they can't be changed. The one setting here is Enable RADIUS, below them.`
 The one rule a person sets is their own: `REQUIRE A SECOND STEP` in their Profile.
 
+Below the rules, `Enable RADIUS` is a switch, off by default. Turning it on lets Wi-Fi and
+network gear sign in with Rasputin accounts. Turning it off shows a warning first, and goes
+through when you press `CONFIRM`. See [Set up RADIUS](/docs/set-up-radius/).
+
 ### Claims
 
-The `CLAIMS` tab holds details you can attach to people for apps to read. In this release it
-says `No app can receive claims yet.`
+The `CLAIMS` tab holds details you can attach to people for apps to read. Apps can sign people
+in, but none can receive claims yet, and the tab says `No app can receive claims yet.`
 
 ### Groups
 
