@@ -3,7 +3,9 @@
 > Open-source homelab cluster system: nodes are a Raspberry Pi or any UEFI amd64 box, plus
 > an optional x86 firewall node, managed from one web UI. Flash a card, boot, open
 > http://rasputin.local. Tested hardware: https://rasputin.geekdojo.com/docs/hardware/
-> Beta, AGPL-3.0. Stable releases update in place from 2026.12.1 or later. If a release needs a stop on the way, its release notes say so.
+> Beta, AGPL-3.0. Starting with 2026.12.1, you can update to newer stable releases without
+> reflashing. Read the release notes before you update: if a release requires installing
+> another one first, they will say so.
 {{ with hugo.Data.releases }}
 Current stable: Rasputin OS {{ .os.version }} · firewall {{ .firewall.version }}.
 {{ end }}
