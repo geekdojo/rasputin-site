@@ -70,7 +70,7 @@ outage.
 | **Turing Pi 2 / 2.5** | Yes | Use the board's own — [why](#whether-your-hardware-has-a-console-at-all) | Over the board's REST API. Needs BMC firmware 2.0.0+. Setting one up: the [Turing Pi guide](/docs/turing-pi/). |
 | **BitScope CB04B blades** | Yes | Yes, full character mode | Over the rack's serial control bus, reached through the serial port of one node in the rack — the **rack manager**. `FORCE RESTART` here is a hard power cycle; the blades have no reset line. Setting one up: the [BitScope rack guide](/docs/bitscope-rack/). |
 
-Other hardware is not supported yet. Rasputin is alpha and the list is short on purpose —
+Other hardware is not supported yet. Rasputin is beta and the list is short on purpose —
 each entry is a driver we run on our own bench, not a spec we read.
 
 Rasputin models BMC ability **per node, not per cluster**: each management host tells the
